@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Conda / virtual environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets.*
+config.local.*
+
+# Data and large files
+00_raw_papers/
+04_projects/*/data_raw/
+04_projects/*/data_processed/
+*.zip
+*.rar
+*.7z
+
+# Outputs
+06_outputs/
+04_projects/*/figures/
+04_projects/*/tables/
+04_projects/*/paper/
+04_projects/*/logs/
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
