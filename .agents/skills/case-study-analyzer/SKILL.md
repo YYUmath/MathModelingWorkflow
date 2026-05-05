@@ -1,6 +1,6 @@
 ---
 name: case-study-analyzer
-description: Analyze an excellent mathematical modeling paper together with the official problem statement when available, focusing on problem fit, subproblem decomposition, modeling pipeline, data flow, model interfaces, narrative logic, transferable experience, and non-transferable parts.
+description: Analyze an excellent mathematical modeling paper together with the official problem statement when available, focusing on input completeness, artifact verification, evidence confidence, problem fit, subproblem decomposition, modeling pipeline, data flow, model interfaces, transferable experience, and non-transferable parts.
 ---
 
 # Case Study Analyzer
@@ -13,7 +13,7 @@ Whenever available, analyze the excellent paper together with the official probl
 
 Create a full-problem case study that explains how the paper handles the original competition problem.
 
-The analysis must not only summarize the paper. It must compare the paper against the official problem requirements and judge whether the paper's decomposition, models, data flow, and conclusions actually answer the original problem.
+The analysis must compare the paper against official problem requirements and verify evidence quality whenever possible.
 
 ## Required inputs
 
@@ -22,51 +22,89 @@ Preferably use:
 1. Official problem statement.
 2. Excellent paper.
 3. Attachments, datasets, or supplementary files.
-4. Competition metadata such as contest, year, problem ID, and award level.
+4. Official result templates when required.
+5. Paper result files, code, or supplementary materials when available.
+6. Competition metadata such as contest, year, problem ID, and award level.
 
 If the official problem statement is missing, state clearly:
 
 "This analysis is based only on the paper's own problem restatement, so judgments about problem fit have lower confidence."
 
+## Required input completeness check
+
+Before the Case Study content, record:
+
+1. Whether the official problem statement exists and is readable.
+2. Whether the excellent paper exists and can be text-extracted.
+3. Whether the paper is text-based or scanned.
+4. Whether attachments exist.
+5. Whether official result templates exist.
+6. Whether paper result files exist.
+7. Whether code or supplementary materials exist.
+8. Whether paper body tables can be verified against result files.
+
+## Scanned paper rule
+
+If the paper is scanned, state:
+
+1. Reading method.
+2. Verifiable page range.
+3. Unverified content.
+4. Confidence reduction reason.
+
+Do not claim full verification when only partial pages are readable.
+
+## Artifact verification rule
+
+If the official problem requires xlsx, csv, txt, or other output files, distinguish:
+
+1. Official template exists.
+2. Paper actual result file exists.
+3. Paper body table and result file are consistent.
+4. Unable to verify.
+
+If unable to verify, reduce evidence confidence.
+
 ## Required analysis
 
 Produce the following sections:
 
-1. Official problem requirements.
-2. Paper's interpretation of the problem.
-3. Comparison between official problem requirements and paper response.
-4. Problem background and real-world essence.
-5. Overall objective.
-6. Subproblem decomposition.
-7. Whether each original requirement is addressed.
-8. Logical relation among subproblems.
-9. Overall modeling pipeline.
-10. Data flow and result flow.
-11. Model interface analysis.
-12. Paper narrative structure.
-13. Full-problem strengths.
-14. Full-problem risks and weaknesses.
-15. Transferable experience.
-16. Non-transferable parts.
-17. Recommended knowledge cards.
-18. Confidence and limitations of this analysis.
+1. Input completeness check.
+2. Official problem requirements.
+3. Paper's interpretation of the problem.
+4. Comparison between official problem requirements and paper response.
+5. Artifact verification.
+6. Evidence confidence.
+7. Problem background and real-world essence.
+8. Overall objective.
+9. Subproblem decomposition.
+10. Whether each original requirement is addressed.
+11. Logical relation among subproblems.
+12. Overall modeling pipeline.
+13. Data flow and result flow.
+14. Model interface analysis.
+15. Paper narrative structure.
+16. Full-problem strengths.
+17. Full-problem risks and weaknesses.
+18. Transferable experience.
+19. Non-transferable parts.
+20. Recommended knowledge cards.
+21. Confidence and limitations.
 
 ## Required comparison table
 
-Use this table when the official problem statement is available:
-
-| Official requirement | Paper response | Fully addressed? | Evidence | Risk |
+| Official requirement | Paper response | Fully addressed? | Evidence source | Risk |
 |---|---|---|---|---|
 
-## Required subproblem table
+## Required artifact verification table
 
-| Subproblem | Official requirement | Paper's mathematical task | Input | Output | Later use |
+| Required artifact | Official template exists? | Paper result file exists? | Body-result consistency verified? | Evidence | Confidence impact |
 |---|---|---|---|---|---|
 
-## Required model interface table
+## Required evidence confidence table
 
-| Previous module | Output | Next module | Interface method | Natural or not | Risk |
-|---|---|---|---|---|---|
+| Claim or section | Evidence source | Verification status | Confidence | Limitation |
+|---|---|---|---|---|
 
 ## Rules
 
@@ -75,9 +113,10 @@ Use this table when the official problem statement is available:
 - Do not copy large passages from the source paper.
 - Distinguish official problem requirements from the paper author's interpretation.
 - Mark uncertain claims as uncertain.
-- Do not fabricate model details, formulas, data, references, or results.
-- If a model, dataset, formula, or conclusion appears only in the paper but not in the official problem statement, state that clearly.
+- Do not fabricate model details, formulas, data, references, result files, or results.
+- If a model, dataset, formula, artifact, or conclusion appears only in the paper but not in the official problem statement, state that clearly.
 - If the paper simplifies, changes, ignores, or merges official requirements, identify that explicitly.
+- If artifacts cannot be verified, reduce confidence.
 - Focus on coherence: how subproblems, models, data, results, and conclusions connect.
 
 ## Supporting files
@@ -85,6 +124,7 @@ Use this table when the official problem statement is available:
 Use these supporting files when needed:
 
 - references/problem_paper_comparison_rules.md
+- references/evidence_and_artifact_verification_rules.md
 - templates/case_study_output_template.md
 - checklists/case_study_review_checklist.md
 

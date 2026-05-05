@@ -421,3 +421,67 @@ The analysis must check:
 
 If the official problem statement is not available, clearly mark the analysis as based only on the paper's own restatement and reduce confidence in judgments about problem fit.
 
+## Input completeness and evidence verification
+
+Before generating a Case Study, record input completeness.
+
+The analysis must check:
+
+1. Whether the official problem statement exists and is readable.
+2. Whether the excellent paper exists and can be text-extracted.
+3. Whether attachments or datasets exist.
+4. Whether official result templates such as xlsx, csv, or txt are required.
+5. Whether the paper provides actual result files, code, or supplementary materials.
+6. Whether paper tables can be verified against result files.
+7. Whether the paper is text-based or scanned.
+
+If any required input cannot be read or verified, clearly reduce the confidence level.
+
+When a paper is scanned, the Case Study must state:
+
+1. Reading method.
+2. Verifiable page range.
+3. Unverified content.
+4. Reason for confidence reduction.
+
+If the official problem requires xlsx, csv, txt, or other output artifacts, distinguish:
+
+1. Official output template exists.
+2. Paper result file exists.
+3. Paper tables match the result file.
+4. Unable to verify.
+
+If result files cannot be verified, do not claim that the paper's submitted artifacts are consistent with the paper body.
+
+## Git submission boundary rule
+
+Before running git add ., inspect the working tree.
+
+If there are changes not related to the current task, explicitly warn the user that git add . will include those changes.
+
+Even if the user asks to run git add ., first list the risk when unrelated changes exist.
+
+Recommended check:
+
+1. Run git status --short.
+2. Review modified, deleted, untracked, and renamed files.
+3. If unrelated files exist, prefer adding explicit paths instead of git add ..
+4. Only use git add . after the user confirms that all current changes should be included.
+
+## Conservative skill evolution rule
+
+New experience from the first source case should usually enter Knowledge Cards or Skill references first.
+
+Do not update SKILL.md or create a new Skill only because one paper used a method.
+
+Default policy:
+
+1. First occurrence: prefer Knowledge Card or references update.
+2. Repeated occurrence across multiple cases: consider updating selection rules or misuse warnings.
+3. Stable repeated pattern: consider updating SKILL.md.
+4. Major distinct workflow: consider new Skill candidate.
+
+SKILL.md should change only when the core reasoning order, scope, required output, or major rule must change.
+
+Every Skill update must be traceable to source cases, knowledge cards, and human approval.
+

@@ -1,17 +1,17 @@
 ---
 name: knowledge-card-builder
-description: Extract reusable subproblem-level knowledge cards from an excellent mathematical modeling paper or an existing case study, including model modules, data processing, visualization, validation, writing patterns, interfaces, and pitfalls.
+description: Extract reusable subproblem-level knowledge cards from an excellent mathematical modeling paper or case study, including transferability, blind-imitation risk, recommended views, and evidence source.
 ---
 
 # Knowledge Card Builder
 
-Use this skill after a full-problem case study has been created.
+Use this skill after a full-problem Case Study has been created.
 
 ## Goal
 
-Convert reusable experience into small, tagged knowledge cards.
+Convert reusable experience into small, tagged Knowledge Cards.
 
-Each card should capture one reusable unit of experience. A card must not summarize the whole paper.
+Each card should capture one reusable unit of experience.
 
 ## Knowledge card types
 
@@ -28,40 +28,45 @@ Use one of the following types:
 
 ## Required fields
 
-Each knowledge card must include:
+Each Knowledge Card must include:
 
 1. card_id
 2. source_paper
 3. source_case
-4. knowledge_type
-5. task_tags
-6. model_tags
-7. data_tags
-8. domain_tags
-9. pipeline_position
-10. input_type
-11. output_type
-12. applicable_conditions
-13. unsuitable_conditions
-14. reusable_parts
-15. non_reusable_parts
-16. recommended_combinations
-17. risk_of_blind_imitation
-18. reproduction_suggestions
+4. evidence_source
+5. knowledge_type
+6. task_tags
+7. model_tags
+8. data_tags
+9. domain_tags
+10. recommended_views
+11. pipeline_position
+12. input_type
+13. output_type
+14. applicable_conditions
+15. unsuitable_conditions
+16. reusable_parts
+17. non_reusable_parts
+18. transferability
+19. risk_of_blind_imitation
+20. recommended_combinations
+21. reproduction_suggestions
 
 ## Rules
 
 - Do not create one large card for the whole paper.
 - Do not copy original paper text.
-- Do not treat paper-specific indicators, parameters, or conclusions as directly reusable.
+- Do not treat paper-specific indicators, parameters, outputs, or conclusions as directly reusable.
 - Each card must state what can be transferred and what cannot be transferred.
-- If a card is only useful in a narrow domain, mark its transferability as low or medium.
-- If a method can easily be misused, mark blind-imitation risk clearly.
+- Each card must include evidence_source.
+- Each card must include recommended_views.
+- If evidence is weak, mark transferability lower.
+- If a method can easily be misused, mark risk_of_blind_imitation clearly.
 
 ## Output location
 
 Save cards under:
 
-`02_knowledge_base/02_knowledge_cards/`
+02_knowledge_base/02_knowledge_cards/
 
 Choose the subfolder according to the card type.

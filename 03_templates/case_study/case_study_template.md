@@ -3,6 +3,8 @@ case_id:
 source_problem_statement:
 source_paper:
 source_attachments:
+source_result_files:
+source_code_or_supplement:
 competition:
 year:
 problem:
@@ -13,14 +15,28 @@ pipeline_tags:
 transferability:
 risk_of_blind_imitation:
 problem_fit_confidence:
+evidence_confidence:
 analysis_confidence:
 ---
 
 # Full-Problem Case Study
 
+## 0. Input completeness check
+
+| Item | Exists? | Readable or verifiable? | Notes |
+|---|---|---|---|
+| Official problem statement |  |  |  |
+| Excellent paper |  |  |  |
+| Attachments or datasets |  |  |  |
+| Official result templates |  |  |  |
+| Paper result files |  |  |  |
+| Code or supplementary materials |  |  |  |
+| Text extraction status |  |  |  |
+| Scanned paper status |  |  |  |
+
 ## 1. Official problem requirements
 
-Summarize the original competition problem requirements.
+Summarize the official problem statement.
 
 ## 2. Paper's interpretation of the problem
 
@@ -28,21 +44,31 @@ Summarize how the paper understands and restates the problem.
 
 ## 3. Official problem vs paper response
 
-| Official requirement | Paper response | Fully addressed? | Evidence | Risk |
+| Official requirement | Paper response | Fully addressed? | Evidence source | Risk |
 |---|---|---|---|---|
 
-## 4. Problem background and real-world essence
+## 4. Artifact verification
 
-## 5. Overall objective
+| Required artifact | Official template exists? | Paper result file exists? | Body-result consistency verified? | Evidence | Confidence impact |
+|---|---|---|---|---|---|
 
-## 6. Subproblem decomposition
+## 5. Evidence confidence
+
+| Claim or section | Evidence source | Verification status | Confidence | Limitation |
+|---|---|---|---|---|
+
+## 6. Problem background and real-world essence
+
+## 7. Overall objective
+
+## 8. Subproblem decomposition
 
 | Subproblem | Official requirement | Paper's mathematical task | Input | Output | Later use |
 |---|---|---|---|---|---|
 
-## 7. Logical relation among subproblems
+## 9. Logical relation among subproblems
 
-## 8. Overall modeling pipeline
+## 10. Overall modeling pipeline
 
 Official problem
 → Paper interpretation
@@ -53,29 +79,29 @@ Official problem
 → Validation
 → Final answer
 
-## 9. Data flow and result flow
+## 11. Data flow and result flow
 
 | Stage | Input | Method | Output | How the output is used later |
 |---|---|---|---|---|
 
-## 10. Model interface analysis
+## 12. Model interface analysis
 
 | Previous module | Output | Next module | Interface method | Natural or not | Risk |
 |---|---|---|---|---|---|
 
-## 11. Paper narrative structure
+## 13. Paper narrative structure
 
-## 12. Full-problem strengths
+## 14. Full-problem strengths
 
-## 13. Full-problem risks and weaknesses
+## 15. Full-problem risks and weaknesses
 
-## 14. Transferable experience
+## 16. Transferable experience
 
-## 15. Non-transferable parts
+## 17. Non-transferable parts
 
-## 16. Recommended knowledge cards
+## 18. Recommended knowledge cards
 
-| Card topic | Knowledge type | Tags | Transferability | Blind-imitation risk |
-|---|---|---|---|---|
+| Card topic | Knowledge type | Tags | Transferability | Blind-imitation risk | Evidence source |
+|---|---|---|---|---|---|
 
-## 17. Confidence and limitations
+## 19. Confidence and limitations

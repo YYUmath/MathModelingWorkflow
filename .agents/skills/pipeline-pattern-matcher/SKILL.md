@@ -1,25 +1,31 @@
 ---
 name: pipeline-pattern-matcher
-description: Match a mathematical modeling task graph with suitable full-problem modeling pipeline patterns, explaining how subproblems connect through data, model outputs, and conclusions.
+description: Match a mathematical modeling task graph with suitable full-problem modeling pipeline patterns, and manage candidate or stable pipeline maturity based on evidence count and source cases.
 ---
 
 # Pipeline Pattern Matcher
 
-Use this skill after the task graph has been created.
+Use this skill after a task graph has been created or after a Case Study suggests a reusable full-problem modeling chain.
 
 ## Goal
 
-Design whole-problem modeling routes before selecting detailed models for each subproblem.
+Design or update whole-problem modeling routes before selecting detailed models for each subproblem.
 
-## Common pipeline types
+## Pipeline maturity rule
 
-Consider patterns such as:
+When creating or updating a Pipeline Pattern, record:
 
-1. Evaluation → prediction → optimization.
-2. Data processing → clustering or classification → evaluation → decision.
-3. Mechanism modeling → parameter estimation → simulation → optimization.
-4. Network modeling → node importance → robustness analysis → optimization.
-5. Prediction → scenario analysis → risk evaluation → strategy recommendation.
+1. evidence_count
+2. maturity
+3. source_cases
+4. should_update_after_more_cases
+
+Use maturity values:
+
+- candidate: supported by one or very few cases.
+- stable: supported by multiple consistent cases and successful reuse.
+
+A first-source Pipeline Pattern should normally be marked as candidate.
 
 ## Required output
 
@@ -31,11 +37,7 @@ Consider patterns such as:
 6. Model interface table.
 7. Risks of each route.
 8. Routes that should not be used.
-
-## Route comparison table
-
-| Route | Pipeline | Strength | Risk | Implementation difficulty | Paper value | Recommendation |
-|---|---|---|---|---|---|---|
+9. Pipeline maturity metadata if a pattern is created or updated.
 
 ## Rules
 
@@ -44,3 +46,4 @@ Consider patterns such as:
 - Every stage should have clear input and output.
 - Do not stack models only to make the paper look complex.
 - If a pipeline has weak interfaces, say so explicitly.
+- Do not mark a pipeline as stable from only one source case.

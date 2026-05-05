@@ -3,6 +3,8 @@ case_id:
 source_problem_statement:
 source_paper:
 source_attachments:
+source_result_files:
+source_code_or_supplement:
 competition:
 year:
 problem:
@@ -13,60 +15,60 @@ pipeline_tags:
 transferability:
 risk_of_blind_imitation:
 problem_fit_confidence:
+evidence_confidence:
 analysis_confidence:
 ---
 
 # Full-Problem Case Study
 
+## 0. Input completeness check
+
+| Item | Exists? | Readable or verifiable? | Notes |
+|---|---|---|---|
+| Official problem statement |  |  |  |
+| Excellent paper |  |  |  |
+| Attachments or datasets |  |  |  |
+| Official result templates |  |  |  |
+| Paper result files |  |  |  |
+| Code or supplementary materials |  |  |  |
+| Text extraction status |  |  |  |
+| Scanned paper status |  |  |  |
+
 ## 1. Official problem requirements
 
 Summarize the official problem statement.
-
-Focus on:
-
-- Background.
-- Required tasks.
-- Required deliverables.
-- Available data or attachments.
-- Constraints.
-- Expected outputs.
 
 ## 2. Paper's interpretation of the problem
 
 Summarize how the paper understands and restates the problem.
 
-Distinguish author interpretation from official requirements.
-
 ## 3. Official problem vs paper response
 
-| Official requirement | Paper response | Fully addressed? | Evidence | Risk |
+| Official requirement | Paper response | Fully addressed? | Evidence source | Risk |
 |---|---|---|---|---|
 
-## 4. Problem background and real-world essence
+## 4. Artifact verification
 
-Explain the real-world essence of the problem.
+| Required artifact | Official template exists? | Paper result file exists? | Body-result consistency verified? | Evidence | Confidence impact |
+|---|---|---|---|---|---|
 
-## 5. Overall objective
+## 5. Evidence confidence
 
-Explain the overall modeling objective.
+| Claim or section | Evidence source | Verification status | Confidence | Limitation |
+|---|---|---|---|---|
 
-## 6. Subproblem decomposition
+## 6. Problem background and real-world essence
+
+## 7. Overall objective
+
+## 8. Subproblem decomposition
 
 | Subproblem | Official requirement | Paper's mathematical task | Input | Output | Later use |
 |---|---|---|---|---|---|
 
-## 7. Logical relation among subproblems
+## 9. Logical relation among subproblems
 
-Explain whether subproblems are:
-
-- parallel
-- progressive
-- input-output linked
-- validation-linked
-- optimization-linked
-- scenario-expansion-linked
-
-## 8. Overall modeling pipeline
+## 10. Overall modeling pipeline
 
 Official problem
 → Paper interpretation
@@ -77,48 +79,29 @@ Official problem
 → Validation
 → Final answer
 
-## 9. Data flow and result flow
+## 11. Data flow and result flow
 
 | Stage | Input | Method | Output | How the output is used later |
 |---|---|---|---|---|
 
-## 10. Model interface analysis
+## 12. Model interface analysis
 
 | Previous module | Output | Next module | Interface method | Natural or not | Risk |
 |---|---|---|---|---|---|
 
-## 11. Paper narrative structure
+## 13. Paper narrative structure
 
-Analyze how the paper builds a coherent narrative:
+## 14. Full-problem strengths
 
-- Why this model appears first.
-- Why the next model follows.
-- How figures support conclusions.
-- How each subproblem contributes to the final answer.
-- Whether the final conclusion returns to the official problem.
+## 15. Full-problem risks and weaknesses
 
-## 12. Full-problem strengths
+## 16. Transferable experience
 
-## 13. Full-problem risks and weaknesses
+## 17. Non-transferable parts
 
-## 14. Transferable experience
+## 18. Recommended knowledge cards
 
-Explain which full-problem handling patterns can be reused.
+| Card topic | Knowledge type | Tags | Transferability | Blind-imitation risk | Evidence source |
+|---|---|---|---|---|---|
 
-## 15. Non-transferable parts
-
-Explain what should not be copied mechanically.
-
-## 16. Recommended knowledge cards
-
-| Card topic | Knowledge type | Tags | Transferability | Blind-imitation risk |
-|---|---|---|---|---|
-
-## 17. Confidence and limitations
-
-State:
-
-- Whether official problem statement was available.
-- Whether attachments were available.
-- Confidence in problem-fit judgment.
-- Limits of this case study.
+## 19. Confidence and limitations

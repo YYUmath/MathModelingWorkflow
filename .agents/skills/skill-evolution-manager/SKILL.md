@@ -1,11 +1,11 @@
 ---
 name: skill-evolution-manager
-description: Evaluate whether newly extracted knowledge from excellent papers or modeling projects should update any Codex Skill, including modeling experts, visualization, writing, feasibility testing, auditing, templates, references, checklists, scripts, or new Skill creation.
+description: Evaluate whether newly extracted knowledge from excellent papers or modeling projects should update Knowledge Cards, Pipeline Patterns, Skill references, templates, checklists, scripts, SKILL.md, or create new Skills, using conservative evidence-based evolution.
 ---
 
 # Skill Evolution Manager
 
-Use this skill after an excellent paper has been analyzed, after knowledge cards have been created, or after a modeling project reveals reusable lessons.
+Use this skill after an excellent paper has been analyzed, after Knowledge Cards have been created, or after a modeling project reveals reusable lessons.
 
 ## Goal
 
@@ -13,18 +13,15 @@ Decide whether newly extracted knowledge should update the Skill system.
 
 Do not modify Skills automatically unless the user explicitly approves the update.
 
-## Skill update targets
+## Conservative evidence rule
 
-A reusable insight may update:
+New experience from the first source case should usually enter:
 
-1. `SKILL.md`
-2. `references/`
-3. `templates/`
-4. `checklists/`
-5. `scripts/`
-6. pipeline patterns
-7. knowledge cards
-8. a new Skill
+1. Knowledge Cards.
+2. Skill references.
+3. Pipeline Patterns with maturity = candidate.
+
+Do not update SKILL.md or create a new Skill only because one paper used a method.
 
 ## Decision levels
 
@@ -39,50 +36,37 @@ Classify each insight into one of the following levels:
 7. SKILL.md main instruction update.
 8. New Skill candidate.
 
-## Keep as knowledge card only when
+## Default policy by evidence count
 
-- The insight is highly domain-specific.
-- It depends heavily on one paper's data or assumptions.
-- It is not generally useful across future problems.
-- It is not yet supported by enough evidence.
-- It is mostly a one-time example.
+### One source case
 
-## Update references when
+Prefer:
 
-- A model, method, validation approach, figure type, writing pattern, or warning should be remembered for future use.
-- The knowledge is reusable but too detailed for `SKILL.md`.
-- The knowledge improves selection rules, misuse warnings, or implementation guidance.
+- Knowledge Cards.
+- references update.
+- candidate Pipeline Pattern.
 
-## Update templates when
+Avoid:
 
-- The output format should change.
-- A repeated report, card, figure plan, audit report, or paper section structure becomes useful.
+- SKILL.md update.
+- new Skill creation.
 
-## Update checklists when
+### Multiple consistent source cases
 
-- A new recurring failure mode is discovered.
-- A new review criterion should be checked every time.
-- A competition requirement introduces a new compliance check.
+Consider:
 
-## Update scripts when
+- model_selection_rules update.
+- misuse_warnings update.
+- validation_and_metrics update.
+- template or checklist update.
 
-- A repeated operation can be automated reliably.
-- A validation, plotting, formatting, or checking task is better handled by code.
-- The script improves reproducibility.
+### Stable repeated pattern
 
-## Update SKILL.md only when
+Consider:
 
-- The required reasoning order should change.
-- The required output should change.
-- A new core rule is broadly useful.
-- The current Skill would make poor choices without this rule.
-- The trigger condition or scope of the Skill changes.
-
-## Create a new Skill candidate when
-
-- The insight belongs to a major workflow not covered by current Skills.
-- It requires a distinct reasoning process.
-- Adding it to an existing Skill would make that Skill too broad or unfocused.
+- SKILL.md update.
+- new Skill candidate.
+- stable Pipeline Pattern.
 
 ## Required output
 
@@ -91,37 +75,47 @@ Classify each insight into one of the following levels:
 | Source | New insight | Current storage | Suggested action |
 |---|---|---|---|
 
-### 2. Skill update plan
+### 2. Skill reference update candidates
 
-| Target Skill | Target file type | Proposed change | Reason | Priority |
+| Target Skill | Reference file | Proposed addition | Reason | Evidence count | Priority |
+|---|---|---|---|---|---|
+
+### 3. SKILL.md update candidates
+
+| Target Skill | Proposed change | Reason | Evidence count | Risk | Priority |
+|---|---|---|---|---|---|
+
+### 4. Pipeline update candidates
+
+| Pipeline file | Proposed change | evidence_count | maturity | source_cases | should_update_after_more_cases |
+|---|---|---|---|---|---|
+
+### 5. New Skill candidates
+
+| Proposed Skill | Scope | Reason | Evidence count | Priority |
 |---|---|---|---|---|
 
-### 3. Do-not-update list
+### 6. Do-not-update list
 
-List insights that should remain only as knowledge cards and explain why.
+List insights that should remain only as Knowledge Cards and explain why.
 
-### 4. New Skill candidates
+### 7. Required human approval
 
-| Proposed Skill | Scope | Reason | Priority |
-|---|---|---|---|
+List exact files that would be modified if the user approves.
 
-### 5. Required human approval
-
-List the exact files that would be modified if the user approves.
-
-### 6. Update log entry draft
+### 8. Update log entry draft
 
 Draft an entry for:
 
-`02_knowledge_base/00_indices/skill_update_log.md`
+02_knowledge_base/00_indices/skill_update_log.md
 
 ## Rules
 
 - Do not blindly add every new method from a paper to a Skill.
-- Do not make `SKILL.md` too long.
-- Prefer `references/` for detailed knowledge.
-- Prefer `templates/` for repeated output structures.
-- Prefer `checklists/` for repeated review criteria.
-- Prefer `scripts/` for repeatable mechanical operations.
+- Do not make SKILL.md too long.
+- Prefer references for detailed knowledge.
+- Prefer templates for repeated output structures.
+- Prefer checklists for repeated review criteria.
+- Prefer scripts for repeatable mechanical operations.
 - Always ask for explicit user approval before modifying Skills.
-- Every Skill update must be traceable to a source paper, case study, knowledge card, or project.
+- Every Skill update must be traceable to source cases, knowledge cards, and human approval.
