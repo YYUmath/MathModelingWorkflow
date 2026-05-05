@@ -397,3 +397,27 @@ Repeatable mechanical operations should be stored in `scripts/`.
 Every Skill update must be recorded in:
 
 `02_knowledge_base/00_indices/skill_update_log.md`
+
+## 12.  Problem statement requirement for paper training
+
+When analyzing an excellent paper, the official problem statement should be provided whenever available.
+
+A complete training sample should include:
+
+1. Official problem statement.
+2. Excellent paper.
+3. Attachments, datasets, or supplementary materials when available.
+4. Any known competition metadata such as year, contest, problem ID, and award level.
+
+When the official problem statement is available, the case study must compare the paper against the original problem requirements.
+
+The analysis must check:
+
+1. Whether the paper correctly understands the original problem.
+2. Whether all required subproblems are addressed.
+3. Whether the paper changes, simplifies, or ignores any requirement.
+4. Whether the model pipeline serves the original problem rather than only the author's restatement.
+5. Whether the final conclusions answer the original problem.
+
+If the official problem statement is not available, clearly mark the analysis as based only on the paper's own restatement and reduce confidence in judgments about problem fit.
+
