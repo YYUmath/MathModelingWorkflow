@@ -1,141 +1,32 @@
 ---
 name: model-feasibility-tester
-description: 当用户要求验证某个候选模型或建模路线是否能跑通、构建最小可运行实验、比较模型可行性、生成测试代码、结果表、诊断图或判断是否进入正式建模阶段时使用。
+description: Test candidate mathematical modeling routes with minimal reproducible code, small experiments, runtime checks, numerical stability checks, and basic output figures or tables.
 ---
 
-# 模型可行性测试 Skill
+# Model Feasibility Tester
 
-## 1. 任务目标
+Use this skill after a candidate model or modeling route has been proposed.
 
-对候选模型进行最小可运行验证，判断该模型是否适合进入正式建模、论文写作和结果分析阶段。
+## Goal
 
-本 Skill 的重点是用代码和结果检验模型，而不是只凭感觉判断模型高级不高级。
+Test whether a proposed model is practical before committing to it.
 
-## 2. 使用场景
+## Required output
 
-当用户提出以下任务时，应使用本 Skill：
+1. Minimal runnable experiment.
+2. Required input data.
+3. Simulated data if real data is unavailable.
+4. Core code plan.
+5. Runtime and complexity estimate.
+6. Numerical stability risks.
+7. Parameter sensitivity risks.
+8. At least one figure or table when possible.
+9. Recommendation on whether to proceed.
 
-1. 验证一个模型是否可行。
-2. 对三条建模路线做代码级比较。
-3. 生成最小可运行实验。
-4. 用模拟数据测试算法流程。
-5. 根据真实数据跑初步结果。
-6. 输出诊断图、结果表和可行性报告。
-7. 判断是否推荐采用某个模型。
+## Rules
 
-## 3. 输入要求
-
-应识别：
-
-1. 候选模型或路线。
-2. 数据路径。
-3. 项目文件夹，通常为：
-   - `04_projects/<项目名>/`
-4. 预期输出：
-   - Python 脚本
-   - 结果表
-   - 诊断图
-   - 可行性报告
-
-如果没有真实数据，可以使用明确标注的模拟数据测试代码结构，但不能把模拟数据结果写成真实结论。
-
-## 4. 执行步骤
-
-1. 阅读路线说明和已有数据。
-2. 设计最小可运行实验。
-3. 在以下目录生成或更新代码：
-   - `04_projects/<项目名>/src/`
-   - 或 `04_projects/<项目名>/notebooks/`
-4. 实验必须包含：
-   - 数据读取或模拟数据生成
-   - 数据预处理
-   - 模型计算
-   - 结果表
-   - 至少一张图
-   - 基本诊断检查
-   - 如有随机性，固定随机种子
-5. 输出保存到：
-   - `04_projects/<项目名>/tables/`
-   - `04_projects/<项目名>/figures/`
-   - 或 `06_outputs/tables/`
-   - 或 `06_outputs/figures/`
-6. 评价以下内容：
-   - 能否运行
-   - 是否有数值不稳定
-   - 参数是否敏感
-   - 运行时间是否可接受
-   - 结果是否容易解释
-   - 是否适合写进论文
-   - 失败模式是什么
-7. 如果模型失败，必须说明原因，并给出更简单的备选方案。
-
-## 5. 输出文件
-
-建议创建或更新：
-
-- `04_projects/<项目名>/src/<模型名>_feasibility.py`
-- `04_projects/<项目名>/tables/<模型名>_test_results.xlsx`
-- `04_projects/<项目名>/figures/<模型名>_diagnostic.png`
-- `04_projects/<项目名>/model_feasibility_report.md`
-
-## 6. 可行性报告结构
-
-# 模型可行性报告
-
-## 1. 测试路线
-
-- 模型：
-- 数据：
-- 脚本：
-- 输出文件：
-
-## 2. 最小实验设计
-
-- 输入：
-- 处理：
-- 模型：
-- 输出：
-
-## 3. 运行结果
-
-- 是否运行成功：
-- 运行时间：
-- 错误或警告：
-
-## 4. 数值诊断
-
-- 缺失值：
-- 异常值：
-- 参数敏感性：
-- 稳定性：
-
-## 5. 可解释性
-
-- 是否适合论文解释：
-- 需要的公式：
-- 需要的图表：
-
-## 6. 推荐结论
-
-- 是否推荐：
-- 理由：
-- 需要改进：
-- 备选方法：
-
-## 7. 完成标准
-
-只有满足以下条件，才算完成：
-
-1. 代码可以从头运行。
-2. 依赖包写清楚。
-3. 输出结果保存到文件。
-4. 图表和表格可以复现。
-5. 推荐结论基于运行结果或明确逻辑，而不是主观偏好。
-
-## 8. 禁止事项
-
-1. 不在没有运行或逻辑验证的情况下声称模型可行。
-2. 不隐藏运行错误。
-3. 不把模拟数据结果写成真实结论。
-4. 不在没有基线模型的情况下直接使用复杂模型。
-5. 不用无法解释的结果支撑论文结论。
+- Do not claim a model is feasible without running or outlining a minimal reproducible test.
+- Do not hide failure.
+- Report errors honestly.
+- Prefer simple baselines before complex models.
+- Save figures to `06_outputs/figures/` and tables to `06_outputs/tables/`.

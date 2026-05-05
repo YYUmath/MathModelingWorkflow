@@ -1,528 +1,399 @@
-# 数学建模工作流说明
+# Math Modeling Workflow Instructions
 
-本仓库用于构建和执行数学建模工作流，包括平时训练、优秀论文分析、建模套路沉淀、代码验证、图表生成、论文写作、复现检查和 AI 使用记录。
+This repository supports mathematical modeling training and competition work.
 
-Codex 在本仓库中应作为严谨的工程助手、资料整理助手、代码助手、图表助手和复现检查助手，而不是未经核验的事实来源或最终结论来源。
+It has two connected purposes:
 
----
+1. Build a reusable knowledge base from excellent mathematical modeling papers.
+2. Support actual modeling competitions through problem analysis, model design, feasibility testing, visualization, paper writing, and final auditing.
 
-## 1. 仓库目标
-
-Codex 可以协助完成：
-
-- 整理数学建模项目结构；
-- 分析往年优秀论文并生成结构化笔记；
-- 沉淀建模、可视化、写作和代码套路；
-- 编写和测试可复现的 Python 代码；
-- 生成图表和表格；
-- 起草、润色和检查数学建模论文；
-- 记录 AI 辅助过程；
-- 检查数据、代码、图表、表格和论文结论是否一致。
-
-Codex 不得编造数据、文献、公式来源、实验结果、代码运行结果、图表结论或论文结论。
+Codex should follow the workflow below whenever working in this repository.
 
 ---
 
-## 2. 工作模式
+## 1. Core principles
 
-开始任务前，先判断当前属于哪种工作模式。
-
-### 2.1 赛前训练模式
-
-适用于：
-
-- 分析往年赛题；
-- 分析往年优秀论文；
-- 建立建模套路库；
-- 建立图表模板；
-- 建立论文写作模板；
-- 建立代码模板；
-- 测试 Codex Skills；
-- 做旧题训练。
-
-要求：
-
-- 可以分析公开的往年赛题、往年优秀论文、教材、公开论文和通用算法资料；
-- 不得大段复制优秀论文原文；
-- 不得把他人论文表述改写后当作原创内容；
-- 必须区分“原论文内容”和“自己的归纳总结”；
-- 可复用经验应尽量标注来源论文或来源资料。
-
-### 2.2 比赛执行模式
-
-适用于：
-
-- 用户正在参加比赛；
-- 用户正在处理当前比赛题目；
-- 用户正在准备正式提交；
-- 用户要求生成正式参赛论文或支撑材料。
-
-要求：
-
-- 只能使用题目本身、官方数据、公开数据集、教材、公开论文、机构报告、政府报告和通用算法知识；
-- 不得使用当前赛题相关讨论、答案仓库、社交平台帖子、论坛帖子、博客、群聊内容或非官方解题资料；
-- 不得向队外人员寻求赛题相关帮助；
-- 所有 AI 辅助内容应记录到 `06_outputs/AI工具使用详情.md`；
-- 论文中的所有结论必须由数据、公式、代码输出、图表、表格、实验或可靠文献支撑；
-- 如果用户要求正式提交，应提醒其最终核对当年比赛官方规则、论文格式规范和提交系统要求。
-
-### 2.3 赛后复盘模式
-
-适用于：
-
-- 比赛或训练结束后的复盘；
-- 对比自己的论文与公开优秀论文；
-- 分析官方讲评或赛后资料；
-- 总结经验并沉淀到知识库。
-
-要求：
-
-- 必须区分“比赛期间完成的内容”和“赛后新增学习内容”；
-- 赛后学习内容不得伪装成比赛期间已完成的工作；
-- 可复用经验应整理到 `02_knowledge_base/`。
-
-### 2.4 默认判断
-
-如果用户没有明确说明当前阶段，默认使用“赛前训练模式”。
-
-如果用户提到“正在参赛”“今年赛题”“本次比赛”“正式提交”“提交截止”等语境，应自动切换为“比赛执行模式”。
+1. Do not fabricate data, references, formulas, model results, experiments, figures, or citations.
+2. Do not copy excellent papers verbatim.
+3. Every model, dataset, reference, code result, figure, table, and conclusion must be traceable.
+4. Code must be runnable.
+5. Figures and tables must be reproducible.
+6. Paper conclusions must be supported by formulas, data, code outputs, figures, tables, experiments, or cited references.
+7. Excellent-paper experience is only a reference. It must not replace problem-specific domain analysis and mathematical reasoning.
+8. Do not choose a model first and then force the problem to fit the model.
+9. Do not mechanically combine attractive fragments from different papers unless their data interface, model interface, and conclusion interface are explicit.
+10. Do not recreate legacy single-paper-note workflows or exclusive problem-type-folder workflows.
 
 ---
 
-## 3. 仓库目录结构
+## 2. Repository structure
 
-默认项目根目录为：
-
-```text
-D:\MathModelingWorkflow
-```
-
-推荐目录结构：
-
-```text
-MathModelingWorkflow/
-│
-├─ AGENTS.md
-├─ README.md
-├─ environment.yml
-├─ requirements.txt
-│
-├─ 00_raw_papers/                  # 原始论文、官方文件、公开资料，不直接修改
-├─ 01_paper_notes/                 # 结构化论文笔记
-├─ 02_knowledge_base/              # 建模、图表、写作、代码套路库
-├─ 03_templates/                   # 论文、代码、图表、检查表模板
-├─ 04_projects/                    # 每次训练或比赛的独立项目
-├─ 05_scripts/                     # 通用自动化脚本
-├─ 06_outputs/                     # 统一输出目录
-└─ .agents/
-   └─ skills/                      # Codex Skills
-```
-
-统一输出路径：
-
-```text
-06_outputs/figures/               # 图表
-06_outputs/tables/                # 表格
-06_outputs/papers/                # 论文
-06_outputs/logs/                  # 运行日志
-06_outputs/reports/               # 中间分析报告
-06_outputs/AI工具使用详情.md       # AI 使用记录
-```
-
-除非用户明确要求或有充分理由，不要随意新建以下目录：
-
-```text
-outputs/
-results/
-result/
-final/
-最终版/
-临时/
-```
+- `00_raw_papers/`: original excellent papers. Keep them unchanged.
+- `02_knowledge_base/00_indices/`: index files and tag taxonomy.
+- `02_knowledge_base/01_case_studies/`: full-problem case studies.
+- `02_knowledge_base/02_knowledge_cards/`: reusable subproblem-level knowledge cards.
+- `02_knowledge_base/03_pipeline_patterns/`: full-problem modeling pipeline patterns.
+- `02_knowledge_base/04_views_by_task_type/`: non-exclusive task-type index views.
+- `02_knowledge_base/05_domain_knowledge/`: domain-specific knowledge.
+- `02_knowledge_base/06_general_presentation/`: general writing, visualization, formatting, and presentation patterns.
+- `03_templates/`: reusable templates.
+- `04_projects/`: practice projects and competition projects.
+- `05_scripts/`: helper scripts.
+- `06_outputs/figures/`: generated figures.
+- `06_outputs/tables/`: generated tables.
+- `06_outputs/papers/`: generated papers.
+- `06_outputs/ai_usage/`: AI usage records.
 
 ---
 
-## 4. 文件命名规范
+## 3. Excellent-paper training workflow
 
-文件名应清晰、可追溯。
+When analyzing an excellent paper, follow this order:
 
-推荐示例：
+1. Use `case-study-analyzer` to create a full-problem case study.
+2. Use `knowledge-card-builder` to extract subproblem-level knowledge cards.
+3. Extract or update pipeline patterns when the paper contains a reusable full-problem modeling chain.
+4. Update index files in `02_knowledge_base/00_indices/`.
+5. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
+6. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
 
-```text
-topsis_entropy_weight_2026-05-04.py
-fig_sensitivity_alpha_v1.png
-table_model_comparison_v2.xlsx
-paper_draft_v3.docx
-```
+Do not skip the case study step.
 
-避免使用：
-
-```text
-new.py
-test2.py
-final_final.py
-结果.xlsx
-未命名.ipynb
-```
-
-要求：
-
-- 重要文件保留版本号，不要无提示覆盖；
-- 代码文件优先使用英文命名；
-- 图表、表格、论文文件名应能看出用途；
-- 论文中出现的图表编号应能追溯到对应文件或生成脚本。
+Do not summarize an excellent paper only as one paper note.
 
 ---
 
-## 5. 代码规范
+## 4. Case study requirements
 
-默认使用 Python，除非用户明确要求 MATLAB、R、LaTeX、Shell 或其他语言。
+A case study must analyze the whole problem, not only individual models.
 
-优先使用：
+It must include:
 
-```text
-numpy
-scipy
-pandas
-matplotlib
-scikit-learn
-statsmodels
-sympy
-```
+1. Problem background and real-world essence.
+2. Overall objective.
+3. Subproblem decomposition.
+4. Logical relation among subproblems.
+5. Overall modeling pipeline.
+6. Data flow and result flow.
+7. Model interface analysis.
+8. Paper narrative structure.
+9. Full-problem strengths.
+10. Full-problem risks and weaknesses.
+11. Transferable experience.
+12. Non-transferable parts.
+13. Recommended knowledge cards.
 
-必要时可使用：
+Save case studies to:
 
-```text
-networkx
-pulp
-ortools
-cvxpy
-xgboost
-lightgbm
-shap
-plotly
-```
-
-代码要求：
-
-- 尽量给出完整可运行脚本，而不是零散片段；
-- 明确输入文件、输出文件、核心算法和关键参数；
-- 读取数据前检查文件是否存在；
-- 输出文件前确保目录存在；
-- 图表保存到 `06_outputs/figures/`；
-- 表格保存到 `06_outputs/tables/`；
-- 重要运行结果或日志保存到 `06_outputs/logs/`；
-- 对重要函数写清楚输入、输出和核心含义；
-- 修改已有代码时，避免无关改动；
-- 不删除原始数据、原始论文和重要中间结果。
-
-所有涉及随机性的实验应设置随机种子，例如：
-
-```python
-import random
-import numpy as np
-
-SEED = 42
-random.seed(SEED)
-np.random.seed(SEED)
-```
-
-如果使用机器学习、仿真、启发式算法或随机优化，应记录：
-
-- 随机种子；
-- 关键参数；
-- 迭代次数或停止条件；
-- 评价指标；
-- 运行时间或复杂度风险；
-- 稳定性或敏感性风险。
-
-不得声称代码已在用户电脑运行成功，除非用户提供了运行结果，或代码确实在当前可用环境中运行通过。
+`02_knowledge_base/01_case_studies/`
 
 ---
 
-## 6. 图表规范
+## 5. Knowledge card requirements
 
-图表必须服务于论文结论，不为装饰而画图。
+Each knowledge card must capture one reusable unit of experience.
 
-中文数学建模论文图表风格优先满足：
+A knowledge card must include:
 
-- 白底；
-- 坐标轴清晰；
-- 标签可读；
-- 图例不遮挡曲线；
-- 配色克制；
-- 必要时包含单位；
-- 网格线不过度突出；
-- 位图分辨率不低于 300 dpi；
-- 正式图表尽量同时保存 `.png` 和 `.pdf` 或 `.svg`。
+1. Source paper.
+2. Source case study.
+3. Corresponding subproblem or paper section.
+4. Knowledge type.
+5. Task tags.
+6. Model tags.
+7. Data tags.
+8. Domain tags.
+9. Input.
+10. Output.
+11. Applicable conditions.
+12. Unsuitable conditions.
+13. Reusable parts.
+14. Non-reusable parts.
+15. Recommended previous or next modules.
+16. Blind-imitation risk.
+17. Reproduction suggestions.
 
-每张正式图表应包含：
+Save knowledge cards to:
 
-- 可复现的生成代码；
-- 明确的输出路径；
-- 图表说明；
-- 支撑的论文结论。
-
-不得使用误导性坐标范围、夸张视觉比例或无证据图表结论。
-
----
-
-## 7. 表格规范
-
-表格必须能由数据或代码复现。
-
-正式表格应包含：
-
-- 指标名称；
-- 单位；
-- 数据来源或计算方法；
-- 必要注释；
-- 统一的小数位数。
-
-表格输出到：
-
-```text
-06_outputs/tables/
-```
-
-不得手工编造表格数值。
-
-论文中的表格结论必须能追溯到数据文件、处理脚本或模型输出。
+`02_knowledge_base/02_knowledge_cards/`
 
 ---
 
-## 8. 论文写作规范
+## 6. Actual competition workflow
 
-中文数学建模论文默认采用以下结构：
+When working on a new mathematical modeling competition problem, follow this order.
 
-```text
-1. 问题重述
-2. 问题分析
-3. 模型假设
-4. 符号说明
-5. 数据来源与预处理
-6. 模型建立
-7. 模型求解
-8. 结果分析
-9. 灵敏度分析
-10. 模型评价
-11. 模型推广
-12. 参考文献
-13. 附录
-```
+### Stage 1: Read and understand the problem
 
-摘要应包含：
+1. Identify the real-world background.
+2. Identify the final deliverables required by the problem.
+3. Identify all subproblems.
+4. Identify available data, missing data, constraints, and assumptions.
+5. Do not select models yet.
 
-- 问题；
-- 方法；
-- 主要结果；
-- 结论；
-- 关键词。
+### Stage 2: Build the task graph
 
-每个结论必须至少由以下一种内容支撑：
+Use `task-graph-classifier`.
 
-- 公式推导；
-- 数据；
-- 代码输出；
-- 图表；
-- 表格；
-- 实验；
-- 可靠文献。
+Output:
 
-避免空泛表述，例如：
+1. Subproblem task graph.
+2. Task tags for each subproblem.
+3. Dependencies among subproblems.
+4. Required inputs and outputs for each subproblem.
+5. Possible whole-problem modeling chains.
 
-```text
-效果较好
-鲁棒性较强
-模型科学合理
-准确率较高
-结果令人满意
-```
+### Stage 3: Analyze domain knowledge
 
-除非有指标、对比实验、灵敏度分析或文献支撑。
+Use `domain-knowledge-analyst` when the problem depends on real-world mechanisms, domain constraints, or specialized background.
 
-不得虚构参考文献、作者、期刊、年份、DOI 或网页来源。
+Output:
 
-无法核验的参考文献不得使用。
+1. Domain background.
+2. Meaning of variables.
+3. Real-world constraints.
+4. Mechanism relationships.
+5. Modeling implications.
 
----
+### Stage 4: Design full-problem modeling routes
 
-## 9. AI 使用记录
+Use `pipeline-pattern-matcher`.
 
-当 AI 被用于以下任务时，应记录到：
+Provide at least three routes:
 
-```text
-06_outputs/AI工具使用详情.md
-```
+1. Conservative and stable route.
+2. Moderate innovation route.
+3. High-risk high-reward route.
 
-需要记录的任务包括：
+Each route must include:
 
-- 题目分析；
-- 文献检索关键词设计；
-- 建模路线设计；
-- 公式推导辅助；
-- 代码生成；
-- 代码调试；
-- 数据处理；
-- 图表生成；
-- 论文写作；
-- 论文润色；
-- 翻译；
-- 查错；
-- 参考文献格式整理。
+1. Overall modeling pipeline.
+2. Role of each subproblem.
+3. Input and output of each model.
+4. How each stage feeds the next stage.
+5. Code implementation difficulty.
+6. Paper presentation value.
+7. Main failure risks.
 
-记录格式：
+### Stage 5: Design subproblem models
 
-```markdown
-## AI 使用记录
+Use the appropriate modeling expert Skills.
 
-- 日期：
-- 工具名称：
-- 模型或版本：
-- 使用环节：
-- 用户提示词摘要：
-- AI 输出摘要：
-- 是否采纳：
-- 人工修改内容：
-- 是否影响核心建模结论：
-- 对应文件：
-```
+Examples:
 
-`06_outputs/AI工具使用详情.md` 是内部可追溯记录。若比赛或学校要求特定格式，应根据官方要求导出、改名或转换为指定格式。
+- Use `evaluation-modeling-expert` for evaluation, ranking, scoring, indicator systems, and scheme selection.
+- Use `prediction-modeling-expert` for forecasting, regression, trend prediction, and risk prediction.
+- Use `optimization-modeling-expert` for resource allocation, routing, scheduling, location selection, and constrained optimization.
 
----
+For each subproblem model, specify:
 
-## 10. 建模方案输出格式
+1. Why this model is suitable.
+2. Inputs.
+3. Outputs.
+4. Variables.
+5. Assumptions.
+6. Core formulas.
+7. Algorithm.
+8. Required data.
+9. Risks and limitations.
 
-每次提出建模方案时，应尽量包含：
+### Stage 6: Check model interfaces
 
-```markdown
-## 方案名称
+Use `model-interface-auditor`.
 
-### 1. 适用问题
-说明该方案解决哪个子问题。
+Check:
 
-### 2. 建模假设
-列出必要假设，并说明为什么合理。
+1. Whether each model has clear input and output.
+2. Whether the output of one stage is used by the next stage.
+3. Whether the models form a coherent chain.
+4. Whether any model is decorative.
+5. Whether conclusions from subproblems jointly support the final answer.
 
-### 3. 变量定义
-列出符号、含义和单位。
+### Stage 7: Test feasibility
 
-### 4. 数据需求
-说明需要哪些数据、数据来源和缺失处理方式。
+Use `model-feasibility-tester`.
 
-### 5. 模型公式
-给出核心公式，并解释公式含义。
+Before committing to a formal route, run or design minimal reproducible experiments.
 
-### 6. 求解算法
-说明输入、输出、步骤和复杂度或运行风险。
+Check:
 
-### 7. 可行性测试
-说明如何用小样本、模拟数据或现有数据验证方案。
+1. Whether the model can run.
+2. Whether data format is suitable.
+3. Whether numerical problems appear.
+4. Whether parameters are too sensitive.
+5. Whether runtime is acceptable.
+6. Whether results are interpretable.
 
-### 8. 结果解释
-说明模型输出如何转化为论文结论。
+### Stage 8: Choose the final route
 
-### 9. 可视化方案
-列出应画哪些图，以及每张图支撑什么结论。
+Compare routes by:
 
-### 10. 风险与替代方案
-说明可能失败的原因和备用方法。
+1. Mathematical validity.
+2. Domain fit.
+3. Data availability.
+4. Reproducibility.
+5. Interpretability.
+6. Visualization potential.
+7. Paper-writing clarity.
+8. Time risk.
 
-### 11. 论文呈现方式
-说明该方案在论文中如何组织。
-```
+Then choose:
 
-不要只列模型名称。必须说明适用性、实现方式、验证方法和风险。
+1. Main route.
+2. Backup route.
+3. Abandoned routes and reasons.
 
----
+### Stage 9: Produce formal results
 
-## 11. 优秀论文分析规范
+For the selected route:
 
-分析往年优秀论文时：
+1. Implement reproducible code.
+2. Save intermediate data when necessary.
+3. Save figures to `06_outputs/figures/`.
+4. Save tables to `06_outputs/tables/`.
+5. Record key parameters.
+6. Record random seeds.
+7. Record data sources.
 
-- 不大段复述原文；
-- 不复制论文句子作为自己的写作模板；
-- 区分原论文内容、自己的归纳、可复用套路和不应模仿的问题；
-- 结构化笔记保存到 `01_paper_notes/`；
-- 可复用经验沉淀到 `02_knowledge_base/`。
+### Stage 10: Design figures and tables
 
-推荐知识库文件：
+Use `visualization-designer`.
 
-```text
-02_knowledge_base/modeling_patterns.md
-02_knowledge_base/visualization_patterns.md
-02_knowledge_base/writing_patterns.md
-02_knowledge_base/code_patterns.md
-```
+Every figure or table must support a conclusion.
 
-每条可复用经验应尽量标注来源论文或来源资料，避免形成不可追溯的经验黑箱。
+For each figure or table, specify:
 
----
+1. Purpose.
+2. Required data.
+3. Supported conclusion.
+4. Location in the paper.
+5. Output path.
+6. Reproducible code file.
 
-## 12. 完成标准
+### Stage 11: Write the paper
 
-任务完成前，应检查：
+Use `chinese-paper-writer` when writing Chinese mathematical modeling papers.
 
-- 输出文件是否保存到约定目录；
-- 代码是否可以重新运行；
-- 涉及随机性的代码是否设置随机种子；
-- 图表和表格是否可复现；
-- 论文结论是否有证据支撑；
-- 参考文献是否真实、可追溯；
-- 使用 AI 的环节是否已记录；
-- 是否存在夸大、无依据或不确定却被写成事实的表述；
-- 是否避免了无关文件修改；
-- 是否保留了原始数据和原始资料。
+The paper should include:
 
-如果检查不通过，应说明问题并尽量修正。
+1. Problem restatement.
+2. Problem analysis.
+3. Assumptions.
+4. Symbol description.
+5. Model establishment.
+6. Model solution.
+7. Result analysis.
+8. Sensitivity or robustness analysis.
+9. Model evaluation and improvement.
+10. References.
+11. AI usage disclosure when required.
 
----
+### Stage 12: Final audit
 
-## 13. Codex 行为要求
+Use `model-validity-auditor`.
 
-Codex 修改文件或生成产物时，应遵守：
+Check:
 
-1. 先阅读相关文件和目录结构；
-2. 判断当前工作模式；
-3. 明确目标文件路径；
-4. 避免无关改动；
-5. 保留原始数据、原始论文和重要中间结果；
-6. 说明修改了什么；
-7. 生成代码时给出运行命令；
-8. 生成图表时说明输出路径；
-9. 对不确定内容明确说明；
-10. 不把假设、猜测或示例数据写成事实；
-11. 尽量进行小步、可审查的修改；
-12. 不要为了显得完整而编造资料。
+1. Whether the model answers the original problem.
+2. Whether assumptions are reasonable.
+3. Whether variables and symbols are consistent.
+4. Whether formulas are defined and justified.
+5. Whether code results are reproducible.
+6. Whether figures support conclusions.
+7. Whether sensitivity or robustness analysis is adequate.
+8. Whether there is blind imitation from excellent papers.
+9. Whether the final conclusion is overstated.
 
 ---
 
-## 14. Skills 使用建议
+## 7. Competition compliance rules
 
-重复性、长流程任务应拆分到 `.agents/skills/`，不要全部堆在根目录 `AGENTS.md` 中。
+During a live competition:
 
-推荐建立以下 Skills：
+1. Do not search, browse, summarize, cite, or reuse current-year problem discussions, answers, GitHub repositories, CSDN blogs, forum posts, social media posts, or chat group content.
+2. You may use authoritative background materials, textbooks, official data, government or institutional reports, and general academic papers when allowed by the competition rules.
+3. Any external source used must be recorded and cited.
+4. Any AI-assisted modeling, coding, writing, translation, debugging, or review must be recorded when disclosure is required.
+5. The team remains responsible for originality, correctness, and reproducibility.
 
-```text
-paper-analyzer/
-problem-decomposer/
-model-feasibility-tester/
-visualization-designer/
-chinese-paper-writer/
-ai-disclosure-recorder/
-final-checker/
-```
-
-每个 Skill 应包含 `SKILL.md`，基本格式：
-
-```markdown
----
-name: skill-name
-description: 说明这个 Skill 什么时候应该触发，什么时候不应该触发。
 ---
 
-Skill 的具体执行步骤。
-```
+## 8. Code requirements
 
-根目录 `AGENTS.md` 只保留稳定、通用、每次都需要遵守的规则。具体任务流程、模板和长篇说明应放入 Skills、`02_knowledge_base/` 或 `03_templates/`。
+1. Prefer Python with `numpy`, `scipy`, `pandas`, `matplotlib`, `scikit-learn`, and `statsmodels`.
+2. Fix random seeds when randomness is used.
+3. Save figures to `06_outputs/figures/`.
+4. Save tables to `06_outputs/tables/`.
+5. Save papers to `06_outputs/papers/`.
+6. Save AI usage records to `06_outputs/ai_usage/`.
+7. Do not overwrite raw data or raw papers.
+8. Keep scripts reproducible.
+
+---
+
+## 9. Writing requirements
+
+1. The abstract must include problem, method, result, and conclusion.
+2. Avoid unsupported claims such as “the result is good” or “the model is robust”.
+3. Every conclusion must be traceable to data, formulas, experiments, figures, tables, or references.
+4. Do not overstate model performance.
+5. Explain limitations honestly.
+6. Make subproblems connected through data flow, model flow, and conclusion flow.
+
+---
+
+## 10. Completion criteria
+
+For each excellent paper, the completed output should include:
+
+1. One case study.
+2. Several knowledge cards.
+3. Updated index files.
+4. Updated task-type views.
+5. Pipeline pattern updates when applicable.
+6. Clear notes on transferable and non-transferable parts.
+
+For each new competition problem, the completed output should include:
+
+1. Problem understanding summary.
+2. Subproblem task graph.
+3. Domain analysis when needed.
+4. At least three candidate modeling routes.
+5. Selected final modeling route.
+6. Model interface audit.
+7. Feasibility test results.
+8. Figure and table plan.
+9. Validity audit.
+10. AI usage record when required.
+
+
+## 11. Skill system evolution
+
+All Skills in this repository are allowed to evolve through excellent-paper training and modeling-project review.
+
+After each excellent paper or practice project, use `skill-evolution-manager` to decide whether new knowledge should update:
+
+1. Knowledge Cards
+2. Pipeline Patterns
+3. Skill references
+4. Skill templates
+5. Skill checklists
+6. Skill scripts
+7. SKILL.md
+8. A new Skill
+
+Do not modify Skills automatically.
+
+`SKILL.md` should remain short, stable, and focused on task scope, reasoning order, required output, and core rules.
+
+Detailed reusable knowledge should be stored in `references/`.
+
+Repeated output structures should be stored in `templates/`.
+
+Repeated review criteria should be stored in `checklists/`.
+
+Repeatable mechanical operations should be stored in `scripts/`.
+
+Every Skill update must be recorded in:
+
+`02_knowledge_base/00_indices/skill_update_log.md`

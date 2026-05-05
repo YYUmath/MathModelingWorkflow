@@ -1,133 +1,37 @@
 ---
 name: visualization-designer
-description: 当用户要求设计数学建模论文图表、优化已有图、生成 matplotlib 代码、统一中文论文图表风格、规划图表清单或说明每张图支撑哪个结论时使用。
+description: Design mathematical modeling paper figures and tables that support conclusions, using clean Chinese paper style and reproducible plotting code.
 ---
 
-# 可视化设计 Skill
+# Visualization Designer
 
-## 1. 任务目标
+Use this skill when designing figures or tables for a mathematical modeling paper.
 
-设计和生成数学建模论文图表，使每张图都服务于模型解释、结果展示或论文结论，而不是只追求美观。
+## Goal
 
-## 2. 使用场景
+Design figures and tables that support reasoning and conclusions.
 
-当用户提出以下任务时，应使用本 Skill：
+## Required output
 
-1. 设计论文图表方案。
-2. 优化已有图表。
-3. 生成中文论文风格 matplotlib 代码。
-4. 统一图表字体、坐标轴、图例和输出格式。
-5. 说明每张图应放在论文哪里。
-6. 说明每张图支撑哪个结论。
-7. 为结果分析、灵敏度分析、模型对比设计图表。
+1. Figure or table list.
+2. Purpose of each figure or table.
+3. Supported conclusion.
+4. Required data.
+5. Recommended plot type.
+6. File path.
+7. Reproducible code suggestion.
 
-## 3. 输入要求
+## Style rules
 
-应识别：
+- Use clean background.
+- Use clear axes and units.
+- Avoid cluttered legends.
+- Avoid decorative plots that do not support reasoning.
+- Use restrained colors for Chinese paper style.
+- Save figures to `06_outputs/figures/`.
 
-1. 项目文件夹。
-2. 数据文件或结果文件。
-3. 图表所在论文部分。
-4. 图表目的：
-   - 数据描述
-   - 模型验证
-   - 方法对比
-   - 灵敏度分析
-   - 预测结果
-   - 优化结果
-   - 机理解释
-   - 结论支撑
+## Rules
 
-## 4. 执行步骤
-
-1. 阅读结果表、脚本或模型报告。
-2. 判断哪些结论需要图表支撑。
-3. 对每张图定义：
-   - 图名
-   - 论文位置
-   - 数据来源
-   - 图表类型
-   - 横轴
-   - 纵轴
-   - 图例
-   - 图注
-   - 支撑的结论
-   - 输出路径
-4. 使用中文数学建模论文风格：
-   - 白底
-   - 坐标轴清晰
-   - 配色克制
-   - 标签可读
-   - 图例不遮挡数据
-   - 图内一般不放标题，标题放在论文图注中
-   - PNG 保存为 300 dpi
-   - 需要时同时保存 PDF 或 SVG 矢量图
-5. 生成可复用 matplotlib 代码。
-6. 图表保存到：
-   - `04_projects/<项目名>/figures/`
-   - 或 `06_outputs/figures/`
-7. 生成图表规划文件：
-   - `04_projects/<项目名>/figure_plan.md`
-
-## 5. 输出格式
-
-图表规划文件结构：
-
-# 图表规划
-
-| 图号 | 文件名 | 论文位置 | 图表目的 | 数据来源 | 支撑结论 |
-|---|---|---|---|---|---|
-
-## 图表详情
-
-### 图 1：<图名>
-
-- 图表类型：
-- 横轴：
-- 纵轴：
-- 图例：
-- 图注：
-- 支撑结论：
-- 输出路径：
-- 代码文件：
-
-## 6. 代码风格要求
-
-matplotlib 代码应优先包含：
-
-- 中文字体设置
-- 负号正常显示
-- 白底
-- 合理线宽
-- 合理字号
-- 图例位置不遮挡
-- `tight_layout`
-- `savefig` 保存图片
-
-建议基础设置：
-
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-
-plt.rcParams["font.sans-serif"] = ["SimSun", "Microsoft YaHei", "SimHei"]
-plt.rcParams["axes.unicode_minus"] = False
-
-## 7. 完成标准
-
-只有满足以下条件，才算完成：
-
-1. 每张图都支撑一个具体结论。
-2. 每个坐标轴都有含义或单位。
-3. 图例清晰。
-4. 图表文件已经保存。
-5. 代码可以复现图表。
-6. 提供论文中可用的图注。
-
-## 8. 禁止事项
-
-1. 不做没有分析意义的装饰图。
-2. 默认不使用过度鲜艳配色。
-3. 不用视觉技巧掩盖模型效果差的问题。
-4. 中文论文不要默认使用英文坐标标签，除非用户明确要求。
-5. 没有灵敏度或不确定性分析时，不声称“鲁棒性强”。
+- Every figure must support a conclusion.
+- Every table must have a clear role.
+- Do not generate figures that cannot be reproduced.

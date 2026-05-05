@@ -1,132 +1,39 @@
 ---
 name: chinese-paper-writer
-description: 当用户要求撰写、润色或检查中文数学建模论文，包括摘要、问题重述、问题分析、模型假设、符号说明、模型建立、模型求解、结果分析、灵敏度分析、模型评价和结论时使用。
+description: Draft or revise Chinese mathematical modeling paper sections with rigorous logic, traceable conclusions, clear structure, and competition-style expression.
 ---
 
-# 中文论文写作 Skill
+# Chinese Paper Writer
 
-## 1. 任务目标
+Use this skill when writing or revising Chinese mathematical modeling paper sections.
 
-生成、整理或润色中文数学建模论文内容，强调逻辑严谨、结论可追溯、表达符合中文数学建模论文规范。
+## Goal
 
-本 Skill 必须基于已有材料写作，不能编造结果。
+Write rigorous Chinese mathematical modeling text that connects problem analysis, model construction, results, and conclusions.
 
-## 2. 使用场景
+## Required principles
 
-当用户提出以下任务时，应使用本 Skill：
+1. Do not exaggerate model performance.
+2. Every conclusion must be supported.
+3. Explain variables, formulas, data, figures, and results clearly.
+4. Keep subproblems connected.
+5. Avoid empty claims.
 
-1. 写中文数学建模论文某一节。
-2. 写摘要。
-3. 写模型建立。
-4. 写结果分析。
-5. 写灵敏度分析。
-6. 写模型评价。
-7. 润色中文论文语言。
-8. 检查论文逻辑是否严谨。
-9. 把代码结果、图表和公式转成论文表达。
+## Standard structure
 
-## 3. 输入要求
+1. Problem restatement.
+2. Problem analysis.
+3. Assumptions.
+4. Symbol description.
+5. Model establishment.
+6. Model solution.
+7. Result analysis.
+8. Sensitivity or robustness analysis.
+9. Model evaluation and improvement.
 
-应识别已有材料：
+## Rules
 
-1. 题目分析：
-   - `problem_analysis.md`
-2. 模型报告：
-   - `model_feasibility_report.md`
-   - 模型说明文件
-3. 代码输出：
-   - 图表
-   - 表格
-   - 日志
-4. 知识库：
-   - `02_knowledge_base/writing_patterns.md`
-   - `02_knowledge_base/modeling_patterns.md`
-5. 目标章节：
-   - 摘要
-   - 问题重述
-   - 问题分析
-   - 模型假设
-   - 符号说明
-   - 模型建立
-   - 模型求解
-   - 结果分析
-   - 灵敏度分析
-   - 模型评价
-   - 结论
-   - 附录
-
-如果关键结果缺失，应写框架并明确标注待补充内容。
-
-## 4. 执行步骤
-
-1. 阅读相关项目文件。
-2. 判断每个结论由什么支撑：
-   - 公式
-   - 数据
-   - 代码结果
-   - 表格
-   - 图
-   - 文献
-3. 只写有支撑的结论。
-4. 对必要但证据不足的部分，使用明确占位符：
-   - `[待补充：数据结果]`
-   - `[待补充：图表编号]`
-   - `[待补充：参考文献]`
-5. 使用中文数学建模论文风格：
-   - 简洁
-   - 严谨
-   - 不夸大
-   - 变量前后一致
-   - 结果表达有证据
-   - 避免空泛赞美
-6. 写摘要时包含：
-   - 问题背景
-   - 方法
-   - 关键定量结果
-   - 结论
-   - 模型优点
-7. 写模型评价时包含：
-   - 优点
-   - 局限
-   - 灵敏度或稳健性证据
-   - 改进方向
-
-## 5. 输出格式
-
-默认使用 Markdown，除非用户明确要求 Word 或 LaTeX。
-
-每节建议结构：
-
-## <章节标题>
-
-<正文内容>
-
-### 使用证据
-
-- 公式：
-- 表格：
-- 图：
-- 代码文件：
-- 数据来源：
-- 参考文献：
-
-## 6. 完成标准
-
-只有满足以下条件，才算完成：
-
-1. 每个主要结论都有证据。
-2. 没有虚构参考文献。
-3. 没有虚构数值结果。
-4. 变量前后一致。
-5. 图表引用明确。
-6. 证据不足处已经标记。
-7. 语言适合中文数学建模论文。
-
-## 7. 禁止事项
-
-1. 不编造数值结果。
-2. 不编造参考文献。
-3. 没有证据时，不写“效果较好”“鲁棒性强”“精度较高”。
-4. 不复制往年优秀论文原文。
-5. 不把 AI 生成假设写成已经证明的事实。
-6. 不在证据不足时消除不确定性。
+- Do not write unsupported claims such as “效果较好” unless supported by metrics.
+- Do not hide model limitations.
+- Do not copy excellent-paper wording.
+- Keep terminology consistent.
