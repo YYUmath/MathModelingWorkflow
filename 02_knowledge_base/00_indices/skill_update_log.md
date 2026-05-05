@@ -32,3 +32,48 @@ Each update should be traceable to:
 - Risk:
 - Human approval:
 - Git commit:
+
+### Update ID: 2026-05-05-CUMCM-2025-A-paper-A-event-window-skill-support
+
+- Date: 2026-05-05
+- Source paper or project: `00_raw_papers/CUMCM/2025_A/excellent_papers/paper_A.pdf`
+- Related case study: `02_knowledge_base/01_case_studies/CUMCM_2025_A_paper_A_case_study.md`
+- Related knowledge cards:
+  - `02_knowledge_base/02_knowledge_cards/problem_decomposition/CUMCM_2025_A_progressive_resource_expansion.md`
+  - `02_knowledge_base/02_knowledge_cards/model_modules/CUMCM_2025_A_geometric_visibility_smoke_sphere.md`
+  - `02_knowledge_base/02_knowledge_cards/model_interfaces/CUMCM_2025_A_kinematics_to_bool_interval_interface.md`
+  - `02_knowledge_base/02_knowledge_cards/data_processing/CUMCM_2025_A_result_template_field_mapping.md`
+  - `02_knowledge_base/02_knowledge_cards/validation/CUMCM_2025_A_discretization_sensitivity_validation.md`
+  - `02_knowledge_base/02_knowledge_cards/visualization/CUMCM_2025_A_strategy_result_tables_as_visual_evidence.md`
+  - `02_knowledge_base/02_knowledge_cards/writing/CUMCM_2025_A_mechanism_to_optimization_narrative.md`
+  - `02_knowledge_base/02_knowledge_cards/pitfalls/CUMCM_2025_A_decomposition_and_artifact_verification_risk.md`
+- Related pipeline pattern: `02_knowledge_base/03_pipeline_patterns/mechanism_event_window_resource_expansion_pipeline.md`
+- Target Skill:
+  - `pipeline-pattern-matcher`
+  - `model-interface-auditor`
+  - `model-validity-auditor`
+  - `model-feasibility-tester`
+  - `visualization-designer`
+  - `chinese-paper-writer`
+- Changed files:
+  - `.agents/skills/pipeline-pattern-matcher/references/event_window_resource_expansion.md`
+  - `.agents/skills/pipeline-pattern-matcher/templates/event_window_pipeline_template.md`
+  - `.agents/skills/model-interface-auditor/references/boolean_event_interval_interfaces.md`
+  - `.agents/skills/model-interface-auditor/checklists/event_window_interface_checklist.md`
+  - `.agents/skills/model-interface-auditor/templates/event_window_interface_audit_template.md`
+  - `.agents/skills/model-validity-auditor/checklists/decomposition_and_deliverable_traceability_checklist.md`
+  - `.agents/skills/model-feasibility-tester/references/discretization_sensitivity_for_event_windows.md`
+  - `.agents/skills/model-feasibility-tester/checklists/discretization_boundary_checklist.md`
+  - `.agents/skills/visualization-designer/references/optimization_strategy_result_tables.md`
+  - `.agents/skills/visualization-designer/templates/strategy_result_table_template.md`
+  - `.agents/skills/chinese-paper-writer/references/mechanism_to_optimization_narrative.md`
+  - `.agents/skills/chinese-paper-writer/templates/mechanism_optimization_section_template.md`
+  - `02_knowledge_base/00_indices/skill_update_log.md`
+- Update type:
+  - references update
+  - templates update
+  - checklists update
+- Reason: The CUMCM 2025 A paper analysis produced a reusable event-window resource expansion chain: shared mechanism model, boolean event judgment, interval objective, progressive resource optimization, decomposition, and deliverable traceability. The knowledge is broadly useful but too detailed for any `SKILL.md`, so it was stored in references, templates, and checklists.
+- Risk: Do not apply this pattern to unrelated multi-question problems without a shared state mechanism and event-window interface. Decomposition routes must still be audited against the original global objective.
+- Human approval: User explicitly approved the listed files in chat on 2026-05-05.
+- Git commit: not committed
