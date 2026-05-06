@@ -45,6 +45,14 @@ Codex should follow the workflow below whenever working in this repository.
 - `06_outputs/ai_usage/`: AI usage records.
 
 ---
+---
+
+## 2.1 External Skill routing
+
+- Use `nature-figure` as a high-quality scientific figure reference. In mathematical modeling projects, it is only a supplement to `visualization-designer`; it must not sacrifice problem interpretability, Chinese mathematical modeling paper conventions, or reproducibility just to imitate Nature-style figures.
+- Use `nature-polishing` to assist with English scientific expression and language polishing. In Chinese mathematical modeling papers, it is only a language-level reference; it must not replace `chinese-paper-writer` for structure, evidence checking, conclusion support, or final paper review.
+
+---
 
 ## 3. Excellent-paper training workflow
 
