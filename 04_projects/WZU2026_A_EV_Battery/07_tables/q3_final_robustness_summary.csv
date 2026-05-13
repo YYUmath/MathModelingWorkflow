@@ -1,0 +1,3 @@
+﻿scenario,scenario_label,n_samples,feasible_rate,capacity_mean_kwh,capacity_q05_kwh,capacity_q50_kwh,capacity_q95_kwh,cost_mean_yuan,modal_package,modal_package_frequency
+city,城市通勤,160,1.0,43.75529124575405,42.70751498122468,43.708888838945185,44.77446249431869,45454.613918077586,CTC+全铝,1.0
+long,长途出行,160,1.0,97.79185725311977,95.62338170510384,97.83918328468798,99.73581603896359,89045.9053646164,CTC+全铝,1.0

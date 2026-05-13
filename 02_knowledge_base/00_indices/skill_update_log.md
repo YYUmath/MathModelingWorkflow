@@ -77,3 +77,16 @@ Each update should be traceable to:
 - Risk: Do not apply this pattern to unrelated multi-question problems without a shared state mechanism and event-window interface. Decomposition routes must still be audited against the original global objective.
 - Human approval: User explicitly approved the listed files in chat on 2026-05-05.
 - Git commit: not committed
+
+
+## 2026-05-07 OCR Evidence Update
+
+- Human approval: user requested full-paper OCR, confidence improvement, pattern/skill update, and new knowledge cards.
+- OCR engine: existing `paddleocr-local` environment via bridge scripts.
+- Generated candidate cards: `02_knowledge_base/02_knowledge_cards/ocr_candidate_cards_20260507/`
+- Generated candidate pipeline patterns: `02_knowledge_base/03_pipeline_patterns/ocr_candidates_20260507/`
+- Skill reference/checklist updates:
+  - `.agents/skills/code-reproduction-orchestrator/references/ocr_reproduction_workflow.md`
+  - `.agents/skills/knowledge-card-builder/checklists/ocr_candidate_card_checklist.md`
+  - `.agents/skills/pipeline-pattern-matcher/references/ocr_pipeline_candidate_rules.md`
+- Conservative boundary: no SKILL.md changed; OCR-only materials remain R1/candidate until runnable reproduction.

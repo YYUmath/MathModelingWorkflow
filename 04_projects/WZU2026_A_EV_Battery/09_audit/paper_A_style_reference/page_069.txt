@@ -1,0 +1,68 @@
+201
+22
+203
+nunToReplace-elitCount;
+204
+vorstIdx=sortedIdx(ead-nunToReplace +1:end);
+205
+200
+novPop(vorstIdx.:)=elitPreserve;
+207
+nevFit(vorstIdx）=elitFitPreserve;
+26a
+nevConsphis（vorstIdx）=elitConsPreserve;
+200
+end
+270
+Pop=newPop;
+27:
+ead
+2+2
+ara
+274
+function[1.12,13]=getDiffIdx(candidates,1)
+275
+candidates = setdiff(candidates,1);
+2ne
+11=candidates(randi(length(candidates）));
+srr
+candidates = setdiff(candidates,i1);
+2n8
+12=candidates(randi(leagth(candidates)));
+ara
+13=candidates(rand1(length(cand1dates）));
+2.80
+end
+28:
+282
+202
+function fits =zyObj(Pop.sample_dota）
+fy1_pos0=[17800,0,1800];
+fy2_po80=[12000,1400,1400];
+fy3_pos0=[6000,-3000,700];
+[aample_nun,-]=size(sanple_dots);
+popeize=size(Pop);
+len- popsize(1）;
+f1ts=zoros(len,1);
+v_fy1_vec=[cos（Pop（:，1））,in（Pop(:，1)），zeros（len,1）];
+202
+v_fy2_vec=[cos（Pop（:，2)),sin（Pop(:，2)），zeros(len,1）];
+298
+v_fy3_vec=[cos（Pop（:，3））,sin（Pop（:，3）），zeros（len，1）];
+294
+v_fy1_mum=Pop（:,4);
+v_fy2_num=Pop(：,5）;
+0
+v_fy3_mun=Pop(：,6);
+29r
+fly_tsse1= Pop(:,7);
+208
+drop_time1= Pop(:,10）;
+223
+fly_tine2=Pop(:,8）;
+300
+drop_ti=e2- Pop(:,11);
+中国大学生在
+20:
+fly_tie3= Pop(:,9);
+dxs.moe.gov.cn

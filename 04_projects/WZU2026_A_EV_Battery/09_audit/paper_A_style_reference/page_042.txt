@@ -1,0 +1,74 @@
+143
+start_tize2=nid;
+144
+else
+145
+end_tine2=nid;
+140
+end
+147
+end
+148
+t2=（end_tine2+start_tine2)/2;
+140
+t=t2-t1;
+150
+ead
+15:
+182
+space=[2*p1,70.10,10]/100;
+15a
+1b-[0,70,0,0];
+104
+ub= [2p1,140,1,10];
+155
+150
+longest_t=0:
+167
+best_x=zeros(1,4);
+158
+100
+for epoch = 1:1
+140
+longest_ts=zeros(200o,1）;
+161
+best_xs=zero8（2000,4）;
+162
+parfor batch= 1:2000
+163
+x=1b+raad（1,4).*(ub-1b）;
+104
+while get_last_time（[cos（x（1）），sin（x（1））,]，x（2)，())，
+sanple_dots)<=0
+145
+x=1b+rand（1，4）.*(（ub-1b）;
+108
+end
+1e7
+k=0;
+168
+while k<8
+109
+ans_ischanged = false;
+:70
+fori=1:4
+171
+x_tenp=x;
+172
+x_tenp(i）=x_tenp(i）+space（i）/2k;
+178
+t=get_last_tine（[cos(x_tenp（1））,sin（x_temp（1)）,0]
+x_tenp（2）,x_teap(3),x_tep(4）,saaple_dots）;
+174
+if t>longest_ts(batch)
+Ts
+best_xs(batch,:）=x_tep;
+7e
+longest_ts(batch)=t;
+ans_ischanged =true;
+学生在
+end
+x_tenp=x;
+x_te=p(i）=
+t=get_last_tine（[cos（x_to=p（1））sin(x_texp
+x_tenp（i）-space（i）

@@ -1,0 +1,22 @@
+# OCR Candidate Knowledge Card: CUMCM_2025_C_excellent_papers_paper_A
+
+- source_paper: `CUMCM/2025_C/excellent_papers/paper.pdf`
+- source_case: `ocr_case_studies/CUMCM_2025_C_excellent_papers_paper_A_ocr_case_study_candidate.md`
+- evidence_source: `00_raw_papers/_training_outputs_20260507/ocr/text_cache_paddle/CUMCM_2025_C_excellent_papers_paper_A_paddleocr_full.txt`
+- reproduction_level: R1_OCR_TEXT_ONLY
+- is_real_data_reproduced: false
+- is_synthetic_data_reproduced: false
+- knowledge_type: model_module_candidate
+- task_tags: statistics, classification, risk_analysis, optimization
+- model_tags: 回归, 分组优化, 风险函数, 误差敏感性, 分类判别
+- domain_tags: 医学统计/分组决策/异常判别
+- reusable_unit: 带检测误差的分组时点优化与异常判定
+- input_type: official problem + attachments + OCR paper text
+- output_type: candidate model chain, not verified result
+- applicable_conditions: similar task chain with clear variables, constraints, and output tables
+- unsuitable_conditions: formula missing, OCR low quality, no runnable reproduction
+- reusable_parts: problem decomposition, input-output chain, validation checklist ideas
+- non_reusable_parts: paper-specific values, final result tables, parameter values, conclusions
+- risk_of_blind_imitation: high until R2/R3 reproduction exists
+- recommended_combinations: code-reproduction-orchestrator, model-interface-auditor, model-validity-auditor
+- reproduction_suggestions: build minimal script with real attachments; compare at least one paper table or figure structure

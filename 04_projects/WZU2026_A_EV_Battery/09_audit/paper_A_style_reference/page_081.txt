@@ -1,0 +1,70 @@
+fy3_f1y_pos=fy3_pos0+u（(6）*u（9）.*v_fy3_vec;
+fy3_explode_pos=fy3_f1y_pos+u（6）u（12）.*v_fy3_vec+[0.0,-0.5+u（12）2*g
+；%使用vy3_vec
+fprintf（第三颗烟幕干扰弹的投放坐标是（%f，%，%f），第三颗细票干扰弹的起爆至
+标是（%f，zf，xf）\n，fy3_fiy_pos，fy3_ezplode_pos）
+214
+215
+216
+21
+218
+function fits= nyObj(Pop.sazple_dota)
+210
+fy1_pos0= [17800,0,1800];
+220
+fy2_p0s0=[12000,1400.1400]:
+221
+fy3_p0s0-[6000,-3000,700];
+222
+[sample_nun.-]=size(saple_dots);
+228
+popsize = size(Pop);
+234
+len= popsize(1);
+225
+fits= zeros（len.1):
+22e
+v_fy1_vec=[con（Pop(:,1)),sin（Pop(:，1)）,zeros(len,1）];
+22r
+v_fy2_vec=[co8(Pop(:，2)),sin（Pop(:，2)),zero8(len，1)];
+228
+v_fy3_vec=[cos（Pop(:，3)）,sin(Pop(:，3))，zeros（len,1）;
+220
+v_fy1_num= Pop(:,4);
+250
+v_fy2_num=Pop(:,5);
+231
+v_fy3_mum=Pop(:,6）;
+23
+fly_time1=Pop(:,7);
+258
+drop_time1= Pop(:,10);
+234
+fly_tine2=Pop(:,8);
+288
+drop_time2=Pop(:,11）;
+238
+fly_tine3=Pop(:,9）;
+287
+drop_tize3= Pop(:,12);
+258
+230
+fori=1:len
+240
+%为每个采样点计算其总的有效遮藏区间（并集）
+241
+undons_per_saxple = cell(sanple_nun,1);
+242
+for j=1:sazple_nu
+243
+[-,t1，t2]=get_last_ti=e(fy1_po=0.v_fy1_vec(1.
+v_fyi_num（1）,fly_time1(1），drop_time1（1）,sanple_dots
+:)）;
+2.44
+[-,t3,t4]=get_last_tize（fy2_pos0,v_fy2_vec(i,
+v_fy2_num（1）,fly_time2（1）
+:）
+drop_time2(i）,sanple_dots（1.
+:)）;
+245
+[-，t5,t6]=got_last_tie（fy3_po0.v_fy3_vec(1,:)，

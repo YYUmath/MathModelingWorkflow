@@ -1,0 +1,66 @@
+103
+time_steps=500000;
+103
+state= zeros(sample_nun,3);
+104
+fully0w1=false;
+1os fully0W2=false;
+1s fully0W3=false;
+sor partow= fale;
+108 start_t1 = 0;
+100 end_t1 = 0;
+110 start_t2=0;
+1end_t2=0;
+112start_t3=0;
+end_t3=0;
+114
+start_t=0;
+end_t4=0;
+117
+fort=linspace(0,65,tine_steps)
+1.18
+=1_pos==1_po=0+t*v_=1_vec*v_1_num;
+110
+forj=1:sanple_num
+120
+ift >explode_time1
+131
+sokei_pos=fy1_poso+explode_time1*v_fyi_vec*v_fy1_nun
++[0.0.-0.5+g*（explode_tino1-drop_ti=e1）2]+[0.0.-3*（t-
+explode_time1)];
+:22
+if（isoverwheln（=1_poe.soke1_pos.sazple_dots（j.:）））
+12
+state(j,1)=1;
+124
+else
+125
+state(j,1)=0;
+126
+end
+127
+ead
+128
+129
+if t > explode_time2
+1.00
+snoke2_pos=fy2_pos0+explode_tine2+v_fy2_vec*v_fy2_nun
++[0,0,-0.5*g*（explode_tine2-drop_ti=e2）2]+[0.0.-3*（t-
+explode_time2)];
+1.91
+if（isOverwheln(m1_pos,amoke2_pos,sample_dots(j.:)))
+122
+state(j,2）=1;
+188
+else
+1.34
+state(j,2）=0;
+1.05
+end
+1.30
+end
+137
+中国大学生在
+1.00
+ift>explode_time3
+dxs.moe.gov.cn

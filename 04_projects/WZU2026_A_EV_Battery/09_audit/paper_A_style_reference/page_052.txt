@@ -1,0 +1,40 @@
+smoke_val1d_time=20;
+g=9.8;
+=1_po00-[20000.0.2000];
+v_=1_vec=-n1_pos0/norm(=1_pos0);
+v_=1_n=300;
+fy1_pos0=[17800,0,1800];
+v_fyi_vec=v_fy1_vec/norm（v_fy1_vec）;
+smoke_poso-fy1_pon0+（fly_time+drop_tine）.*v_fy1_num.*v_fy1_vec;
+smoke_poa0（3）=smoke_poa0（3）-0.5+gdrop_tine2;
+start_tize=fly_time+drop_time;
+end_tine=snoke_valid_time+start_time;
+%先找一个时间点，这时目标被遮蔽。
+%这个点的候选时间点
+candidate_tine=[start_time,(start_tine+end_time）/2.end_tie];
+time_in_found = falee;
+overvhel=_tine=0;
+start_tine1 =start_tine;
+end_time2=end_tine;
+while -tize_is_found
+iflength(candidate_time）>63
+t1=0;
+t2=0;
+return;
+ead
+1dx=2;
+fort=candidate_time（2:2:end-1）
+n1_pos==1_pos0+t*v_m1_num*v_m1_vec;
+snoke_pog=snoke_poso;
+soke_pos(3）=szoke_pos(3)-3*(t-fly_tine-drop_tie);
+if1sOverwheln(=1_pos,amoke_pos,sample_dot)
+time_is_found=true;
+overvheln_tize=t;
+start_tine1=candidate_time(idx-1）;
+end_time2=candidate_tine（1dx+1);
+break;
+end
+idx=idx+2;
+中国大学生在
+end
+dxs.moe.

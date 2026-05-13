@@ -1,0 +1,53 @@
+3 end
+%文件：IntervalUnon.m
+2作用：将多个区间合并成一个规范的集合
+function merged= IntervalUnon(intervals)
+%将多个区间合并成一个规范的集合
+if isonpty(intervale)
+merged=zeros(o,2);
+return;
+end
+intervale= sortrovs(intervale,1);
+11
+zerged= intervals(1.:);
+12
+%通历剩余区间并合并
+:4
+fori=2:size（intervals,1)
+18
+cuxrent_interval=intervals(i,:);
+18
+pre_interval=nerged(end,:);
+:7
+1.8
+if current_interval（1）<= pre_interval(2)
+19
+nerged(end,2)=max(pre_interval(2),current_interval(2));
+2
+else
+21
+merged= [merged；current_interval];
+22
+end
+2
+end
+24
+end
+x文件：isOverhelm.m
+%作用：判断导弹与目标之间的视线是否被烟幕选挡
+functionoverwhelmed= isovervheln(missile_pos,smoke_pos,canple_dote）
+[sanple_nun,-]=size(sanple_dots);
+sample_num=floor(saple_num/2);
+d=sanple_dots-repmat(issile_pos,sanple_num+2,1);
+oc=nissile_pos- smoke_pos;
+10
+a=sun（d.d,2）;
+1
+b=2*su（repmat（oc
+12
+c= dot(oc,oc)-100;
+中国大学生在
+:
+discrininant=b.2
+14
+dxs

@@ -1,0 +1,77 @@
+430
+431
+ifall（state(:,2)==1）
+4:22
+if-fully0w2
+423
+fprintf（"zfs时第二个烟幕干扰弹开始生效\n，t）；
+424
+fullyow2= true;
+425
+end
+428
+else
+427
+iffully0W2
+428
+fprintf（"%f=时第二个烟票干扰弹开始失效\n"，t）；
+429
+fullyow2-false;
+430
+ead
+431
+ead
+432
+433
+ifall(state(:,3）--1）
+434
+1f -fully0w3
+438
+fprintf（"fa时第三个烟幕干扰弹开始生效\n，t）；
+41g
+fullyOW3 = true;
+427
+end
+4.28
+else
+439
+if fully0w3
+44
+fprintf（"%时第三个烟幕干扰弹开始失效\n，t）;
+441
+fully0W3= false;
+442
+ond
+441
+end
+444
+465
+ifal1（um（state，2）>=1）-a11（state（:,1）-=1）&-a11（state（：，2）
+==1）-a11（state（:,3）==1）
+440
+if -partow
+447
+fprintf（"fs时只有多个烟幕干扰弹才能生效lm"，t）；
+448
+partow=true;
+440
+end
+450
+else
+451
+if partow
+452
+fprintf（"%fa时即使有多个烟幕干扰弹都无法生效\n"，t）;
+453
+partow = false;
+404
+end
+455
+end
+456
+457
+end
+45a
+中国大学生在
+4.54
+fprintf（*最大有效蔽时间是f\n，-mi

@@ -1,0 +1,54 @@
+400
+fprintf（*无人机速度方向方向角为：f°，速度大小为：fm/sn"，u（1）36/p，u
+(2));
+401
+fy1_fly_pos=fy1_pos0+u（3）*u（2）.*v_fy_vec;
+4fy1_explode_pos=fy1_fly_pos+u（4)u(2)*v_fy_vec+[0,0-0.5+u（4）2+g];
+fprintf（*第一颗烟幕干扰弹的投放坐标是（%f，%f，f），第一颗烟幂干扰弹的起爆至
+标是（%f，%f，%f)\n"，fyi_fly_pos，fyi_ezplode_pos);
+405
+4fy1_fly_pos=fy1_pos0+（u（3）+u（5）+1）u（2）.*v_fy_vec;
+fy1_explode_pos=fy1fly_pos+u(6)*u（2)*vfy_vec+[0,0-0.5u（2+g];
+fprintf(*第二颗烟幕干扰弹的投放坐标是（%f，%，%f），第二颗烟等干扰弹的起爆至
+标是（xf，xf，xf）\s，fyi_fly_poo，fyi_ezplode_pos);
+400
+40fy1_fly_pos=fy1_poe0+（u（3）+u（5）+u（7）+2）u（2）.v_fy_voc;
+fyi_explode_pos=fy1_fly_pos+u（8)*u（2)v_fy_vec+[0,0,-0.5*u（8）2*g];
+[t1,t2]=get_last_tine(v_fy_vec,u（2）,u（3)+u(5)+u(7）+2,u(8）,sample_dots
+）;
+7fprintf（*第三颗烟幕干扰弹的投放坐标是（%，%f，%f），第三颗烟票干扰弹的起爆
+标是（%f，xf，xf）\s",fyi_fly_pos，fyi_ezplode_pos);
+：文件：fourth_DE.m
+：作用：使用差分进化算法求解第四问。
++
+4
+clear;
+5
+clc;
+if isempty（gep('nocreate)）
+:
+parpool(8);
+。
+end
+10
+sazple_nun=3-10;
+11
+sample_dots= zeros(saple_nun,3);
+12idx= 1;
+13
+forh-linspace（0,10.3）
+:4
+for theta=linspace(0.2*pi,sanple_num/2）
+15
+sanple_dots（idx:）=[7cos（theta）7sin（theta）+200，h];
+:0
+idx=idx+1;
+17
+end
+18
+end
+10
+%%
+中国大学生在
+20
+21

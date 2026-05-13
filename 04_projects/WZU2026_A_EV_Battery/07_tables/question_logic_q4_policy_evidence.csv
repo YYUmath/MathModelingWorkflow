@@ -1,0 +1,6 @@
+﻿target,model_evidence,result,suggestion
+enterprise_r_and_d,Q1 compliance coupling + Q2 long-trip capacity interval,long trip requires about 90-107 kWh under main scenarios,"optimize battery mass efficiency, certified consumption, and long-trip energy use jointly"
+capacity_selection,Q2 best_by_xb,"xb=55.0: 100.0 kWh, CTP_CTB_100kg; xb=60.0: 98.0 kWh, CTP_CTB_100kg; xb=65.0: 96.0 kWh, CTP_CTB_100kg",use scenario-based capacity bands instead of one unconditional capacity
+lightweight_strategy,Q3 lightweight gain table,100/150/200 kg packages reduce long-trip minimum capacity by 7/10/13 kWh,"treat lightweight as an economic trade-off, not always-the-more-the-better"
+government_policy,Q1 policy indicator + Q3 ecl_tau sensitivity,representative schemes remain feasible in tested ecl_tau scenarios,clarify compliance data fields and avoid mixing certification consumption with user range
+robustness,Q3 robustness sampling,300/300 feasible; capacity range 78.0-121.0 kWh,keep scenario margins and avoid claiming a unique capacity for all conditions

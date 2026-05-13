@@ -61,9 +61,10 @@ When analyzing an excellent paper, follow this order:
 1. Use `case-study-analyzer` to create a full-problem case study.
 2. Use `knowledge-card-builder` to extract subproblem-level knowledge cards.
 3. Extract or update pipeline patterns when the paper contains a reusable full-problem modeling chain.
-4. Update index files in `02_knowledge_base/00_indices/`.
-5. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
-6. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
+4. Use `code-reproduction-orchestrator` when the paper provides appendix code, pseudocode, datasets, result files, or enough method detail to reproduce code and preserve reusable code patterns.
+5. Update index files in `02_knowledge_base/00_indices/`.
+6. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
+7. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
 
 Do not skip the case study step.
 
@@ -221,6 +222,8 @@ Check:
 
 Use `model-feasibility-tester`.
 
+Use `code-reproduction-orchestrator` together with `model-feasibility-tester` when feasibility testing requires reusable scripts, data-flow planning, run commands, intermediate outputs, or code-to-result traceability.
+
 Before committing to a formal route, run or design minimal reproducible experiments.
 
 Check:
@@ -252,6 +255,19 @@ Then choose:
 3. Abandoned routes and reasons.
 
 ### Stage 9: Produce formal results
+
+Use `code-reproduction-orchestrator` as the code commander when turning the selected route into project code.
+
+It should output:
+
+- code architecture plan
+- `run_all.py` or equivalent main entrypoint
+- data/model/result flow table
+- script responsibility table
+- input-output contract table
+- reproduction commands
+- artifact manifest
+- mapping from code outputs to paper figures, tables, and conclusions
 
 For the selected route:
 
@@ -300,6 +316,8 @@ The paper should include:
 
 Use `model-validity-auditor`.
 
+Use the reproducibility evidence, run commands, and artifact manifest from `code-reproduction-orchestrator` when checking code results.
+
 Check:
 
 1. Whether the model answers the original problem.
@@ -337,6 +355,16 @@ During a live competition:
 7. Do not overwrite raw data or raw papers.
 8. Keep scripts reproducible.
 
+If the task belongs to a project under `04_projects/<project_name>/`, outputs should be saved inside that project by default:
+
+- `04_projects/<project_name>/06_figures/`
+- `04_projects/<project_name>/07_tables/`
+- `04_projects/<project_name>/08_paper/`
+- `04_projects/<project_name>/09_audit/`
+- `04_projects/<project_name>/10_ai_usage/`
+
+Use root-level `06_outputs/` only for global outputs, template tests, cross-project summaries, or non-project tasks.
+
 ---
 
 ## 9. Writing requirements
@@ -359,7 +387,8 @@ For each excellent paper, the completed output should include:
 3. Updated index files.
 4. Updated task-type views.
 5. Pipeline pattern updates when applicable.
-6. Clear notes on transferable and non-transferable parts.
+6. Code reproduction notes and reusable code patterns when appendix code, datasets, or reproducible methods are available.
+7. Clear notes on transferable and non-transferable parts.
 
 For each new competition problem, the completed output should include:
 
@@ -370,9 +399,10 @@ For each new competition problem, the completed output should include:
 5. Selected final modeling route.
 6. Model interface audit.
 7. Feasibility test results.
-8. Figure and table plan.
-9. Validity audit.
-10. AI usage record when required.
+8. Code architecture, run commands, and artifact manifest from `code-reproduction-orchestrator`.
+9. Figure and table plan.
+10. Validity audit.
+11. AI usage record when required.
 
 
 ## 11. Skill system evolution

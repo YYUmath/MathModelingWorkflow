@@ -1,0 +1,63 @@
+B代码（matlab)
+：%文件名：first.m
+2作用：求解第一问，计算有效选藏时间
+4
+clear;
+。
+clc;
+p
+g=9.8;
+。drop_tine=3.6;
+10f1y_tize=1.5;
+last_tine=20;
+12sample_un=2*200000;
+saxple_dots = zeros(sample_nun,3);
+1idx=1;
+15
+forh=[0,10]
+18
+fortheta=linspace(o,2pi,sanple_num/2)
+:7
+sample_dots(idx,:）=[7cos（theta),7*sin（theta)+200,h];
+;
+idx=idx+1;
+10
+end
+20
+end
+31
+22
+function[t1,t2]=get_last_tize(v_fy1_vec,v_fy1_nun,fly_tie
+,sazple_dots)
+专
+28
+if v_fy1_nun>14011 v_fyi_nuz<70
+24
+t1=0;
+25
+t2=0;
+return;
+end
+if fly_time>6511 fly_tine<0
+20
+t1=0;
+30
+t2=0;
+21
+return;
+sa
+end
+sS
+if drop_tine>6511 drop_time<o
+34
+t1= 0;
+86
+t2=0;
+s
+retura;
+s7
+end
+中国大学生在
+38
+if drop_tine+fly_tize>65
+dxs.moe.gov.cn

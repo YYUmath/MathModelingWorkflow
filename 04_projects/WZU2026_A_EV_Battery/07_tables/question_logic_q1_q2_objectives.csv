@@ -1,0 +1,4 @@
+﻿question,objective,metric,direction,code_stage,paper_role
+Q1_Q2,minimize_cost,total_cost,min,representative_best_by_cost,lowest cost feasible candidate
+Q1_Q2,maximize_range,range_margin_km or min_range_margin_km,max,pareto_non_dominated_filter,range and experience proxy
+Q1_Q2,maximize_compliance_margin,compliance_margin,max,pareto_non_dominated_filter,policy compliance safety margin

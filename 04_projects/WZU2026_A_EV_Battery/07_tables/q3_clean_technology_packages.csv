@@ -1,0 +1,6 @@
+﻿name,label,short_label,techs,reduction_kg,order
+P0,无轻量化对照,无轻量化,无,0.0,0
+P_CTP,CTP 包体集成等效减重,CTP,CTP,100.0,1
+P_CTB,CTB 车身电池集成等效减重,CTB,CTB,125.0,2
+P_CTC,CTC 底盘电池集成等效减重,CTC,CTC,150.0,3
+P_CTC_AL,CTC+全铝车身深度轻量化,CTC+全铝,CTC+AL,200.0,4

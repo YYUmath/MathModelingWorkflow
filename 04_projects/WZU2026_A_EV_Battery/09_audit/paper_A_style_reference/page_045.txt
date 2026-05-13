@@ -1,0 +1,43 @@
+e
+parfor1=1:nParticles
+80
+while true
+61
+pa（1）.pos=lb+（ub-1b）.*rand（1.nVar）);
+62
+if pa(1）.pos（3） +pa(1）.pos（4）<=65
+initial_cost=ObjectiveFunction(pa（i）.pos）;
+if initial_cost -=0ll 1>0.1*nParticles
+break;
+end
+end
+end
+%初始化速度
+pa(i).v=zoros（1，nVar）;
+%计算初始代价值
+pa（1).cost=initial_cost;
+%初始化个体最优
+pa（i).best.pos =pa（i）.pos;
+pa（1).best.cost=pa(i）.cost;
+end
+for i=1:nParticles
+12
+%更新全局最优
+7
+if pa(i).best.cost<globalBest.cost
+globalBest= pa(i).best;
+end
+end
+%存储每次选代的金局最优值，用于绘图
+bestCosts=zeros(maxIter,1);
+for it1axIter
+for1=1:nParticles
+%更新速度
+生在
+pa（1).v=vpa(1）.v...
++c1rand（1，nVar）（pa（i).best.pos
+pa(i).pos)
++c2*rand(1，nVar）
+st.poo
+-poa）
+%限制速度

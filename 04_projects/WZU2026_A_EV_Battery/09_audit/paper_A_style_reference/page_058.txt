@@ -1,0 +1,76 @@
+2
+ifj==1
+sol_union-Interva1Unon（[t1,t2;t3,t4;t5,t])；
+aoe
+else
+aor
+break;
+ao8
+end
+309
+else
+810
+sol_undon= IntervalInter(sol_union,IntervalUnion（[t1,t2;
+t3,t4;t5,t6]));
+311
+end
+312
+end
+e1e
+（:)-:))=）=
+01
+puo
+918
+pue
+310
+317
+function consphis=allCons(Pop）
+318
+popsize =size(Pop);
+19
+len= popsize(1);
+820
+ub=repzat（[2pi,140,65,65,65,65,65,65],1n,1);
+321
+1b=repaat（[0,70,0,0,0,0,0,0],1en,1）;
+3.22
+a23
+324
+fly_tine1= Pop(:,3);
+220
+drop_tize1=Pop(:,4):
+320
+327
+fly_time2=Pop(:,5)+fly_ti=e1+1；
+22a
+drop_time2=Pop(:,6);
+3:29
+3.30
+fly_time3=Pop(:,7)+fly_tie2+1;
+881
+drop_time3=Pop(:,8);
+352
+a.sa
+function snoke_z=get_snoke_z(drop_tine,popsize)
+334
+g=9.8;
+3.06
+saoke_z0=1800=ones（popize（1）,1）;
+3.56
+smoke_z=smoke_z0-0.5+g+drop_time.2:
+sa7
+end
+358
+3.39
+consphis=sun（（Pop<1b）+(Pop>ub）,2);
+consphin=consphim+(fly_ti=e1+drop_t
+大学生在
+240
+241
++(f1y_time2+drop_time2>65)...
+342
++（fly_tie3+dro
+P_t5=e3>65)
+243
+dxs.m
+58

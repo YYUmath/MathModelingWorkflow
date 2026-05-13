@@ -1,0 +1,52 @@
+sazple_dots=zeros(sanple_num,3);
+10idx=1;
+forh=[0,10]
+12
+for theta=linspace(0,2pi,sanple_nun/2)
+1
+sample_dots(idx:）=[7cos（theta）,7+in(theta)+200,h];
+:4
+idx=1dx+1;
+18
+end
+1#
+end
+17
+18名定义目标酒数
+1ObjectiveFunction=②（x）-get_last_time（[cos（x（1）），sin（x（1））.0]，x（2）
+，x（3），x(4），saaple_dots）;
+20
+2nVar=4;
+%[角度，速度，飞行时间，投放时间]
+1b=[0,70,0,0];
+2ub=[2*pi,140,65,65];
+24
+naxIter = 1000;
+nParticles = 600;
+=0.9;
+v_dazp=0.996;
+20 c1= 2;
+0c2=2;
+3:
+32
+vel_zax=（ub-1b）0.05;
+vel_min = -vel_nax;
+35
+%初始化粒子结构体
+sr pa.pos = ;
+pa.v-;
+pa.cost = ;
+pa.best.pos=;
+4pa.best.cost =:
+42
+%创建粒子群
+"pa = repmat(pa,nParticles,1);
+45
+e
+47
+globalBest.cost-inf;
+中国大学生在
+48
+globalBest.pos=;
+dxs.moe.gov.cn
+44

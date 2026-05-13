@@ -1,0 +1,7 @@
+﻿xb,scenario,scenario_label,package,package_label,components,reduction_kg,capacity_kwh,cm_kg,e_cert,e_use,range_km,range_margin_km,e_lim,compliance_margin,policy_ok,range_ok,feasible,total_cost,incremental_cost
+55.0,city,city_commute_350km,none,no_lightweight,none,0.0,46.0,1746.0,11.676,11.676,354.57348406988694,4.573484069886945,13.7,2.023999999999999,True,True,True,36800.0,-7200.0
+55.0,long,long_trip_600km,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,100.0,1970.0,13.02,14.972999999999999,601.08194750551,1.0819475055100156,15.0,1.9800000000000004,True,True,True,85000.0,41000.0
+60.0,city,city_commute_350km,none,no_lightweight,none,0.0,45.0,1710.0,11.46,11.46,353.40314136125653,3.40314136125653,13.5,2.039999999999999,True,True,True,36000.0,-12000.0
+60.0,long,long_trip_600km,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,98.0,1928.0,12.768,14.6832,600.6864988558352,0.6864988558352252,14.7,1.9319999999999986,True,True,True,83400.0,35400.0
+65.0,city,city_commute_350km,none,no_lightweight,none,0.0,44.0,1674.0,11.244,11.244,352.187833511206,2.1878335112060086,13.3,2.056000000000001,True,True,True,35200.0,-16800.0
+65.0,long,long_trip_600km,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,96.0,1886.0,12.516,14.3934,600.2751260994622,0.2751260994622271,14.5,1.984,True,True,True,81800.0,29800.0

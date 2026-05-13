@@ -1,0 +1,61 @@
+242
+snoke_pos(3）=snoke_pos(3)-3(=id-fly_tine-drop_tie);
+243
+if is0vervhel(n_pos,smoke_pos,sample_dots)
+204
+start_tize2=nid;
+st
+OST0
+S9E
+:pT= = Z
+a9C
+puo
+248
+end
+242
+t2=（end_tine2+atart_tine2）/2;
+250
+t-t2-t1;
+251
+end
+文件：IntervalInter.m
+作用：计算两个规范化区间并集的交集。
+function inter= IntervalInter(union1,union2）
+if isonpty(unton1）1l isoapty(union2）
+inter=zeros（o,2);
+return;
+end
+p1=1;
+p2=1;
+:
+inter= zoros(o,2);
+:3
+13
+while p1<=size（union1，1）&p2<= size（(union2,1）
+:4
+iv1=union1（p1.：）;
+16
+1v2=union2(p2,:）;
+20
+1
+start=max（iv1（1）.1v2(1））;
+18
+stop=min(iv1(2）,iv2(2））;
+10
+20
+if start < stop
+21
+inter=[inter；[atart,stop]];
+23
+end
+33
+3
+%移动终点较小的那个区间的指针
+1fiv1（2）<iv2(2）
+p1= p1 + 1;
+olse
+p2=p2 +1;
+中国大学生在
+end
+end
+dxs.moe.gov.cn

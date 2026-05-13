@@ -1,0 +1,4 @@
+| scenario | scenario_label | capacity_kwh | battery_mass_kg | energy_density_wh_per_kg | alpha_kg_per_kwh | eta_usable | chi | thermal_durability_index | package | lightweight_kg | curb_mass_kg | cert_consumption_kwh_100km | ecl_limit_kwh_100km | relative_compliance_margin | ideal_scenario_range_km | scenario_range_km | scenario_range_margin_km | H | total_cost_yuan |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| city | 城市通勤 | 53.58 | 295 | 181.6 | 5.506 | 0.8924 | 0.99 | 0.9987 | L200 | 200 | 1535.0 | 10.41 | 12.6 | 0.1738 | 459.3 | 454.7 | 104.7 | 0.4741 | 52865.3 |
+| long | 长途出行 | 92.63 | 510 | 181.6 | 5.506 | 0.8898 | 0.98 | 1.934 | L200 | 200 | 1750.0 | 11.7 | 13.8 | 0.1522 | 612.6 | 600.3 | 0.3183 | 0.6067 | 84106.1 |
