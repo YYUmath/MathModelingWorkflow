@@ -1,6 +1,6 @@
 ---
 name: knowledge-card-builder
-description: Extract reusable subproblem-level knowledge cards from an excellent mathematical modeling paper or case study, including transferability, blind-imitation risk, recommended views, and evidence source.
+description: Extract reusable subproblem-level knowledge cards from an official-source mathematical modeling training sample, official excellent paper, official guidance note, modeling project, or case study, including transferability, blind-imitation risk, recommended views, and evidence source.
 ---
 
 # Knowledge Card Builder
@@ -31,7 +31,7 @@ Use one of the following types:
 Each Knowledge Card must include:
 
 1. card_id
-2. source_paper
+2. source_material
 3. source_case
 4. evidence_source
 5. knowledge_type
@@ -55,7 +55,7 @@ Each Knowledge Card must include:
 ## Rules
 
 - Do not create one large card for the whole paper.
-- Do not copy original paper text.
+- Do not copy original paper or official guidance text.
 - Do not treat paper-specific indicators, parameters, outputs, or conclusions as directly reusable.
 - Each card must state what can be transferred and what cannot be transferred.
 - Each card must include evidence_source.

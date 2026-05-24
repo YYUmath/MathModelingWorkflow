@@ -22,7 +22,8 @@ Use this skill whenever AI assistance affects modeling, coding, writing, visuali
 
 Save records to:
 
-`06_outputs/ai_usage/AI工具使用详情.md`
+- `04_projects/<project_name>/10_ai_usage/AI工具使用详情.md` when the work belongs to a project.
+- `06_outputs/ai_usage/AI工具使用详情.md` only for global outputs, template tests, cross-project summaries, or non-project tasks.
 
 ## Rules
 

@@ -1,13 +1,13 @@
 ---
 name: case-study-analyzer
-description: Analyze an excellent mathematical modeling paper together with the official problem statement when available, focusing on input completeness, artifact verification, evidence confidence, problem fit, subproblem decomposition, modeling pipeline, data flow, model interfaces, transferable experience, and non-transferable parts.
+description: Analyze an official-source mathematical modeling training sample, especially an official excellent paper together with the official problem statement and post-contest guidance when available, focusing on input completeness, artifact verification, evidence confidence, problem fit, subproblem decomposition, modeling pipeline, data flow, model interfaces, transferable experience, and non-transferable parts.
 ---
 
 # Case Study Analyzer
 
-Use this skill when the user asks to analyze an excellent mathematical modeling paper.
+Use this skill when the user asks to analyze an official-source mathematical modeling training sample, especially an official excellent paper.
 
-Whenever available, analyze the excellent paper together with the official problem statement and attachments.
+Whenever available, analyze the excellent paper together with the official problem statement, attachments, result templates, and official post-contest guidance.
 
 ## Goal
 
@@ -20,11 +20,12 @@ The analysis must compare the paper against official problem requirements and ve
 Preferably use:
 
 1. Official problem statement.
-2. Excellent paper.
+2. Official excellent paper.
 3. Attachments, datasets, or supplementary files.
 4. Official result templates when required.
 5. Paper result files, code, or supplementary materials when available.
 6. Competition metadata such as contest, year, problem ID, and award level.
+7. Official post-contest guidance, solution notes, or judging commentary when available.
 
 If the official problem statement is missing, state clearly:
 
@@ -35,13 +36,14 @@ If the official problem statement is missing, state clearly:
 Before the Case Study content, record:
 
 1. Whether the official problem statement exists and is readable.
-2. Whether the excellent paper exists and can be text-extracted.
+2. Whether the official excellent paper exists and can be text-extracted.
 3. Whether the paper is text-based or scanned.
 4. Whether attachments exist.
 5. Whether official result templates exist.
 6. Whether paper result files exist.
 7. Whether code or supplementary materials exist.
 8. Whether paper body tables can be verified against result files.
+9. Whether official post-contest guidance exists and is from an official source.
 
 ## Scanned paper rule
 

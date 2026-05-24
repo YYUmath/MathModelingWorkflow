@@ -11,6 +11,8 @@ Use this skill when designing figures or tables for a mathematical modeling pape
 
 Design figures and tables that support reasoning and conclusions.
 
+Use `nature-figure` as the high-quality scientific figure foundation when a task needs stronger evidence logic, layout discipline, export standards, or visual QA. This skill remains the mathematical modeling figure entry and final gate.
+
 ## Required output
 
 1. Figure or table list.
@@ -28,10 +30,16 @@ Design figures and tables that support reasoning and conclusions.
 - Avoid cluttered legends.
 - Avoid decorative plots that do not support reasoning.
 - Use restrained colors for Chinese paper style.
-- Save figures to `06_outputs/figures/`.
+- If the task belongs to `04_projects/<project_name>/`, save figures to `04_projects/<project_name>/06_figures/` and tables to `04_projects/<project_name>/07_tables/`.
+- Use root-level `06_outputs/figures/` and `06_outputs/tables/` only for global outputs, template tests, cross-project summaries, or non-project tasks.
 
 ## Rules
 
 - Every figure must support a conclusion.
 - Every table must have a clear role.
 - Do not generate figures that cannot be reproduced.
+- Do not imitate Nature-style aesthetics at the cost of problem interpretability, Chinese mathematical modeling paper conventions, output-path discipline, or reproducibility.
+
+## Supporting files
+
+- `references/nature_figure_localization.md`

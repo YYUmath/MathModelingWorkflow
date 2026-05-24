@@ -29,4 +29,5 @@ Test whether a proposed model is practical before committing to it.
 - Do not hide failure.
 - Report errors honestly.
 - Prefer simple baselines before complex models.
-- Save figures to `06_outputs/figures/` and tables to `06_outputs/tables/`.
+- If the task belongs to `04_projects/<project_name>/`, save feasibility figures to `04_projects/<project_name>/06_figures/` and tables to `04_projects/<project_name>/07_tables/`.
+- Use root-level `06_outputs/figures/` and `06_outputs/tables/` only for global outputs, template tests, cross-project summaries, or non-project tasks.

@@ -4,7 +4,7 @@ This repository supports mathematical modeling training and competition work.
 
 It has two connected purposes:
 
-1. Build a reusable knowledge base from excellent mathematical modeling papers.
+1. Build a reusable knowledge base from official mathematical modeling sources, including official excellent papers, official problem statements, attachments, result templates, and official post-contest guidance.
 2. Support actual modeling competitions through problem analysis, model design, feasibility testing, visualization, paper writing, and final auditing.
 
 Codex should follow the workflow below whenever working in this repository.
@@ -19,7 +19,7 @@ Codex should follow the workflow below whenever working in this repository.
 4. Code must be runnable.
 5. Figures and tables must be reproducible.
 6. Paper conclusions must be supported by formulas, data, code outputs, figures, tables, experiments, or cited references.
-7. Excellent-paper experience is only a reference. It must not replace problem-specific domain analysis and mathematical reasoning.
+7. Official source experience is only a reference. It must not replace problem-specific domain analysis and mathematical reasoning.
 8. Do not choose a model first and then force the problem to fit the model.
 9. Do not mechanically combine attractive fragments from different papers unless their data interface, model interface, and conclusion interface are explicit.
 10. Do not recreate legacy single-paper-note workflows or exclusive problem-type-folder workflows.
@@ -28,7 +28,8 @@ Codex should follow the workflow below whenever working in this repository.
 
 ## 2. Repository structure
 
-- `00_raw_papers/`: original excellent papers. Keep them unchanged.
+- `.agents/skills/`: project-level Skills. Keep `SKILL.md` concise; store detailed reusable knowledge in each Skill's `references/`, `templates/`, `checklists/`, or `scripts/`.
+- `00_raw_papers/`: optional cache and source notes for official materials fetched on demand. Do not treat removed or obsolete local corpora as active training data.
 - `02_knowledge_base/00_indices/`: index files and tag taxonomy.
 - `02_knowledge_base/01_case_studies/`: full-problem case studies.
 - `02_knowledge_base/02_knowledge_cards/`: reusable subproblem-level knowledge cards.
@@ -36,6 +37,7 @@ Codex should follow the workflow below whenever working in this repository.
 - `02_knowledge_base/04_views_by_task_type/`: non-exclusive task-type index views.
 - `02_knowledge_base/05_domain_knowledge/`: domain-specific knowledge.
 - `02_knowledge_base/06_general_presentation/`: general writing, visualization, formatting, and presentation patterns.
+- `02_knowledge_base/07_official_guidance/`: official post-contest guidance, official solution notes, judging commentary, and source-verified training notes.
 - `03_templates/`: reusable templates.
 - `04_projects/`: practice projects and competition projects.
 - `05_scripts/`: helper scripts.
@@ -43,32 +45,57 @@ Codex should follow the workflow below whenever working in this repository.
 - `06_outputs/tables/`: generated tables.
 - `06_outputs/papers/`: generated papers.
 - `06_outputs/ai_usage/`: AI usage records.
+- `99_external/`: external source snapshots, imported Skill sources, and third-party references. Do not treat external sources as active project Skills until they pass integration audit.
 
 ---
 ---
 
 ## 2.1 External Skill routing
 
-- Use `nature-figure` as a high-quality scientific figure reference. In mathematical modeling projects, it is only a supplement to `visualization-designer`; it must not sacrifice problem interpretability, Chinese mathematical modeling paper conventions, or reproducibility just to imitate Nature-style figures.
-- Use `nature-polishing` to assist with English scientific expression and language polishing. In Chinese mathematical modeling papers, it is only a language-level reference; it must not replace `chinese-paper-writer` for structure, evidence checking, conclusion support, or final paper review.
+- Use `nature-figure` as a high-quality scientific figure foundation for evidence logic, layout discipline, export standards, and visual QA. In mathematical modeling projects, `visualization-designer` remains the task entry and final gate: figures must support conclusions, follow Chinese mathematical modeling paper conventions, use project output paths, and stay reproducible.
+- Use `nature-polishing` as a high-quality scientific writing foundation for argument structure, paragraph logic, reader workflow, hedging, and academic expression. In Chinese mathematical modeling papers, `chinese-paper-writer` remains the task entry and final gate: text must follow competition structure, preserve model-result-conclusion traceability, and avoid unsupported claims.
+- Use `research-paper-writing` as an English research-paper writing and reviewer-facing structure reference, especially for Abstract, Introduction, Method, Experiments, claim-evidence mapping, and pre-submission self-review. In Chinese mathematical modeling papers, it is only a supplementary reference; it must not replace `chinese-paper-writer`, `model-validity-auditor`, or project-specific evidence traceability rules.
+- For competition-style writing training, route high-quality language and figure ideas through a competition-style filter: clear problem fit, traceable claims, concise Chinese mathematical modeling expression, reproducible figures/tables, and no unsupported novelty or performance claims.
+- Use `modeling-idea-analyzer` after task graph and domain analysis, before `pipeline-pattern-matcher`, to generate and compare modeling ideas. It can learn schema-retrieval, verification-gate, and multi-agent-handoff ideas from public research-agent projects, but official competition materials remain the strongest training evidence.
+- Use `external-skill-integrator` before absorbing external, plugin, GitHub, public-repo, or third-party Skills into this repository. External Skills are not demoted by default; first judge whether their core capability can become a stable project capability, then decide whether to adopt, adopt with guardrails, merge, convert to support files, keep external, or reject.
+- Use the GitHub collaboration layer for repository engineering work: `github-collaboration-orchestrator` for GitHub triage and routing, `github-pr-review-handler` for PR review feedback, `github-ci-debugger` for GitHub Actions or CI failures, and `git-publish-orchestrator` for branch/stage/commit/push/PR publication. These Skills must not replace mathematical modeling reasoning, source verification, reproducibility evidence, or final model validity audit.
 
 ---
 
-## 3. Excellent-paper training workflow
+## 3. Official-source training workflow
 
-When analyzing an excellent paper, follow this order:
+Training sources may include official excellent papers, official problem statements, attachments, result templates, official post-contest explanations, official solution notes, and official judging or teaching guidance.
+
+Before analysis, verify the source:
+
+1. Prefer official competition websites, official organizer releases, official university/committee publication pages, or official post-contest materials.
+2. Record source URL, access date, source organization, source type, year, contest, problem ID, and whether the material is an excellent paper, problem statement, attachment, result template, or official guidance.
+3. Do not treat forum posts, CSDN/blog posts, GitHub repositories, social media, commercial course notes, or reposted files as official guidance.
+4. If an excellent paper and official post-contest guidance disagree, preserve the conflict instead of forcing them into one conclusion.
+5. Distinguish author choices in an excellent paper from official guidance and from reusable skill knowledge.
+
+When analyzing an official excellent paper, follow this order:
 
 1. Use `case-study-analyzer` to create a full-problem case study.
 2. Use `knowledge-card-builder` to extract subproblem-level knowledge cards.
 3. Extract or update pipeline patterns when the paper contains a reusable full-problem modeling chain.
 4. Use `code-reproduction-orchestrator` when the paper provides appendix code, pseudocode, datasets, result files, or enough method detail to reproduce code and preserve reusable code patterns.
-5. Update index files in `02_knowledge_base/00_indices/`.
-6. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
-7. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
+5. Compare the paper against any available official post-contest guidance and record alignment, divergence, and lessons that should not be copied blindly.
+6. Extract competition-style presentation knowledge when the abstract, figure/table design, paper structure, or explanation strategy is genuinely reusable.
+7. Update index files in `02_knowledge_base/00_indices/`.
+8. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
+9. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
+
+When analyzing official post-contest guidance without a specific excellent paper:
+
+1. Save the source-verified guidance note to `02_knowledge_base/07_official_guidance/`.
+2. Extract only transferable requirements, recommended modeling mindsets, common mistakes, scoring preferences, and presentation expectations.
+3. Do not invent missing model details or numerical results.
+4. Use `skill-evolution-manager` to decide whether guidance should update Knowledge Cards, Skill references, templates, or checklists.
 
 Do not skip the case study step.
 
-Do not summarize an excellent paper only as one paper note.
+Do not summarize an excellent paper or official guidance only as one paper note.
 
 ---
 
@@ -164,7 +191,21 @@ Output:
 4. Mechanism relationships.
 5. Modeling implications.
 
-### Stage 4: Design full-problem modeling routes
+### Stage 4: Analyze modeling ideas
+
+Use `modeling-idea-analyzer`.
+
+Output:
+
+1. Modeling essence of the whole problem.
+2. Candidate modeling schemas for each subproblem or stage.
+3. Conservative, moderate innovation, and high-risk high-reward idea routes.
+4. Data demand, assumptions, implementation difficulty, interpretability, paper presentation value, and risks for each route.
+5. Models or routes that should not be used.
+6. Minimum feasibility test for each candidate route.
+7. Recommended main route and backup route.
+
+### Stage 5: Design full-problem modeling routes
 
 Use `pipeline-pattern-matcher`.
 
@@ -184,7 +225,7 @@ Each route must include:
 6. Paper presentation value.
 7. Main failure risks.
 
-### Stage 5: Design subproblem models
+### Stage 6: Design subproblem models
 
 Use the appropriate modeling expert Skills.
 
@@ -206,7 +247,7 @@ For each subproblem model, specify:
 8. Required data.
 9. Risks and limitations.
 
-### Stage 6: Check model interfaces
+### Stage 7: Check model interfaces
 
 Use `model-interface-auditor`.
 
@@ -218,7 +259,7 @@ Check:
 4. Whether any model is decorative.
 5. Whether conclusions from subproblems jointly support the final answer.
 
-### Stage 7: Test feasibility
+### Stage 8: Test feasibility
 
 Use `model-feasibility-tester`.
 
@@ -235,7 +276,7 @@ Check:
 5. Whether runtime is acceptable.
 6. Whether results are interpretable.
 
-### Stage 8: Choose the final route
+### Stage 9: Choose the final route
 
 Compare routes by:
 
@@ -254,7 +295,7 @@ Then choose:
 2. Backup route.
 3. Abandoned routes and reasons.
 
-### Stage 9: Produce formal results
+### Stage 10: Produce formal results
 
 Use `code-reproduction-orchestrator` as the code commander when turning the selected route into project code.
 
@@ -279,7 +320,7 @@ For the selected route:
 6. Record random seeds.
 7. Record data sources.
 
-### Stage 10: Design figures and tables
+### Stage 11: Design figures and tables
 
 Use `visualization-designer`.
 
@@ -294,7 +335,7 @@ For each figure or table, specify:
 5. Output path.
 6. Reproducible code file.
 
-### Stage 11: Write the paper
+### Stage 12: Write the paper
 
 Use `chinese-paper-writer` when writing Chinese mathematical modeling papers.
 
@@ -312,7 +353,9 @@ The paper should include:
 10. References.
 11. AI usage disclosure when required.
 
-### Stage 12: Final audit
+After the main body is complete, write or revise the abstract as a whole-paper distillation, not as an early problem-by-problem plan. Use `research-paper-writing` for paragraph logic and claim-evidence mapping, `nature-polishing` only for language-level refinement, and the `chinese-paper-writer` competition abstract template/checklist as the final style gate.
+
+### Stage 13: Final audit
 
 Use `model-validity-auditor`.
 
@@ -327,7 +370,7 @@ Check:
 5. Whether code results are reproducible.
 6. Whether figures support conclusions.
 7. Whether sensitivity or robustness analysis is adequate.
-8. Whether there is blind imitation from excellent papers.
+8. Whether there is blind imitation from official sources, excellent papers, or official post-contest guidance.
 9. Whether the final conclusion is overstated.
 
 ---
@@ -365,22 +408,25 @@ If the task belongs to a project under `04_projects/<project_name>/`, outputs sh
 
 Use root-level `06_outputs/` only for global outputs, template tests, cross-project summaries, or non-project tasks.
 
+Skill-level output instructions must follow this project-first rule. If a Skill mentions a root-level `06_outputs/` path, interpret it as the fallback for global or non-project tasks unless the Skill explicitly says otherwise.
+
 ---
 
 ## 9. Writing requirements
 
-1. The abstract must include problem, method, result, and conclusion.
+1. The abstract must be written or revised after the main body is complete. It should distill the whole paper's problem, model chain, core results, validation evidence, and conclusion, rather than list each subproblem mechanically.
 2. Avoid unsupported claims such as “the result is good” or “the model is robust”.
 3. Every conclusion must be traceable to data, formulas, experiments, figures, tables, or references.
 4. Do not overstate model performance.
 5. Explain limitations honestly.
 6. Make subproblems connected through data flow, model flow, and conclusion flow.
+7. If using `research-paper-writing`, `nature-polishing`, or `nature-figure`, adapt their suggestions to Chinese mathematical modeling competition style before finalizing.
 
 ---
 
 ## 10. Completion criteria
 
-For each excellent paper, the completed output should include:
+For each official-source training sample, the completed output should include:
 
 1. One case study.
 2. Several knowledge cards.
@@ -389,27 +435,43 @@ For each excellent paper, the completed output should include:
 5. Pipeline pattern updates when applicable.
 6. Code reproduction notes and reusable code patterns when appendix code, datasets, or reproducible methods are available.
 7. Clear notes on transferable and non-transferable parts.
+8. Source verification metadata, including official URL, access date, source type, and confidence level.
+9. Official guidance comparison when official post-contest explanation or judging guidance is available.
+10. Presentation or abstract-writing pattern updates when genuinely reusable.
 
 For each new competition problem, the completed output should include:
 
 1. Problem understanding summary.
 2. Subproblem task graph.
 3. Domain analysis when needed.
-4. At least three candidate modeling routes.
-5. Selected final modeling route.
-6. Model interface audit.
-7. Feasibility test results.
-8. Code architecture, run commands, and artifact manifest from `code-reproduction-orchestrator`.
-9. Figure and table plan.
-10. Validity audit.
-11. AI usage record when required.
+4. Modeling-idea analysis, including modeling essence, schema candidates, rejected models, route comparison table, and verification gates.
+5. At least three candidate modeling routes.
+6. Selected final modeling route.
+7. Model interface audit.
+8. Feasibility test results.
+9. Code architecture, run commands, and artifact manifest from `code-reproduction-orchestrator`.
+10. Figure and table plan.
+11. Validity audit.
+12. AI usage record when required.
+
+For each reusable presentation or writing pattern, the completed output should include:
+
+1. Source verification metadata when the pattern comes from official materials.
+2. Storage in the proper Skill support layer:
+   - abstract and Chinese paper expression patterns: `chinese-paper-writer/references/`, `templates/`, or `checklists/`
+   - figure and table design patterns: `visualization-designer/references/`, `templates/`, or `checklists/`
+   - high-quality scientific language and argument-structure foundations: `nature-polishing`, filtered through `chinese-paper-writer`
+   - high-quality figure evidence logic, layout, export, and QA foundations: `nature-figure`, filtered through `visualization-designer`
+3. A note on what should not be generalized to competition papers.
 
 
 ## 11. Skill system evolution
 
-All Skills in this repository are allowed to evolve through excellent-paper training and modeling-project review.
+All Skills in this repository are allowed to evolve through official-source training, official post-contest guidance, excellent-paper analysis, and modeling-project review.
 
-After each excellent paper or practice project, use `skill-evolution-manager` to decide whether new knowledge should update:
+When the reusable experience comes from an external Skill, plugin Skill, GitHub repository, public agent project, or third-party source, use `external-skill-integrator` first to decide the integration level. Then use `skill-evolution-manager` to decide whether approved knowledge should update Knowledge Cards, Pipeline Patterns, Skill support files, `SKILL.md`, or a new Skill.
+
+After each official-source training sample, official post-contest guidance note, excellent paper, or practice project, use `skill-evolution-manager` to decide whether new knowledge should update:
 
 1. Knowledge Cards
 2. Pipeline Patterns
@@ -436,16 +498,18 @@ Every Skill update must be recorded in:
 
 `02_knowledge_base/00_indices/skill_update_log.md`
 
-## 12.  Problem statement requirement for paper training
+## 12. Official-source requirement for paper training
 
-When analyzing an excellent paper, the official problem statement should be provided whenever available.
+When analyzing an excellent paper, the official problem statement should be provided whenever available. When using official post-contest guidance, official solution notes, or judging commentary, record them as a separate source type rather than blending them into the excellent paper.
 
 A complete training sample should include:
 
 1. Official problem statement.
-2. Excellent paper.
+2. Official excellent paper.
 3. Attachments, datasets, or supplementary materials when available.
 4. Any known competition metadata such as year, contest, problem ID, and award level.
+5. Official post-contest guidance, official solution notes, or judging commentary when available.
+6. Source URL, access date, source organization, source type, and confidence level.
 
 When the official problem statement is available, the case study must compare the paper against the original problem requirements.
 
@@ -459,6 +523,13 @@ The analysis must check:
 
 If the official problem statement is not available, clearly mark the analysis as based only on the paper's own restatement and reduce confidence in judgments about problem fit.
 
+If official guidance is not available, do not infer organizer intent from unofficial discussions. If guidance is available, distinguish:
+
+1. What the official source explicitly says.
+2. What an official excellent paper actually does.
+3. What this repository extracts as reusable knowledge.
+4. What remains a case-specific choice and should not update Skills.
+
 ## Input completeness and evidence verification
 
 Before generating a Case Study, record input completeness.
@@ -466,12 +537,14 @@ Before generating a Case Study, record input completeness.
 The analysis must check:
 
 1. Whether the official problem statement exists and is readable.
-2. Whether the excellent paper exists and can be text-extracted.
+2. Whether the official excellent paper exists and can be text-extracted.
 3. Whether attachments or datasets exist.
 4. Whether official result templates such as xlsx, csv, or txt are required.
 5. Whether the paper provides actual result files, code, or supplementary materials.
 6. Whether paper tables can be verified against result files.
 7. Whether the paper is text-based or scanned.
+8. Whether official post-contest guidance exists and is from an official source.
+9. Whether official guidance can be separated from unofficial commentary or reposted material.
 
 If any required input cannot be read or verified, clearly reduce the confidence level.
 
@@ -492,6 +565,8 @@ If the official problem requires xlsx, csv, txt, or other output artifacts, dist
 If result files cannot be verified, do not claim that the paper's submitted artifacts are consistent with the paper body.
 
 ## Git submission boundary rule
+
+Use `git-publish-orchestrator` for branch, staging, commit, push, and pull-request publication work in this repository.
 
 Before running git add ., inspect the working tree.
 

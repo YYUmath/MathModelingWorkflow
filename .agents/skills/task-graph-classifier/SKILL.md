@@ -46,7 +46,7 @@ For each subproblem, state which knowledge cards, case studies, pipeline pattern
 
 ### 4. Skill routing
 
-Recommend which skills should be used next.
+Recommend which skills should be used next. For a full modeling workflow, route to `modeling-idea-analyzer` after task decomposition and domain analysis, before `pipeline-pattern-matcher`.
 
 ## Rules
 
@@ -54,4 +54,5 @@ Recommend which skills should be used next.
 - A subproblem may have multiple tags.
 - State assumptions clearly.
 - Do not choose a model before understanding the problem objective, input, output, and constraints.
-- Do not rely on excellent-paper experience before analyzing the current problem.
+- Do not rely on official-source or excellent-paper experience before analyzing the current problem.
+- Do not skip modeling-idea analysis when the user needs route design, model selection, or competition strategy.

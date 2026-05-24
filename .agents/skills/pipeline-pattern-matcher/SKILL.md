@@ -5,11 +5,13 @@ description: Match a mathematical modeling task graph with suitable full-problem
 
 # Pipeline Pattern Matcher
 
-Use this skill after a task graph has been created or after a Case Study suggests a reusable full-problem modeling chain.
+Use this skill after a task graph and modeling-idea analysis have been created, or after a Case Study suggests a reusable full-problem modeling chain.
 
 ## Goal
 
 Design or update whole-problem modeling routes before selecting detailed models for each subproblem.
+
+Use the candidate routes, rejected models, and verification gates from `modeling-idea-analyzer` as preferred inputs when available.
 
 ## Pipeline maturity rule
 
@@ -38,6 +40,7 @@ A first-source Pipeline Pattern should normally be marked as candidate.
 7. Risks of each route.
 8. Routes that should not be used.
 9. Pipeline maturity metadata if a pattern is created or updated.
+10. Mapping from modeling-idea candidates to final pipeline routes when `modeling-idea-analyzer` was used.
 
 ## Rules
 
@@ -47,3 +50,4 @@ A first-source Pipeline Pattern should normally be marked as candidate.
 - Do not stack models only to make the paper look complex.
 - If a pipeline has weak interfaces, say so explicitly.
 - Do not mark a pipeline as stable from only one source case.
+- Do not promote a modeling idea into a pipeline unless it has a plausible feasibility test and clear data/result/conclusion interfaces.

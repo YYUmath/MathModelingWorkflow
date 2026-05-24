@@ -1,4 +1,0 @@
-﻿xb,package,package_label,components,reduction_kg,capacity_kwh,city_range_km,long_range_km,min_range_margin_km,compliance_margin,city_feasible,long_feasible,feasible,total_cost,incremental_cost
-55.0,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,100.0,691.2442396313364,601.08194750551,1.0819475055100156,1.9800000000000004,True,True,True,85000.0,41000.0
-60.0,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,98.0,690.7894736842105,600.6864988558352,0.6864988558352252,1.9319999999999986,True,True,True,83400.0,35400.0
-65.0,pkg_100,CTP_CTB_100kg,CTP+CTB,100.0,96.0,690.3163950143816,600.2751260994622,0.2751260994622271,1.984,True,True,True,81800.0,29800.0

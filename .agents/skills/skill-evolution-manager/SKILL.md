@@ -1,11 +1,11 @@
 ---
 name: skill-evolution-manager
-description: Evaluate whether newly extracted knowledge from excellent papers or modeling projects should update Knowledge Cards, Pipeline Patterns, Skill references, templates, checklists, scripts, SKILL.md, or create new Skills, using conservative evidence-based evolution.
+description: Evaluate whether newly extracted knowledge from official-source training samples, official guidance, excellent papers, or modeling projects should update Knowledge Cards, Pipeline Patterns, Skill references, templates, checklists, scripts, SKILL.md, or create new Skills, using conservative evidence-based evolution.
 ---
 
 # Skill Evolution Manager
 
-Use this skill after an excellent paper has been analyzed, after Knowledge Cards have been created, or after a modeling project reveals reusable lessons.
+Use this skill after an official-source training sample, official post-contest guidance note, excellent paper, Knowledge Card set, or modeling project reveals reusable lessons.
 
 ## Goal
 
@@ -21,7 +21,7 @@ New experience from the first source case should usually enter:
 2. Skill references.
 3. Pipeline Patterns with maturity = candidate.
 
-Do not update SKILL.md or create a new Skill only because one paper used a method.
+Do not update SKILL.md or create a new Skill only because one paper or one official guidance note used a method.
 
 ## Decision levels
 

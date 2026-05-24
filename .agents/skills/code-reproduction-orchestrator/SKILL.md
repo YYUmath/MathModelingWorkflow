@@ -1,21 +1,21 @@
 ---
 name: code-reproduction-orchestrator
-description: Orchestrate code reproduction and whole-project code workflow control for mathematical modeling, including excellent-paper code reproduction, reusable code-pattern preservation, competition code architecture, data/model/result flow coordination, run_all entrypoints, and reproducibility evidence.
+description: Orchestrate code reproduction and whole-project code workflow control for mathematical modeling, including official-source code reproduction, reusable code-pattern preservation, competition code architecture, data/model/result flow coordination, run_all entrypoints, and reproducibility evidence.
 ---
 
 # Code Reproduction Orchestrator
 
-Use this skill when mathematical modeling work requires code reproduction, excellent-code preservation, or whole-project code coordination.
+Use this skill when mathematical modeling work requires code reproduction from official-source materials, reusable-code preservation, or whole-project code coordination.
 
-This is the repository's code-control skill. In training, it reproduces code from excellent papers using appendix code, paper logic, attachments, data, and result descriptions. In competitions, it acts as the code commander that keeps subproblem code connected, runnable, reproducible, and traceable.
+This is the repository's code-control skill. In training, it reproduces code from official-source materials using appendix code, paper logic, official attachments, data, and result descriptions. In competitions, it acts as the code commander that keeps subproblem code connected, runnable, reproducible, and traceable.
 
 ## Training Stage
 
-Use this skill when an excellent paper provides appendix code, pseudocode, algorithms, attachments, datasets, result files, or enough modeling detail to reconstruct code.
+Use this skill when an official-source training sample provides appendix code, pseudocode, algorithms, attachments, datasets, result files, or enough modeling detail to reconstruct code.
 
 Required actions:
 
-1. Read the excellent paper, appendix code, pseudocode, algorithms, attachments, datasets, and result files that are available.
+1. Read the official-source paper or guidance, appendix code, pseudocode, algorithms, attachments, datasets, and result files that are available.
 2. Judge whether the paper's original code is complete and directly runnable.
 3. If original code cannot run, reproduce code from the appendix code and paper method instead of claiming the original code runs.
 4. Distinguish original paper code, reproduced code, and improved code.
@@ -81,14 +81,14 @@ When applicable, provide:
 - During a live competition, do not search current-year problem answers, GitHub repositories, CSDN posts, forums, social media, or chat groups.
 - Do not sacrifice runnability or paper interpretability just to use a more complex model.
 
-## Future Supporting Files
+## Candidate Future Supporting Files
 
-Add these only when the workflow repeats enough to justify them:
+The items below are candidate support resources, not current required references. Do not try to load them as files unless they have been created. Propose creating them through `skill-evolution-manager` only when the workflow repeats enough to justify a support-layer update:
 
-- `references/code_architecture_rules.md`
-- `references/reproduction_rules.md`
-- `templates/project_code_structure_template.md`
-- `templates/artifact_manifest_template.md`
-- `checklists/reproducibility_checklist.md`
-- `checklists/code_interface_checklist.md`
-- `scripts/init_project_code_structure.py`
+- code architecture rules reference
+- reproduction rules reference
+- project code structure template
+- artifact manifest template
+- reproducibility checklist
+- code interface checklist
+- project code structure initialization script

@@ -11,6 +11,8 @@ Use this skill when writing or revising Chinese mathematical modeling paper sect
 
 Write rigorous Chinese mathematical modeling text that connects problem analysis, model construction, results, and conclusions.
 
+Use `nature-polishing` as the high-quality scientific writing foundation when a task needs stronger argument structure, paragraph logic, reader workflow, hedging, or academic expression. This skill remains the Chinese mathematical modeling paper entry and final gate.
+
 ## Required principles
 
 1. Do not exaggerate model performance.
@@ -37,3 +39,9 @@ Write rigorous Chinese mathematical modeling text that connects problem analysis
 - Do not hide model limitations.
 - Do not copy excellent-paper wording.
 - Keep terminology consistent.
+- Write or revise the abstract after the main body is complete. Use the competition abstract reference, template, and checklist when available.
+- When using `research-paper-writing`, `nature-polishing`, or `nature-figure` as references, adapt them to Chinese mathematical modeling competition style and evidence constraints.
+
+## Supporting files
+
+- `references/nature_polishing_localization.md`

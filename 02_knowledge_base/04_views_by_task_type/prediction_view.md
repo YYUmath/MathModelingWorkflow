@@ -8,4 +8,6 @@
 
 | ID | 标题 | 来源 | task_tags | model_tags | 适用场景 | 硬套风险 |
 |---|---|---|---|---|---|---|
-
+| CUMCM_2023_C_retail_transaction_daily_panel | Retail Transaction Daily Panel | [card](../02_knowledge_cards/data_processing/CUMCM_2023_C_retail_transaction_daily_panel.md); [case](../01_case_studies/CUMCM_2023_C_case_study.md) | data_cleaning; daily_aggregation; retail_panel | natural_join; time_series_panel; discount_return_handling | 交易流水需要转成日级预测/决策面板 | 未处理退货、折扣和异常加成率就直接预测 |
+| CUMCM_2023_C_category_newsvendor_elastic_pricing | Category Newsvendor Elastic Pricing | [card](../02_knowledge_cards/model_modules/CUMCM_2023_C_category_newsvendor_elastic_pricing.md); [pipeline](../03_pipeline_patterns/perishable_retail_demand_pricing_replenishment_pipeline.md) | category_planning; pricing_replenishment; profit_maximization | price_elastic_demand; cost_prediction; newsvendor_model | 预测需求和成本后进入补货定价优化 | 只比较预测精度，不审计决策接口 |
+| CUMCM_2023_C_black_box_forecast_optimizer_pitfall | Black-Box Forecast Optimizer Pitfall | [card](../02_knowledge_cards/pitfalls/CUMCM_2023_C_black_box_forecast_optimizer_pitfall.md); [guidance](../07_official_guidance/CUMCM_2023_C_official_guidance_note.md) | forecast_misuse; model_validity; pricing_replenishment | LSTM; Prophet; PSO; NSGA_II | 预测模型和优化算法连用时的前置审查 | 算法堆叠但没有需求-价格-利润接口 |

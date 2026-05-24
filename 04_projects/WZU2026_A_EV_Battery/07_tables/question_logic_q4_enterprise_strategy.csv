@@ -1,5 +1,0 @@
-﻿positioning,user_group,market_environment,capacity_strategy,evidence
-city_commute,cost_sensitive_daily_commuters,low price sensitivity to long range,use city lower bound; avoid unnecessary oversized pack,Q2 city minimum capacity about 40-46 kWh
-long_trip,frequent intercity drivers,range competition,use long-trip capacity band with moderate lightweight package,Q2 long minimum capacity about 90-107 kWh
-cost_sensitive_suv,mainstream SUV buyers,battery cost pressure,prioritize minimum total direct cost candidate,Q2 best_by_xb selects 100 kg package in all xb scenarios
-compliance_margin_priority,policy-risk-averse manufacturers,stricter energy-consumption assessment,choose a Pareto candidate with higher compliance margin,Q2 Pareto front shows 150/200 kg packages improve margin with small cost increase

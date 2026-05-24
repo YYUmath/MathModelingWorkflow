@@ -35,6 +35,16 @@ config.local.*
 04_projects/*/paper/
 04_projects/*/logs/
 
+# Project generated review artifacts
+04_projects/*/06_figures/_tmp*/
+04_projects/*/09_audit/*preview_pages*/
+04_projects/*/09_audit/**/ocr_pages/
+04_projects/*/09_audit/**/page_*.png
+04_projects/*/09_audit/**/page_*.txt
+04_projects/*/08_paper/*_word_fallback.doc
+04_projects/*/08_paper/*_test.docx
+04_projects/*/08_paper/*_test.md
+
 # Office temporary files
 ~$*.docx
 ~$*.xlsx
