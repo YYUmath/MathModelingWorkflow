@@ -9,6 +9,8 @@ Use this skill when mathematical modeling work requires code reproduction from o
 
 This is the repository's code-control skill. In training, it reproduces code from official-source materials using appendix code, paper logic, official attachments, data, and result descriptions. In competitions, it acts as the code commander that keeps subproblem code connected, runnable, reproducible, and traceable.
 
+This skill does not choose the mathematical route. It turns the selected route into runnable code and then records whether generated results complete the task, match expected ranges, and support paper conclusions.
+
 ## Training Stage
 
 Use this skill when an official-source training sample provides appendix code, pseudocode, algorithms, attachments, datasets, result files, or enough modeling detail to reconstruct code.
@@ -46,6 +48,8 @@ Required actions:
 9. Generate reproducible run instructions.
 10. Provide figure and table data paths for visualization.
 11. Preserve the connection from code outputs to paper conclusions.
+12. Compare generated outputs against task requirements, expected ranges, professional literature or real-world constraints when available, and planned conclusions.
+13. Record rollback options when results are invalid, unstable, incomplete, or too weak for the paper.
 
 ## Required Output
 
@@ -62,11 +66,12 @@ When applicable, provide:
 9. Reusable code pattern candidates.
 10. Result traceability table.
 11. Environment snapshot when code is run.
+12. Run result review and rollback recommendation.
 
 ## Boundary With Other Skills
 
-- `model-feasibility-tester` runs or designs minimal experiments for candidate models; this skill turns accepted experiments into an organized code workflow.
-- `model-interface-auditor` checks whether model outputs logically feed later model stages; this skill checks whether scripts, files, paths, and data formats implement those interfaces.
+- `model-feasibility-tester` runs or designs minimal experiments for candidate models; this skill turns accepted experiments into an organized code workflow and records when formal results require returning to feasibility testing.
+- `model-interface-auditor` checks whether model outputs logically feed later model stages; this skill checks whether scripts, files, paths, and data formats implement those internal handoffs.
 - `visualization-designer` decides which figures and tables support conclusions; this skill supplies reproducible figure and table data paths.
 - `chinese-paper-writer` writes the paper; this skill supplies traceable code, output, and artifact evidence for paper claims.
 - `model-validity-auditor` performs final validity review; this skill supplies reproducibility evidence for that review.
@@ -80,6 +85,7 @@ When applicable, provide:
 - Do not package non-runnable code as reproducible code.
 - During a live competition, do not search current-year problem answers, GitHub repositories, CSDN posts, forums, social media, or chat groups.
 - Do not sacrifice runnability or paper interpretability just to use a more complex model.
+- Do not treat a successful run as a successful solution. The outputs must still answer the problem and support the paper.
 
 ## Candidate Future Supporting Files
 
@@ -89,6 +95,7 @@ The items below are candidate support resources, not current required references
 - reproduction rules reference
 - project code structure template
 - artifact manifest template
+- run result review and rollback template
 - reproducibility checklist
 - code interface checklist
 - project code structure initialization script

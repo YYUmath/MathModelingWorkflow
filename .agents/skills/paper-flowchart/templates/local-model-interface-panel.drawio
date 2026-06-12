@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="local_model_interface_panel" name="local model interface panel">
+    <mxGraphModel dx="1350" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="局部模型接口面板：上游输出如何进入下游目标与约束" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="170" y="30" width="980" height="44" as="geometry"/></mxCell>
+        <mxCell id="up" value="上游模型" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="50" y="110" width="320" height="370" as="geometry"/></mxCell>
+        <mxCell id="u_data" value="输入数据：特征、历史序列、指标矩阵、候选样本" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="up"><mxGeometry x="30" y="55" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="u_model" value="上游模型：预测/评价/筛选/聚类/关联分析" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;fontStyle=1;" vertex="1" parent="up"><mxGeometry x="30" y="140" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="u_quality" value="质量检查：误差、相关性、稳定性或筛选阈值" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="up"><mxGeometry x="30" y="225" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="contract" value="接口契约" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="450" y="110" width="360" height="370" as="geometry"/></mxCell>
+        <mxCell id="c_qty" value="接口量名称：预测值/权重/弹性/风险参数/候选集" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C74F4F;fontSize=12;fontStyle=1;" vertex="1" parent="contract"><mxGeometry x="35" y="55" width="290" height="58" as="geometry"/></mxCell>
+        <mxCell id="c_role" value="进入位置：目标函数项、约束右端、参数矩阵或决策集合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C74F4F;fontSize=12;" vertex="1" parent="contract"><mxGeometry x="35" y="140" width="290" height="58" as="geometry"/></mxCell>
+        <mxCell id="c_risk" value="接口风险：单位、时间窗口、缺失值、外推范围、误差传播" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C74F4F;fontSize=12;" vertex="1" parent="contract"><mxGeometry x="35" y="225" width="290" height="58" as="geometry"/></mxCell>
+        <mxCell id="down" value="下游决策模型" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="890" y="110" width="320" height="370" as="geometry"/></mxCell>
+        <mxCell id="d_model" value="下游模型：优化/排序/仿真/策略枚举/动态规划" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;fontStyle=1;" vertex="1" parent="down"><mxGeometry x="30" y="55" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="d_solve" value="求解与比较：可行性、目标值、稳健性或Pareto集合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="down"><mxGeometry x="30" y="140" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="d_out" value="输出回传：方案表、指标、策略、下一问输入或最终结论" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;fontStyle=1;" vertex="1" parent="down"><mxGeometry x="30" y="225" width="260" height="58" as="geometry"/></mxCell>
+        <mxCell id="e1" value="输出接口量" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="up" target="contract"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="绑定目标/约束/参数" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="contract" target="down"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

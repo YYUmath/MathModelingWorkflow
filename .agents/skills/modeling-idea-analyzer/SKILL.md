@@ -5,7 +5,7 @@ description: Analyze mathematical modeling ideas after task graph and domain ana
 
 # Modeling Idea Analyzer
 
-Use this skill after `task-graph-classifier` and, when needed, `domain-knowledge-analyst`, before `pipeline-pattern-matcher` and detailed modeling experts.
+Use this skill after `task-graph-classifier`, `domain-knowledge-analyst`, and, when applicable, `professional-domain-modeling-expert`, before `pipeline-pattern-matcher` and detailed modeling experts.
 
 ## Goal
 
@@ -17,7 +17,8 @@ This skill answers:
 2. Which modeling schemas may fit?
 3. Which routes are conservative, moderate, or high-risk?
 4. What data, assumptions, implementation effort, explanation value, and failure risks does each route have?
-5. Which models should not be used?
+5. Why is each model suitable, what is its advantage over plausible alternatives, and how does it support adjacent subproblems?
+6. Which models should not be used?
 
 ## Source Boundary
 
@@ -29,18 +30,19 @@ Official competition materials remain the strongest training evidence in this re
 
 ## Core Workflow
 
-1. Read the task graph and domain analysis.
+1. Read the task graph, domain analysis, and professional-domain modeling baseline when available.
 2. Identify the modeling essence and decision object.
 3. Classify each subproblem with non-exclusive task types.
 4. Retrieve possible modeling schemas from `references/modeling_schema_library.md`.
-5. Generate at least three idea routes:
+5. For each question or subproblem, list candidate models with core formulas or algorithm logic, concrete function, usable inputs, expected outputs, advantages, risks, and rejection reasons.
+6. Generate at least three idea routes:
    - conservative and stable,
    - moderate innovation,
    - high-risk high-reward.
-6. Compare routes using `templates/route_comparison_table.md`.
-7. Apply verification gates from `references/route_comparison_rules.md`.
-8. Mark unsuitable models and blind-imitation risks.
-9. Recommend main route, backup route, and routes to abandon.
+7. Compare routes using `templates/route_comparison_table.md`.
+8. Apply verification gates from `references/route_comparison_rules.md`.
+9. Mark unsuitable models and blind-imitation risks.
+10. Recommend main route, backup route, and routes to abandon.
 
 ## Required Output
 
@@ -52,11 +54,24 @@ Summarize the problem in one or two sentences as a mathematical decision, predic
 
 Use the report structure in `templates/modeling_idea_report_template.md`.
 
-### 3. Route Comparison
+### 3. Question-Level Model Options
+
+For each question or subproblem, provide:
+
+| Question | Candidate model | Core formula or algorithm | Function in solution | Inputs | Outputs | Advantage | Main risk | Decision |
+|---|---|---|---|---|---|---|---|---|
+
+The formula or algorithm column may use objective functions, constraints, recurrence relations, scoring formulas, similarity measures, simulation logic, graph algorithms, or pseudocode when a full derivation is not yet justified.
+
+### 4. Route Comparison
 
 Use `templates/route_comparison_table.md`.
 
-### 4. Verification Gate
+### 5. Technical Route Sketch
+
+Before handing off to `pipeline-pattern-matcher`, provide an ordered sketch showing each question, selected or candidate model, core formula or algorithm, input, output, downstream use, expected figure or table, and minimum verification gate.
+
+### 6. Verification Gate
 
 For each route, state:
 
@@ -64,9 +79,9 @@ For each route, state:
 - required data,
 - expected output,
 - claim-evidence check,
-- reason to keep, revise, or abandon.
+- reason to keep, revise, branch, or abandon.
 
-### 5. Skill Routing
+### 7. Skill Routing
 
 Recommend the next skills, such as:
 
@@ -79,9 +94,12 @@ Recommend the next skills, such as:
 ## Rules
 
 - Do not choose a model only because it looks advanced.
-- Do not stack models without data, result, and conclusion interfaces.
+- Do not override a professional-domain modeling baseline without explaining why.
+- Do not choose the most stable route automatically if a moderate innovation route has clear problem-fit or paper-value advantages.
+- Do not stack models without clear parameter transfer, result use, and conclusion support.
 - Do not present assumptions as facts.
 - Do not ignore official problem deliverables.
 - Always include models that should not be used and why.
-- Prefer simple routes when data is weak or time is limited.
+- Prefer simple routes when data is weak or time is limited, but do not let convenience erase useful modeling ambition.
+- Do not output only route names; give enough technical detail for pipeline design, feasibility testing, and expert modeling.
 - A route cannot be recommended unless it has a plausible feasibility test.

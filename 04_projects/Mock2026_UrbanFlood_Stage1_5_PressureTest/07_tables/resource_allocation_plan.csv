@@ -1,0 +1,13 @@
+scenario,cell,mobile_pump,barriers,traffic_control
+greedy_baseline,A_old_town,0,0,1
+greedy_baseline,B_commercial,1,2,1
+greedy_baseline,C_low_junction,1,2,1
+greedy_baseline,D_residential,0,0,0
+greedy_baseline,E_park_sponge,0,0,0
+greedy_baseline,F_station_hub,1,2,1
+optimized_combined,A_old_town,1,0,1
+optimized_combined,B_commercial,1,2,1
+optimized_combined,C_low_junction,1,2,1
+optimized_combined,D_residential,0,0,0
+optimized_combined,E_park_sponge,0,0,0
+optimized_combined,F_station_hub,0,2,1

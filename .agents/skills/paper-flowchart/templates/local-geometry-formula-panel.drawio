@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="local_geometry_formula_panel" name="local geometry formula panel">
+    <mxGraphModel dx="1350" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="局部几何/公式面板：从变量定义到指标回传" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="220" y="30" width="900" height="44" as="geometry"/></mxCell>
+        <mxCell id="lane1" value="输入与变量" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="50" y="110" width="300" height="350" as="geometry"/></mxCell>
+        <mxCell id="g_in" value="题目参数：角度、距离、深度、坐标、边界、单位" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A76B8;fontSize=12;" vertex="1" parent="lane1"><mxGeometry x="30" y="55" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="g_coord" value="坐标/剖面：坐标系、方向角、坡向或局部平面" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A76B8;fontSize=12;" vertex="1" parent="lane1"><mxGeometry x="30" y="145" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="g_vars" value="变量表：x, y, α, β, θ, D, W, η 等" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A76B8;fontSize=12;" vertex="1" parent="lane1"><mxGeometry x="30" y="235" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="lane2" value="公式与指标" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="420" y="110" width="430" height="350" as="geometry"/></mxCell>
+        <mxCell id="g_relation" value="核心关系：三角关系/坐标变换/物理机制/距离公式" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;fontStyle=1;" vertex="1" parent="lane2"><mxGeometry x="40" y="55" width="350" height="60" as="geometry"/></mxCell>
+        <mxCell id="g_metric1" value="主指标：覆盖宽度、效率、误差、能量、位置或评分" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="lane2"><mxGeometry x="40" y="145" width="350" height="60" as="geometry"/></mxCell>
+        <mxCell id="g_metric2" value="约束指标：重叠率、漏测率、碰撞、边界或可达性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="lane2"><mxGeometry x="40" y="235" width="350" height="60" as="geometry"/></mxCell>
+        <mxCell id="lane3" value="回传总图" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontStyle=1;fontSize=14;startSize=28;" vertex="1" parent="1"><mxGeometry x="920" y="110" width="300" height="350" as="geometry"/></mxCell>
+        <mxCell id="g_check" value="可行性回算：边界、阈值、误差或覆盖审核" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="lane3"><mxGeometry x="30" y="75" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_out" value="输出接口：公式参数、指标表、约束边界、候选方案" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;fontStyle=1;" vertex="1" parent="lane3"><mxGeometry x="30" y="200" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="e1" value="变量进入公式" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="lane1" target="lane2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="指标进入审核" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="lane2" target="lane3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

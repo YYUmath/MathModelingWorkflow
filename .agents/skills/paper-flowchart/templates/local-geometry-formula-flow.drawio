@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="local_geometry_formula" name="local geometry formula">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="g_title" value="局部几何/公式图模板：变量-关系-指标-回传" style="text;html=1;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="170" y="30" width="860" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="g_in" value="局部输入：角度、距离、坐标、深度或物理参数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=13;" vertex="1" parent="1"><mxGeometry x="60" y="130" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_var" value="变量定义：坐标系、方向角、距离、状态量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="320" y="130" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_formula" value="核心关系：几何三角关系、坐标变换或公式推导" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="580" y="130" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_metric" value="指标计算：覆盖宽度、距离、效率、误差或可行性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontSize=13;" vertex="1" parent="1"><mxGeometry x="860" y="130" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_check" value="局部校验：边界、重叠、漏测、碰撞或约束满足" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2ECFF;strokeColor=#7B5BC7;fontSize=13;" vertex="1" parent="1"><mxGeometry x="330" y="290" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_out" value="回传总图：公式参数、指标表、约束边界或候选方案" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="670" y="290" width="270" height="70" as="geometry"/></mxCell>
+        <mxCell id="g_e1" value="参数化" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="g_in" target="g_var"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g_e2" value="变量进入公式" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="g_var" target="g_formula"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g_e3" value="计算指标" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="g_formula" target="g_metric"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="g_e4" value="约束审核" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="g_metric" target="g_check"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="835" y="165"/><mxPoint x="835" y="240"/><mxPoint x="610" y="240"/><mxPoint x="610" y="325"/></Array></mxGeometry></mxCell>
+        <mxCell id="g_e5" value="指标回传" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="g_check" target="g_out"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

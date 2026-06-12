@@ -14,9 +14,17 @@ input_type: completed_paper; final_results; audit_report
 output_type: whole_paper_abstract; writing_warning
 transferability: high
 risk_of_blind_imitation: low-medium
+language_source_role: evidence_chain_case; negative_language_case
+positive_language_evidence_allowed: no
 ---
 
 # Knowledge Card: Abstract After Full-Paper Distillation
+
+## 0. Source boundary
+
+This is a project-derived workflow and evidence-chain card. The source paper is
+not an official excellent paper, its language is not a positive style
+exemplar, and this card must not increase positive language evidence counts.
 
 ## 1. Core reusable experience
 
@@ -70,7 +78,9 @@ problem contradiction
 
 ## 8. Blind-imitation risk
 
-Low-medium. Whole-paper abstraction is broadly transferable, but some competition styles still prefer explicit question labels.
+Medium. The workflow lesson can support revision, but the submitted wording and
+whole-paper-chain emphasis must not override the active contest's
+question-paragraph abstract requirements.
 
 ## 9. Reproduction suggestions
 

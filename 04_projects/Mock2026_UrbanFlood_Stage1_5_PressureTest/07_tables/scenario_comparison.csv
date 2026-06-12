@@ -1,0 +1,4 @@
+scenario,total_risk_index,risk_reduction_pct
+no_action,3.2834,0.0
+greedy_baseline,2.3955,27.04
+optimized_combined,2.2739,30.75

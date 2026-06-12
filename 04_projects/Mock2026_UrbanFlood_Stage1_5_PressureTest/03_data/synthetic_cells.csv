@@ -1,0 +1,7 @@
+cell,area_km2,impervious_ratio,storage_1e4_m3,pipe_capacity_m3s,pump_capacity_m3s,population_1e4,road_importance,downstream
+A_old_town,1.20,0.78,1.8,4.5,1.0,3.8,5,C
+B_commercial,0.95,0.86,1.2,3.2,1.2,2.4,5,C
+C_low_junction,1.50,0.72,2.0,5.0,2.5,4.5,5,River
+D_residential,1.10,0.65,2.4,3.8,0.8,3.0,3,C
+E_park_sponge,1.80,0.35,5.5,3.0,0.5,1.2,2,River
+F_station_hub,0.75,0.90,0.9,2.6,1.5,1.8,5,River

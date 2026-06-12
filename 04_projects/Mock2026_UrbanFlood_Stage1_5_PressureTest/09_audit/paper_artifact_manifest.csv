@@ -1,0 +1,12 @@
+artifact_type,path,supports_conclusion_or_section,source_or_generator,review_status
+paper_source,08_paper/urban_flood_pressure_test_draft.tex,Stage 12 LaTeX paper draft,manual LaTeX draft,compiled
+paper_pdf,08_paper/urban_flood_pressure_test_draft.pdf,Stage 12 review PDF,pdflatex,compiled and visually checked
+figure,06_figures/ponding_depth_curves.png,Q2 ponding process and mechanism explanation,05_code/run_all.py,Chinese labels checked
+figure,06_figures/risk_ranking.png,Q1 risk ranking conclusion,05_code/run_all.py,Chinese labels checked
+figure,06_figures/scenario_comparison.png,Q4 scenario comparison conclusion,05_code/run_all.py,Chinese labels checked
+table,07_tables/baseline_risk_ranking.csv,Q1 risk ranking table,05_code/run_all.py,checked
+table,07_tables/resource_allocation_plan.csv,Q3 resource allocation plan,05_code/run_all.py,checked
+table,07_tables/scenario_comparison.csv,Q4 scenario comparison metrics,05_code/run_all.py,checked
+audit,09_audit/stage6_13_pressure_test_report.md,Stage 6-13 workflow test effect,manual audit,completed
+audit,09_audit/excellent_paper_style_comparison.md,excellent-paper style and layout comparison,manual audit,completed
+audit,09_audit/workflow_framework_review_and_innovation_advice.md,workflow framework optimization suggestions,manual audit,completed

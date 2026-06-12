@@ -5,8 +5,9 @@
 | Field | Value |
 |---|---|
 | pattern_id | `sampling_estimation_expected_profit_decision_pipeline` |
-| maturity | candidate |
+| maturity | validated_reference |
 | evidence_count | 1 |
+| validation_evidence | `06_outputs/mock_judging_2023b_2024bc_second_pass.md` |
 | source_cases | `CUMCM_2024_B_case_study` |
 | source_type | official problem + official excellent paper + official guidance |
 | created | 2026-05-17 |
@@ -63,3 +64,14 @@ Use this pattern when:
 - Ranking by profit while silently switching the definition of profit.
 - Treating estimated defect rates as exact truth in uncertainty subproblems.
 - Claiming DP global optimality without state-space and transition verification.
+
+## Maturity Note
+
+This pattern is a validated reference, not a stable pipeline.
+
+Validation evidence:
+
+1. one official-source case study: `CUMCM_2024_B_case_study`;
+2. one second-pass mock-judging review: `06_outputs/mock_judging_2023b_2024bc_second_pass.md`.
+
+This supports using the pattern as a reviewed route reference with caveats. It does not support promotion to `reusable_template`, `stable_pipeline`, or `SKILL.md` rule until a runnable sampling-to-decision engine, quality-state transition audit, uncertainty propagation output, and artifact manifest exist.

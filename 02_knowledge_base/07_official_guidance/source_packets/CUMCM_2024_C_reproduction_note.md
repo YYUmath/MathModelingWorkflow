@@ -24,6 +24,45 @@ load official xlsx
 -> run feasibility/template audit
 ```
 
+## 2.1 Completed Single-Year Skeleton Validation
+
+Date: 2026-05-25
+
+Script:
+
+```text
+05_scripts/reproduce_cumcm_2024_c_lp_template_audit.py
+```
+
+Report:
+
+```text
+06_outputs/tables/cumcm_2024_c_lp_template_audit/reproduction_report.md
+```
+
+Generated artifacts include:
+
+1. normalized land, crop, statistics, and expected-sales tables;
+2. valid option summary by land type and season;
+3. Q1 single-year LP solution table for waste and discount surplus cases;
+4. production, normal-sales, surplus, and revenue flow table;
+5. capacity and sales-flow audit tables;
+6. LP-to-template cell mapping table;
+7. `result1_1_2024_skeleton.xlsx` and `result1_2_2024_skeleton.xlsx`;
+8. artifact manifest and reproduction report.
+
+Validation result:
+
+1. official workbook schema and 2024 result-template slots can be parsed;
+2. a deterministic LP can be solved with `scipy.optimize.linprog`;
+3. capacity, normal-sales, expected-sales, and surplus reconciliation checks all pass for the skeleton output;
+4. generated skeleton workbooks can be opened and contain 2024 decision cells;
+5. 12 crop rows without 2023 planting records use a conservative fallback sales cap and are explicitly marked.
+
+Boundary:
+
+This is not a C038 reproduction. It only validates a one-year deterministic LP/template-audit interface. It does not solve the complete 2024-2030 rotation problem, three-year bean-rotation rule, Q2 uncertainty, Q3 correlation/substitution, or C038's DEGA route. The skeleton workbooks are audit artifacts, not submission-ready result files.
+
 ## 3. Code Architecture Recommendation
 
 | Script | Responsibility | Input | Output |

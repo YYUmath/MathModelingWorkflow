@@ -22,7 +22,8 @@ Codex should follow the workflow below whenever working in this repository.
 7. Official source experience is only a reference. It must not replace problem-specific domain analysis and mathematical reasoning.
 8. Do not choose a model first and then force the problem to fit the model.
 9. Do not mechanically combine attractive fragments from different papers unless their data interface, model interface, and conclusion interface are explicit.
-10. Do not recreate legacy single-paper-note workflows or exclusive problem-type-folder workflows.
+10. Do not let interface or reproducibility checks replace modeling thought. They are internal quality gates; route design must still explain model choice, horizontal advantage, question-chain fit, and innovation value.
+11. Do not recreate legacy single-paper-note workflows or exclusive problem-type-folder workflows.
 
 ---
 
@@ -73,6 +74,11 @@ Before analysis, verify the source:
 3. Do not treat forum posts, CSDN/blog posts, GitHub repositories, social media, commercial course notes, or reposted files as official guidance.
 4. If an excellent paper and official post-contest guidance disagree, preserve the conflict instead of forcing them into one conclusion.
 5. Distinguish author choices in an excellent paper from official guidance and from reusable skill knowledge.
+6. For language-quality learning, assign passage-level source roles. Official
+   excellent-paper status does not make every passage a positive language
+   benchmark. Project and practice papers may support negative cases or
+   evidence-chain learning, but must not count as positive excellent-paper
+   language evidence by default.
 
 When analyzing an official excellent paper, follow this order:
 
@@ -82,9 +88,15 @@ When analyzing an official excellent paper, follow this order:
 4. Use `code-reproduction-orchestrator` when the paper provides appendix code, pseudocode, datasets, result files, or enough method detail to reproduce code and preserve reusable code patterns.
 5. Compare the paper against any available official post-contest guidance and record alignment, divergence, and lessons that should not be copied blindly.
 6. Extract competition-style presentation knowledge when the abstract, figure/table design, paper structure, or explanation strategy is genuinely reusable.
-7. Update index files in `02_knowledge_base/00_indices/`.
-8. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
-9. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
+7. When writing quality is a training target, perform excellent-paper writing
+   anatomy at paper, section, paragraph, sentence-group, and evidence-placement
+   levels. Extract rhetorical decisions and structure, not source-paper
+   wording. Before counting a passage as positive language evidence, verify the
+   official source and page image, screen the passage for language quality, and
+   record unsuitable conditions and weak neighboring expressions.
+8. Update index files in `02_knowledge_base/00_indices/`.
+9. Update task-type views in `02_knowledge_base/04_views_by_task_type/`.
+10. Update general presentation knowledge only when the writing, visualization, or formatting pattern is genuinely reusable.
 
 When analyzing official post-contest guidance without a specific excellent paper:
 
@@ -159,13 +171,33 @@ Save knowledge cards to:
 
 When working on a new mathematical modeling competition problem, follow this order.
 
+### Stage gate rule
+
+Each stage must produce a concrete checkpoint output. Do not automatically enter the next stage until the current stage is complete enough for the user or team to accept it. If the stage output is weak, incomplete, or strategically wrong, revise the current stage before moving on.
+
+Typical checkpoint decisions:
+
+1. Accepted: continue to the next stage.
+2. Revise: stay in the current stage and improve it.
+3. Branch: keep multiple options for the next stage.
+4. Stop: wait for missing data, user choice, or external verification.
+
 ### Stage 1: Read and understand the problem
+
+Use `problem-understanding-researcher`.
 
 1. Identify the real-world background.
 2. Identify the final deliverables required by the problem.
 3. Identify all subproblems.
 4. Identify available data, missing data, constraints, and assumptions.
-5. Do not select models yet.
+5. Search authoritative professional literature, standards, reports, institutional data, or background materials when allowed by the competition rules and useful for understanding the problem.
+6. For each question, identify its target, preliminary modeling direction, required input, required output, hidden constraints, and success criterion.
+7. Examples of preliminary directions include evaluation, prediction, optimization, mechanism analysis, simulation, graph/network, classification, data processing, visualization, and writing.
+8. Do not select models yet. The direction label is a starting hypothesis, not a final model choice.
+
+During a live competition, do not search current-year problem discussions, answers, GitHub repositories, CSDN/blog solution notes, forums, social media, or chat-group content. Use background search only for legitimate domain understanding, data interpretation, standards, and general professional context.
+
+Stage 1 checkpoint: the team should be satisfied that every question's target, direction, input, output, hidden constraints, and success criterion are clear before entering Stage 2.
 
 ### Stage 2: Build the task graph
 
@@ -191,6 +223,21 @@ Output:
 4. Mechanism relationships.
 5. Modeling implications.
 
+### Stage 3.5: Set professional-domain modeling baseline
+
+Use `professional-domain-modeling-expert` when professional background, literature, standards, industry constraints, physical mechanisms, chemical mechanisms, policy rules, engineering constraints, or specialized data meaning materially affects model choice.
+
+Output:
+
+1. Professional interpretation of each question.
+2. Key domain variables, units, mechanisms, constraints, thresholds, scenarios, or empirical relations.
+3. Formula sketches or mechanism relations before generic model selection.
+4. Recommended professional-domain modeling direction for each question.
+5. Formula-stacking risks and models that would be professionally misleading.
+6. Evidence or source gaps that must be verified before route commitment.
+
+Stage 3.5 checkpoint: the team should be satisfied that the model direction is grounded in the professional background rather than only in generic mathematical templates before entering Stage 4.
+
 ### Stage 4: Analyze modeling ideas
 
 Use `modeling-idea-analyzer`.
@@ -198,12 +245,15 @@ Use `modeling-idea-analyzer`.
 Output:
 
 1. Modeling essence of the whole problem.
-2. Candidate modeling schemas for each subproblem or stage.
+2. Candidate modeling schemas for each subproblem or stage, using the professional-domain modeling baseline when available.
 3. Conservative, moderate innovation, and high-risk high-reward idea routes.
 4. Data demand, assumptions, implementation difficulty, interpretability, paper presentation value, and risks for each route.
-5. Models or routes that should not be used.
-6. Minimum feasibility test for each candidate route.
-7. Recommended main route and backup route.
+5. Model choice rationale, horizontal comparison against plausible alternatives, question-chain fit, and innovation value for each route.
+6. Models or routes that should not be used.
+7. Minimum feasibility test for each candidate route.
+8. Recommended main route and backup route.
+
+The conservative route is not the automatic winner. Use it as a baseline, then judge whether a moderate innovation or high-risk high-reward route improves problem fit, robustness, decision value, or paper presentation enough to justify the added risk.
 
 ### Stage 5: Design full-problem modeling routes
 
@@ -219,11 +269,15 @@ Each route must include:
 
 1. Overall modeling pipeline.
 2. Role of each subproblem.
-3. Input and output of each model.
-4. How each stage feeds the next stage.
-5. Code implementation difficulty.
-6. Paper presentation value.
-7. Main failure risks.
+3. Why the selected model type fits each subproblem.
+4. Horizontal comparison with at least one plausible alternative route or model.
+5. How each stage supports the next stage and the final conclusion.
+6. Innovation contribution and evidence needed to support it.
+7. Code implementation difficulty.
+8. Paper presentation value.
+9. Main failure risks and backup route.
+
+At this stage, provide a technical route diagram or route table that shows each question, candidate model, core formula or algorithm, its function in the solution, and why the selected route is preferred.
 
 ### Stage 6: Design subproblem models
 
@@ -251,6 +305,8 @@ For each subproblem model, specify:
 
 Use `model-interface-auditor`.
 
+This is an internal quality-control stage, not the front-stage language for designing or writing the paper. In team discussion and paper text, prefer natural modeling terms such as model fit, parameter transfer, result use, evidence chain, question-to-question support, and final conclusion support. Use interface checks to find hidden handoff errors after candidate routes exist.
+
 Check:
 
 1. Whether each model has clear input and output.
@@ -276,18 +332,21 @@ Check:
 5. Whether runtime is acceptable.
 6. Whether results are interpretable.
 
+If multiple models or algorithms are plausible, test or design tests for the baseline, moderate innovation, and high-risk options. Compare whether the added complexity improves task completion, realism, robustness, or paper value.
+
 ### Stage 9: Choose the final route
 
 Compare routes by:
 
 1. Mathematical validity.
 2. Domain fit.
-3. Data availability.
-4. Reproducibility.
-5. Interpretability.
-6. Visualization potential.
-7. Paper-writing clarity.
-8. Time risk.
+3. Innovation contribution and horizontal advantage.
+4. Data availability.
+5. Reproducibility.
+6. Interpretability.
+7. Visualization potential.
+8. Paper-writing clarity.
+9. Time risk.
 
 Then choose:
 
@@ -320,6 +379,8 @@ For the selected route:
 6. Record random seeds.
 7. Record data sources.
 
+After generating formal results, compare outputs against the original task requirements, expected ranges, professional literature or real-world constraints when available, and the planned paper conclusions. If results do not complete the task or are unrealistic, return to feasibility testing, model tuning, alternative algorithms, or route selection.
+
 ### Stage 11: Design figures and tables
 
 Use `visualization-designer`.
@@ -335,9 +396,43 @@ For each figure or table, specify:
 5. Output path.
 6. Reproducible code file.
 
+### Stage 11.5: Audit visualization and table evidence
+
+Use `visualization-designer` together with `model-validity-auditor` when figures or tables are central to the argument.
+
+Check:
+
+1. Whether each figure or table supports a specific conclusion.
+2. Whether the visual evidence matches code outputs and paper text.
+3. Whether route comparison, innovation, robustness, or final recommendations are visually supported when claimed.
+4. Whether any figure is decorative, misleading, over-polished, or inconsistent with Chinese mathematical modeling paper style.
+
 ### Stage 12: Write the paper
 
 Use `chinese-paper-writer` when writing Chinese mathematical modeling papers.
+
+Before drafting any section, select the active contest profile and apply `03_templates/competition_paper/contest_template_prewrite_gate.md`. The first draft should be written inside the corresponding contest template or template logic, not retrofitted after completion. If the active-year official template status is unclear, stop drafting and complete the official source review first.
+
+Draft the paper by question, with a human checkpoint before each question is inserted into the full paper template. For each question, first write and review:
+
+1. problem restatement for that question;
+2. problem analysis;
+3. assumptions and symbols;
+4. model establishment and solution;
+5. results and analysis.
+
+Use `chinese-paper-writer/templates/question_section_review_packet.md` and `chinese-paper-writer/checklists/question_section_human_review_checklist.md` for this checkpoint. The abstract, model establishment and solution, and results and analysis are high-priority human-review sections. Do not assemble the full first draft until each question packet has been accepted.
+
+Each question-level review packet must also use `chinese-paper-writer/templates/question_evidence_package_template.md` and include:
+
+1. the concrete analysis or derivation process, not only the final model;
+2. necessary schematic, mechanism, geometry, data-exploration, algorithm-flow, comparison, or sensitivity figures when they improve understanding;
+3. core decision or result tables;
+4. constraint, feasibility, sanity, or output-template audit tables when applicable;
+5. written interpretation of every included figure and table;
+6. a claim-evidence map linking conclusions to formulas, analysis, figures, tables, code, and data.
+
+Do not accept a monotonous formula-only or prose-only question packet when the reasoning or result requires visual and tabular evidence. Figures and tables must be necessary, reproducible, clearly labeled, and logically consistent with the text; decorative visuals do not satisfy this requirement.
 
 The paper should include:
 
@@ -353,7 +448,104 @@ The paper should include:
 10. References.
 11. AI usage disclosure when required.
 
-After the main body is complete, write or revise the abstract as a whole-paper distillation, not as an early problem-by-problem plan. Use `research-paper-writing` for paragraph logic and claim-evidence mapping, `nature-polishing` only for language-level refinement, and the `chinese-paper-writer` competition abstract template/checklist as the final style gate.
+For optimization questions, the reviewed model-establishment section must follow:
+
+```text
+decision variables
+-> constraints with individual explanations
+-> objective function
+-> consolidated max/min + s.t. formulation containing all core constraints
+-> model analysis
+-> solution method
+```
+
+The consolidated formulation is mandatory for optimization problems. Do not proceed to the solver when the paper has not analyzed model type, variable coupling, constraint roles, computational difficulty, solver suitability, and required feasibility checks.
+
+After all accepted question packets have been inserted and the main body is complete, write or revise the abstract as a whole-paper distillation, not as an early problem-by-problem plan. Submit the abstract for human review before finalizing the first full draft. Use `research-paper-writing` for paragraph logic and claim-evidence mapping, `nature-polishing` only for language-level refinement, and the `chinese-paper-writer` competition abstract template/checklist as the final style gate.
+
+When a relevant same-type excellent paper or official training sample exists, use its structure and competition-style expression as a reference for section organization, problem-analysis rhythm, model-result-conclusion flow, and figure/table placement. Do not copy wording, parameters, or unsupported claims.
+
+Do not treat an official excellent paper as uniformly strong prose. Use
+passage-level source eligibility and reject vague evaluation, unsupported
+praise, formula narration, and method lists even when they appear in an
+official excellent paper. Project and practice papers may be used as negative
+or evidence-chain cases, but must not establish positive excellent-paper
+language norms. `04_projects/WZU2026_A_EV_Battery` is explicitly excluded from
+positive excellent-paper language learning.
+
+For every major section, use the complete writing learning loop before human
+review:
+
+```text
+retrieve relevant writing strategies
+-> create a section writing blueprint
+-> assign paragraph roles and evidence
+-> draft paragraph by paragraph
+-> reverse-outline the draft
+-> compare with relevant excellent-paper strategies
+-> revise
+```
+
+Writing strategies must be retrieved by rhetorical job, evidence type,
+question-chain role, and unsuitable conditions. Do not force a same-paper or
+same-model pattern when its writing function does not fit. Mechanical audits
+may check artifact completeness and anti-copy boundaries, but human review
+remains responsible for language naturalness, information density, and
+persuasiveness.
+
+For high-priority sections, compare an ordinary readable draft and an enhanced
+draft using the same fact/evidence packet. Anonymize the drafts, score task and
+claim clarity, sentence-group progression, model/formula explanation, evidence
+interpretation, information density, terminology, boundary control, and
+competition-style naturalness, then require human acceptance before release.
+
+### Stage 12.5: Create and synchronize the final paper flowchart
+
+Use `paper-flowchart` after the main paper is mostly complete and before the final validity audit.
+
+The final paper flowchart is a visual synopsis of the actual paper, not the early Stage 5 route diagram. Stage 5 may use a route table or route draft to compare candidate routes; Stage 12.5 must read the selected paper narrative and synchronize the final draw.io flowchart with the written model-result-conclusion chain.
+
+Required outputs:
+
+1. A manuscript-flow synchronization outline that maps paper sections to flowchart nodes, evidence/results, conclusions, and cross-question links.
+2. A final editable draw.io source file.
+3. Local-detail draw.io diagrams when geometry derivation, algorithm iteration, model handoff, dynamic programming, uncertainty propagation, or route coverage cannot be shown clearly in the total chart.
+4. A final flowchart audit report or completed checklist.
+5. SVG/PDF exports only when an actual export command or GUI export has been run.
+
+For project work, save outputs inside the project by default:
+
+- `04_projects/<project_name>/08_paper/figures/final-flow-outline.md`
+- `04_projects/<project_name>/08_paper/figures/final-flow.drawio`
+- `04_projects/<project_name>/08_paper/figures/final-flow.svg`
+- `04_projects/<project_name>/08_paper/figures/final-flow.pdf`
+- `04_projects/<project_name>/09_audit/final_flowchart_audit.md`
+
+Use root-level `paper/figures/` only for global, template, or non-project work.
+
+Stage 12.5 checkpoint:
+
+1. Every total-flowchart node maps to an actual paper section, formula, table, figure, algorithm, result, transition, or conclusion.
+2. The flowchart follows the final paper's actual narrative order and terminology.
+3. Cross-question links show real parameter transfer, result use, comparison, or conclusion support.
+4. Generic, unsupported, or early-route-only nodes are removed.
+5. The flowchart remains readable at paper width.
+
+### Stage 12.8: Check official paper format and submission artifacts
+
+Use the active contest profile and `03_templates/competition_paper/official_format_compliance_checklist.md`.
+
+This stage checks final official formatting and submission compliance. It does not replace the Stage 12 prewrite template gate, mathematical validity, result reproducibility, or paper logic review.
+
+Check:
+
+1. Whether the active-year official rules, paper-format file, summary sheet, or hosted template have been captured and marked as mandatory, reference-only, or unclear.
+2. Whether title pages, abstract or summary pages, team/control number rules, anonymity rules, language rules, page limits, file-size limits, and file formats match the active-year official source.
+3. Whether required result workbooks, csv/txt files, support materials, code, or AI-use disclosures are present when required.
+4. Whether reference-only templates have not overridden mandatory official rules.
+5. Whether exact submitted filenames, sizes, and final audit status are recorded.
+
+Stage 12.8 checkpoint: the final paper package should be format-compliant according to the current official source before entering the final validity audit.
 
 ### Stage 13: Final audit
 
@@ -441,18 +633,22 @@ For each official-source training sample, the completed output should include:
 
 For each new competition problem, the completed output should include:
 
-1. Problem understanding summary.
-2. Subproblem task graph.
+1. Problem understanding summary with question-level preliminary directions.
+2. Subproblem task graph with reviewed task tags and dependencies.
 3. Domain analysis when needed.
-4. Modeling-idea analysis, including modeling essence, schema candidates, rejected models, route comparison table, and verification gates.
-5. At least three candidate modeling routes.
-6. Selected final modeling route.
-7. Model interface audit.
-8. Feasibility test results.
-9. Code architecture, run commands, and artifact manifest from `code-reproduction-orchestrator`.
-10. Figure and table plan.
-11. Validity audit.
-12. AI usage record when required.
+4. Professional-domain modeling baseline when domain facts materially affect model choice.
+5. Modeling-idea analysis, including question-level candidate models, core formulas or algorithms, modeling essence, rejected models, route comparison table, and verification gates.
+6. At least three candidate modeling routes: conservative, moderate innovation, and high-risk high-reward.
+7. Selected final technical route with question-level model, formula/algorithm, input, output, downstream use, figure/table plan, verification gate, and fallback.
+8. Model interface or internal handoff audit.
+9. Feasibility comparison results for baseline, enhanced, or high-risk options when applicable.
+10. Code architecture, run commands, artifact manifest, and run result review from `code-reproduction-orchestrator`.
+11. Figure and table plan plus figure/table evidence audit.
+12. Contest-template prewrite note, accepted question-level writing packets, and paper first draft with model-result-conclusion evidence links when writing is requested.
+13. Final paper flowchart outline, editable draw.io source, and flowchart audit after the main paper is mostly complete.
+14. Official paper-format and submission-artifact compliance checklist when a paper package is prepared for submission.
+15. Final validity audit with task-completion, reasonableness, reproducibility, and rollback decision.
+16. AI usage record when required.
 
 For each reusable presentation or writing pattern, the completed output should include:
 
@@ -597,4 +793,92 @@ Default policy:
 SKILL.md should change only when the core reasoning order, scope, required output, or major rule must change.
 
 Every Skill update must be traceable to source cases, knowledge cards, and human approval.
+
+## Paper flowchart policy
+
+This project uses draw.io / diagrams.net as the only formal diagram format for mathematical modeling paper flowcharts.
+
+The final paper flowchart should be created only after the main paper is mostly complete.
+
+Do not generate a generic modeling template.
+
+Use excellent-paper templates as layout grammar, not as the source of paper logic.
+
+For mixed-type problems, first extract the paper's actual node-edge route, then select a matching layout prototype only when it helps express that route. Add branches, lanes, loops, validation bands, or local-detail diagrams only when the paper logic requires them. The prototype must not force a relation that is absent from the paper.
+
+Before creating the final flowchart, Codex must read the paper or outline and extract:
+
+- problem decomposition;
+- data preprocessing steps;
+- model names;
+- solving algorithms;
+- validation methods;
+- sensitivity analysis;
+- final conclusions.
+
+Every node in the final flowchart must correspond to a real section, formula, table, algorithm, result, or discussion in the paper.
+
+## Flowchart file location
+
+For project work, store source and outline files in:
+
+`04_projects/<project_name>/08_paper/figures/`
+
+Use:
+
+- `04_projects/<project_name>/08_paper/figures/final-flow.drawio`
+- `04_projects/<project_name>/08_paper/figures/final-flow-outline.md`
+
+Use root-level `paper/figures/` only for global, template, or non-project work.
+
+The `.drawio` file is the editable source.
+The `.md` outline records the extracted node-edge logic.
+
+The exported files should be created manually from draw.io / diagrams.net:
+
+- `04_projects/<project_name>/08_paper/figures/final-flow.svg`
+- `04_projects/<project_name>/08_paper/figures/final-flow.pdf`
+
+Use PDF for LaTeX.
+Use SVG for Word or Markdown.
+
+## Draw.io workflow
+
+When asked to create or revise the final paper flowchart:
+
+1. Read the current paper or outline.
+2. Extract the actual modeling route.
+3. Select a matching layout prototype only after the route is extracted; do not require a primary skeleton.
+4. Add secondary modules when the paper is mixed-type.
+5. Produce a node-edge outline first in the project-first path.
+6. Record the selected prototype, adaptations, and paper-overrides-prototype decisions in the outline.
+7. Check whether each node is supported by the paper.
+8. Remove unsupported or generic nodes.
+9. Generate or update the project-first `final-flow.drawio`.
+10. Do not claim that SVG/PDF export is complete unless an actual export tool was run.
+11. If no draw.io export CLI is available, tell the user to open `final-flow.drawio` in diagrams.net / draw.io and export manually.
+12. Report changed files, uncertain nodes, and manual refinement suggestions.
+
+## Draw.io commands
+
+- Render SVG: `npm run diagram`
+- Render PDF: `npm run diagram:pdf`
+- Render SVG and PDF: `npm run diagram:export`
+
+## Flowchart quality rules
+
+The final flowchart must:
+
+- be suitable for a formal mathematical modeling paper;
+- show the real cross-question relations when the paper has multiple subproblems, without forcing separate question containers;
+- show the paper's actual dependency, comparison, transfer, recomputation, or conclusion chain instead of forcing a generic linear route;
+- use concise Chinese labels;
+- avoid vague labels such as “建立模型”, “求解模型”, “分析结果” unless no specific method is available;
+- prefer concrete paper-specific mathematical labels;
+- include only evidence-backed nodes and keep the visible graph readable at paper width;
+- use grouped modules;
+- use lanes, validation bands, or local-detail diagrams when one total flowchart would become overloaded;
+- use restrained colors;
+- avoid excessive gradients, icons, shadows, and decoration;
+- remain readable when scaled to paper width.
 

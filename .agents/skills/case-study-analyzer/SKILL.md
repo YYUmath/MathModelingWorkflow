@@ -86,12 +86,13 @@ Produce the following sections:
 13. Data flow and result flow.
 14. Model interface analysis.
 15. Paper narrative structure.
-16. Full-problem strengths.
-17. Full-problem risks and weaknesses.
-18. Transferable experience.
-19. Non-transferable parts.
-20. Recommended knowledge cards.
-21. Confidence and limitations.
+16. Excellent-paper writing anatomy when the source is an excellent paper.
+17. Full-problem strengths.
+18. Full-problem risks and weaknesses.
+19. Transferable experience.
+20. Non-transferable parts.
+21. Recommended knowledge cards.
+22. Confidence and limitations.
 
 ## Required comparison table
 
@@ -120,6 +121,21 @@ Produce the following sections:
 - If the paper simplifies, changes, ignores, or merges official requirements, identify that explicitly.
 - If artifacts cannot be verified, reduce confidence.
 - Focus on coherence: how subproblems, models, data, results, and conclusions connect.
+- When the source is an excellent paper, analyze writing strategy at paper,
+  section, paragraph, sentence-group, and evidence-placement levels. Do not
+  reduce writing analysis to a general statement such as "the structure is
+  clear."
+- Extract rhetorical moves and organization decisions, not reusable original
+  wording. OCR-derived text may support structural analysis, but it must not be
+  treated as an exact language exemplar.
+- Assign sampled passages a language source role. Official excellent-paper
+  status alone does not permit positive language evidence; page-image and
+  passage-quality screening are required.
+- Project and practice papers may support negative language, evidence-chain,
+  and revision-test analysis, but do not count as positive excellent-paper
+  language evidence by default.
+- Mark each candidate writing strategy with its trigger, evidence source,
+  transferability, unsuitable conditions, and blind-imitation risk.
 
 ## Supporting files
 
@@ -128,7 +144,11 @@ Use these supporting files when needed:
 - references/problem_paper_comparison_rules.md
 - references/evidence_and_artifact_verification_rules.md
 - templates/case_study_output_template.md
+- references/excellent_paper_writing_anatomy.md
+- templates/writing_anatomy_section_template.md
 - checklists/case_study_review_checklist.md
+- `../chinese-paper-writer/references/language_learning_source_eligibility.md`
+- `../chinese-paper-writer/templates/language_source_eligibility_record.md`
 
 ## Output location
 

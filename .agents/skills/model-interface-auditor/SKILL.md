@@ -5,11 +5,11 @@ description: Audit whether multiple models in a mathematical modeling solution a
 
 # Model Interface Auditor
 
-Use this skill when a modeling route contains more than one model or stage.
+Use this skill when a modeling route contains more than one model or stage, after candidate modeling routes already exist.
 
 ## Goal
 
-Check whether the model chain forms a coherent whole.
+Check whether the model chain forms a coherent whole. This is an internal quality-control skill; it should not replace modeling-idea generation, route comparison, or paper-facing model-choice explanations.
 
 ## Audit dimensions
 
@@ -32,7 +32,7 @@ Check whether the paper can naturally explain why one model follows another.
 ## Required output
 
 1. Overall interface judgment.
-2. Interface table.
+2. Internal handoff table.
 
 | Previous stage | Output | Next stage | Input | Interface quality | Problem | Revision |
 |---|---|---|---|---|---|---|
@@ -47,4 +47,5 @@ Check whether the paper can naturally explain why one model follows another.
 - If a model is decorative, say so.
 - If a result is never used later, say so.
 - If a conclusion jumps beyond the evidence, say so.
+- Translate audit failures into modeling language such as weak parameter transfer, unused result, unsupported conclusion, or poor question-chain fit.
 - Do not soften serious logical problems.

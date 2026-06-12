@@ -1,0 +1,7 @@
+interval_min_start,interval_min_end,intensity_mm_h
+0,30,22
+30,60,48
+60,90,86
+90,120,65
+120,150,35
+150,180,18

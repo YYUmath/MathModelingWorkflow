@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="local_algorithm_panel" name="local algorithm panel">
+    <mxGraphModel dx="1350" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="局部算法面板：把算法名展开为可审查的求解过程" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="190" y="30" width="960" height="44" as="geometry"/></mxCell>
+        <mxCell id="a_in" value="输入契约：变量、参数、目标函数、约束组、初始方案" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="120" width="280" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_code" value="编码/状态：个体编码、阶段状态、后验参数或仿真状态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="120" width="280" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_eval" value="评价函数：适应度、期望收益、风险度量、递推价值" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="780" y="120" width="280" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_feas" value="可行性修复：违反约束时投影、惩罚、重采样或剪枝" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontSize=13;" vertex="1" parent="1"><mxGeometry x="420" y="280" width="300" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_update" value="更新机制：选择/交叉/变异、状态转移、后验更新或场景采样" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2ECFF;strokeColor=#7B5BC7;fontSize=13;" vertex="1" parent="1"><mxGeometry x="790" y="280" width="320" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_stop" value="停止准则" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="560" y="455" width="150" height="90" as="geometry"/></mxCell>
+        <mxCell id="a_out" value="输出回传：最优解、Pareto集、状态策略、参数矩阵或稳健边界" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="830" y="465" width="330" height="70" as="geometry"/></mxCell>
+        <mxCell id="a_local" value="局部图编号：在总图求解槽中引用，例如“见算法局部图A1”" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="1"><mxGeometry x="110" y="470" width="290" height="60" as="geometry"/></mxCell>
+        <mxCell id="e1" value="初始化" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="a_in" target="a_code"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="计算目标/风险/价值" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="a_code" target="a_eval"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="约束检查" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="a_eval" target="a_feas"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="更新候选解/状态" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="a_feas" target="a_update"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="检查停止" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="a_update" target="a_stop"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="否：继续迭代" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B85450;fontSize=12;" edge="1" parent="1" source="a_stop" target="a_eval"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="635" y="400"/><mxPoint x="1150" y="400"/><mxPoint x="1150" y="220"/><mxPoint x="920" y="220"/></Array></mxGeometry></mxCell>
+        <mxCell id="e7" value="是：输出" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4C8C4A;fontSize=12;" edge="1" parent="1" source="a_stop" target="a_out"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

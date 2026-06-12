@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="question_block_panel_flow" name="question-block panel flow">
+    <mxGraphModel dx="1800" dy="1250" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="论文总体思路框架：问题块面板式模板" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="360" y="24" width="1080" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="source" value="题目数据 / 附件 / 指标口径" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="90" width="260" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="goal" value="总体目标：最终要回答的决策、评价或预测任务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="90" width="380" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="requirements" value="问题要求拆解：Q1/Q2/Q3/Q4 的角色与输出接口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="90" width="420" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_source_goal" value="统一口径" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4A76B8;fontSize=12;" edge="1" parent="1" source="source" target="goal"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_goal_req" value="按问题分解" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4A76B8;fontSize=12;" edge="1" parent="1" source="goal" target="requirements"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="q1" value="问题一：目标/基准模型/初始结果" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontStyle=1;fontSize=15;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="60" y="210" width="1680" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="q1_target" value="目标槽：本问要最大化/最小化/识别/评价什么" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="q1"><mxGeometry x="20" y="48" width="230" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_input" value="输入槽：数据表、参数、上一问无；注明单位和口径" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="q1"><mxGeometry x="280" y="48" width="250" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_var" value="变量槽：决策变量 / 状态变量 / 指标变量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="q1"><mxGeometry x="560" y="48" width="230" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_model" value="模型槽：目标函数 / 核心公式 / 统计量 / 递推关系" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D08A00;fontSize=12;fontStyle=1;" vertex="1" parent="q1"><mxGeometry x="820" y="48" width="270" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_cons" value="约束槽：可行域、边界、业务规则、物理限制" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="q1"><mxGeometry x="1120" y="48" width="240" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_solve" value="求解槽：解析计算 / 搜索 / 优化 / 仿真 / 检验" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D08A00;fontSize=12;" vertex="1" parent="q1"><mxGeometry x="1390" y="48" width="220" height="54" as="geometry"/></mxCell>
+        <mxCell id="q1_out" value="输出槽：表格、图、参数、基准策略、评价指标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="q1"><mxGeometry x="470" y="122" width="280" height="48" as="geometry"/></mxCell>
+        <mxCell id="q1_int" value="接口槽：哪些输出进入下一问的参数/约束/候选集/比较基准" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontSize=12;fontStyle=1;" vertex="1" parent="q1"><mxGeometry x="830" y="122" width="360" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="q2" value="问题二：在Q1基础上的参数、风险、约束或尺度扩展" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontStyle=1;fontSize=15;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="60" y="450" width="1680" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="q2_target" value="目标槽：本问新增目标或改写后的目标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="q2"><mxGeometry x="20" y="48" width="230" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_input" value="继承槽：Q1输出 + 新数据/新参数/新场景" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="q2"><mxGeometry x="280" y="48" width="250" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_var" value="变量槽：扩展变量、风险变量、筛选变量或状态变量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="q2"><mxGeometry x="560" y="48" width="250" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_model" value="模型槽：扩展目标函数、风险度量、预测模型或评价模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#4C8C4A;fontSize=12;fontStyle=1;" vertex="1" parent="q2"><mxGeometry x="840" y="48" width="300" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_cons" value="约束槽：新增约束、场景约束、关联约束或稳健边界" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="q2"><mxGeometry x="1170" y="48" width="270" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_solve" value="求解槽：算法名称 + 输入量 + 输出量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4C8C4A;fontSize=12;" vertex="1" parent="q2"><mxGeometry x="1470" y="48" width="180" height="54" as="geometry"/></mxCell>
+        <mxCell id="q2_out" value="输出槽：改进方案、预测结果、风险收益、对比指标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="q2"><mxGeometry x="470" y="122" width="300" height="48" as="geometry"/></mxCell>
+        <mxCell id="q2_int" value="接口槽：与Q1比较，或作为Q3的候选集/约束/参数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontSize=12;fontStyle=1;" vertex="1" parent="q2"><mxGeometry x="850" y="122" width="350" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="q3" value="问题三：综合决策、关联约束、真实场景或最终优化" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#F2ECFF;strokeColor=#7B5BC7;fontStyle=1;fontSize=15;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="60" y="690" width="1680" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="q3_target" value="目标槽：最终方案、真实场景、综合评价或推广任务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B5BC7;fontSize=12;" vertex="1" parent="q3"><mxGeometry x="20" y="48" width="250" height="54" as="geometry"/></mxCell>
+        <mxCell id="q3_input" value="继承槽：Q1/Q2输出 + 新约束/真实数据/相关关系" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B5BC7;fontSize=12;" vertex="1" parent="q3"><mxGeometry x="300" y="48" width="280" height="54" as="geometry"/></mxCell>
+        <mxCell id="q3_model" value="模型槽：最终目标函数、组合模型、状态递推或相关性约束" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B5BC7;fontSize=12;fontStyle=1;" vertex="1" parent="q3"><mxGeometry x="610" y="48" width="330" height="54" as="geometry"/></mxCell>
+        <mxCell id="q3_cons" value="约束槽：全部关键约束组按名称列出，不写泛化空话" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#7B5BC7;fontSize=12;" vertex="1" parent="q3"><mxGeometry x="970" y="48" width="300" height="54" as="geometry"/></mxCell>
+        <mxCell id="q3_solve" value="求解槽：算法 + 局部图编号 + 停止/可行性检查" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7B5BC7;fontSize=12;" vertex="1" parent="q3"><mxGeometry x="1300" y="48" width="300" height="54" as="geometry"/></mxCell>
+        <mxCell id="q3_out" value="输出槽：最终表格/图形/策略/排序/路线/风险边界" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=12;fontStyle=1;" vertex="1" parent="q3"><mxGeometry x="470" y="122" width="310" height="48" as="geometry"/></mxCell>
+        <mxCell id="q3_compare" value="比较槽：与Q1/Q2基准方案进行收益、误差、风险或可行性比较" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontSize=12;fontStyle=1;" vertex="1" parent="q3"><mxGeometry x="850" y="122" width="430" height="48" as="geometry"/></mxCell>
+
+        <mxCell id="audit" value="灵敏度 / 鲁棒性 / 可行性审核" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#F4F4F4;strokeColor=#666666;fontStyle=1;fontSize=15;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="170" y="940" width="1320" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit_1" value="检验对象：关键参数、约束阈值、随机性、场景扰动" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="audit"><mxGeometry x="40" y="48" width="290" height="44" as="geometry"/></mxCell>
+        <mxCell id="audit_2" value="检验方法：局部扰动、场景对比、误差评价或可行性回算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="audit"><mxGeometry x="390" y="48" width="330" height="44" as="geometry"/></mxCell>
+        <mxCell id="audit_3" value="输出：稳定区间、失败边界、改进方向" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=12;" vertex="1" parent="audit"><mxGeometry x="780" y="48" width="260" height="44" as="geometry"/></mxCell>
+        <mxCell id="final" value="最终结论：由各问输出共同支撑，不跳过验证" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1110" width="500" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="x0" value="分题入口" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="requirements" target="q1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="122"/><mxPoint x="820" y="180"/><mxPoint x="1760" y="180"/><mxPoint x="1760" y="305"/></Array></mxGeometry></mxCell>
+        <mxCell id="x1" value="Q1输出作为基准/参数/约束" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="q1_int" target="q2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="x2" value="Q2结果下钻/扩展/比较" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="q2_int" target="q3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="x3" value="最终方案进入检验" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="q3_out" target="audit"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="x4" value="验证支撑结论" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="audit" target="final"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

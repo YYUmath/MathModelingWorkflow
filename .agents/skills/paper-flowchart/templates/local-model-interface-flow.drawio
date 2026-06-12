@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" modified="2026-06-03T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="local_model_interface" name="local model interface">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="i_title" value="局部模型接口图模板：上游模型输出如何进入下游决策" style="text;html=1;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="30" width="940" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="i_data" value="输入数据：面板、特征、历史序列或候选集合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A76B8;fontSize=13;" vertex="1" parent="1"><mxGeometry x="50" y="140" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_upstream" value="上游模型：预测、评价、关联、聚类或筛选" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E6;strokeColor=#D08A00;fontSize=13;" vertex="1" parent="1"><mxGeometry x="320" y="140" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_contract" value="接口量：预测值、权重、弹性、风险参数或候选集" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFECEC;strokeColor=#C74F4F;fontSize=13;" vertex="1" parent="1"><mxGeometry x="590" y="140" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_downstream" value="下游模型：目标函数、约束组或决策变量接收接口量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF7EA;strokeColor=#4C8C4A;fontSize=13;" vertex="1" parent="1"><mxGeometry x="880" y="140" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_solver" value="求解器：搜索、规划、排序、仿真或解析计算" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2ECFF;strokeColor=#7B5BC7;fontSize=13;" vertex="1" parent="1"><mxGeometry x="320" y="310" width="240" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_out" value="输出回传：方案表、指标、比较结论或下一问输入" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#666666;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="670" y="310" width="270" height="70" as="geometry"/></mxCell>
+        <mxCell id="i_e1" value="特征进入上游模型" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="i_data" target="i_upstream"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i_e2" value="产出接口量" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="i_upstream" target="i_contract"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i_e3" value="参数/约束传递" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="i_contract" target="i_downstream"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i_e4" value="形成可求解模型" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="i_downstream" target="i_solver"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="855" y="175"/><mxPoint x="855" y="250"/><mxPoint x="600" y="250"/><mxPoint x="600" y="345"/></Array></mxGeometry></mxCell>
+        <mxCell id="i_e5" value="方案输出" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;fontSize=12;" edge="1" parent="1" source="i_solver" target="i_out"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

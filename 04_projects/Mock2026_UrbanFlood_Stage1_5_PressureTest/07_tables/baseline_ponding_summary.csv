@@ -1,0 +1,7 @@
+cell,runoff_coeff,max_ponding_depth_m,max_ponding_volume_m3,peak_time_min,ponding_duration_h
+A_old_town,0.746,0.0546,11787.6,120,1.0
+B_commercial,0.802,0.1034,17683.45,120,1.5
+C_low_junction,0.704,0.0471,12728.0,120,1.0
+D_residential,0.655,0.0,0.0,0,0.0
+E_park_sponge,0.445,0.0,0.0,0,0.0
+F_station_hub,0.83,0.1055,14238.75,120,1.5

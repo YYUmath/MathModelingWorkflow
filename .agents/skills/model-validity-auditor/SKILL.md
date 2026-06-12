@@ -11,6 +11,8 @@ Use this skill before entering final paper writing or when reviewing a proposed 
 
 Find mathematical, logical, reproducibility, and blind-imitation risks.
 
+When formal results already exist, also decide whether the solution can move forward, needs revision, should tune parameters, should try another algorithm, or should return to route selection.
+
 ## Audit dimensions
 
 1. Problem fit.
@@ -18,10 +20,12 @@ Find mathematical, logical, reproducibility, and blind-imitation risks.
 3. Variable and symbol consistency.
 4. Formula correctness.
 5. Algorithm suitability.
-6. Code reproducibility.
-7. Result and conclusion support.
-8. Sensitivity or robustness analysis.
-9. Blind-imitation risk.
+6. Model-choice rationale and alternative comparison.
+7. Code reproducibility.
+8. Result and conclusion support.
+9. Result reasonableness against task requirements and domain/professional expectations.
+10. Sensitivity or robustness analysis.
+11. Blind-imitation risk.
 
 ## Required output
 
@@ -38,11 +42,25 @@ Find mathematical, logical, reproducibility, and blind-imitation risks.
 
 ### 3. Mathematical validity review
 
-### 4. Reproducibility review
+### 4. Result reasonableness and task-completion review
 
-### 5. Blind-imitation review
+### 5. Reproducibility review
 
-### 6. Revision priority
+### 6. Blind-imitation review
+
+### 7. Rollback or revision decision
+
+State one of:
+
+- proceed to paper,
+- revise assumptions or formulas,
+- tune parameters,
+- try another algorithm,
+- simplify to baseline,
+- switch to backup route,
+- return to problem understanding or route design.
+
+### 8. Revision priority
 
 ## Rules
 
@@ -50,3 +68,10 @@ Find mathematical, logical, reproducibility, and blind-imitation risks.
 - Do not accept formulas without definitions or sources.
 - Do not accept code results that cannot be reproduced.
 - Do not accept model choices that only imitate excellent papers without problem-specific justification.
+- Do not approve a result only because code ran successfully.
+- Do not reject a moderate innovation route solely because it is more complex; reject it when the added complexity lacks evidence, feasibility, realism, or paper value.
+
+## Supporting files
+
+- `checklists/final_reproducibility_closure_checklist.md`
+- `checklists/result_reasonableness_and_rollback_checklist.md`

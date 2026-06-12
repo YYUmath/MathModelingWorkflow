@@ -1,0 +1,9 @@
+artifact,type,supports
+baseline_ponding_timeseries.csv,table,Q2 dynamic ponding curves
+baseline_ponding_summary.csv,table,Q2 peak depth and duration
+baseline_risk_ranking.csv,table,Q1 risk ranking
+resource_allocation_plan.csv,table,Q3 emergency plan
+scenario_comparison.csv,table,Q4 scenario decision
+ponding_depth_curves.png,figure,Q2 temporal mechanism
+risk_ranking.png,figure,Q1 risk evidence
+scenario_comparison.png,figure,Q4 comparison

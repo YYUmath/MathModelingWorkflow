@@ -11,6 +11,8 @@ Use this skill when the problem requires uncertainty propagation, stochastic exp
 
 Design a simulation model with clear entities, states, rules, random assumptions, output metrics, and reproducibility controls.
 
+For competition use, simulation should usually serve scenario comparison, uncertainty propagation, robustness testing, or mechanism exploration. It must state what decision or conclusion the simulation supports and what baseline or analytical result it is compared against.
+
 ## Required reasoning order
 
 1. Define the simulation objective.
@@ -31,7 +33,9 @@ Design a simulation model with clear entities, states, rules, random assumptions
 6. Random seed plan.
 7. Repetition plan.
 8. Visualization plan.
-9. Risks and limitations.
+9. Upstream input and downstream use.
+10. Baseline, enhanced scenario design, and rejected alternatives.
+11. Risks and limitations.
 
 ## References
 
@@ -42,6 +46,7 @@ Use the following files for detailed model knowledge:
 - `references/misuse_warnings.md`
 - `references/validation_and_metrics.md`
 - `references/implementation_notes.md`
+- `references/training_informed_competition_use.md`
 
 ## Rules
 
@@ -50,3 +55,5 @@ Use the following files for detailed model knowledge:
 - Use enough repetitions when randomness matters.
 - Fix random seeds for reproducibility.
 - Report uncertainty honestly.
+- Do not use simulation as decoration when it does not change a decision, validation result, or robustness conclusion.
+- If simulation is used to support an innovative route, compare it against a deterministic or baseline scenario.

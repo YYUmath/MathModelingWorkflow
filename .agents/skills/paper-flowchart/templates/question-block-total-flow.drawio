@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" agent="Codex" version="30.0.4" type="device">
+  <diagram id="question-block-total-flow" name="question-block-total-flow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="论文整体技术路线图（按问题块组织）" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="520" y="35" width="460" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="题目数据与总体目标" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=14;fontColor=#111827;fillColor=#ECFEFF;strokeColor=#0891B2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="115" width="170" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="q1box" value="问题一" style="swimlane;html=1;rounded=1;startSize=28;fontSize=14;fontStyle=1;fillColor=#FFF7ED;strokeColor=#FDBA74;" vertex="1" parent="1">
+          <mxGeometry x="285" y="95" width="330" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="q1a" value="目标：明确本问求解对象" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFEDD5;strokeColor=#EA580C;" vertex="1" parent="q1box">
+          <mxGeometry x="18" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q1b" value="模型：变量、目标、约束" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FED7AA;strokeColor=#EA580C;" vertex="1" parent="q1box">
+          <mxGeometry x="178" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q1c" value="求解：算法/软件/步骤" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FDBA74;strokeColor=#EA580C;" vertex="1" parent="q1box">
+          <mxGeometry x="18" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q1d" value="输出：表格/图/结论" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="q1box">
+          <mxGeometry x="178" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q2box" value="问题二" style="swimlane;html=1;rounded=1;startSize=28;fontSize=14;fontStyle=1;fillColor=#EFF6FF;strokeColor=#93C5FD;" vertex="1" parent="1">
+          <mxGeometry x="655" y="95" width="330" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="q2a" value="目标：在上一问基础上扩展" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="q2box">
+          <mxGeometry x="18" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q2b" value="模型：新增参数/约束/目标" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="q2box">
+          <mxGeometry x="178" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q2c" value="求解：继承或调整算法" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#BFDBFE;strokeColor=#2563EB;" vertex="1" parent="q2box">
+          <mxGeometry x="18" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q2d" value="输出：方案/比较/风险" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="q2box">
+          <mxGeometry x="178" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q3box" value="问题三" style="swimlane;html=1;rounded=1;startSize=28;fontSize=14;fontStyle=1;fillColor=#F0FDF4;strokeColor=#86EFAC;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="95" width="330" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="q3a" value="目标：进一步约束或评价" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DCFCE7;strokeColor=#16A34A;" vertex="1" parent="q3box">
+          <mxGeometry x="18" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q3b" value="模型：关系/机制/决策扩展" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DCFCE7;strokeColor=#16A34A;" vertex="1" parent="q3box">
+          <mxGeometry x="178" y="45" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q3c" value="求解：算法与比较对象" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#BBF7D0;strokeColor=#16A34A;" vertex="1" parent="q3box">
+          <mxGeometry x="18" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="q3d" value="输出：最终方案/对比结果" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="q3box">
+          <mxGeometry x="178" y="105" width="135" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="validation" value="灵敏度/鲁棒性/模型评价" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=14;fontColor=#111827;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="560" y="360" width="210" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="conclusion" value="结论与最终建议" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fontSize=14;fontColor=#111827;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="1">
+          <mxGeometry x="860" y="360" width="185" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#64748B;" edge="1" parent="1" source="input" target="q1box"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="基准结果/模型复用" style="endArrow=block;html=1;rounded=0;strokeColor=#64748B;" edge="1" parent="1" source="q1box" target="q2box"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="扩展/比较" style="endArrow=block;html=1;rounded=0;strokeColor=#64748B;" edge="1" parent="1" source="q2box" target="q3box"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#64748B;" edge="1" parent="1" source="q3box" target="validation"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1005" y="177.5"/><mxPoint x="1005" y="300"/><mxPoint x="800" y="300"/><mxPoint x="800" y="388"/></Array></mxGeometry></mxCell>
+        <mxCell id="e5" value="验证支撑" style="endArrow=block;html=1;rounded=0;strokeColor=#64748B;" edge="1" parent="1" source="validation" target="conclusion"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

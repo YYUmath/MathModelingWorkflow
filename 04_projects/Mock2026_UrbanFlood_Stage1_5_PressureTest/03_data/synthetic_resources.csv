@@ -1,0 +1,4 @@
+resource,quantity,effect,limit
+mobile_pump,3,adds_0.8_m3s_drainage,at_most_1_per_cell
+temporary_barrier,6,reduces_exposure_risk,at_most_2_per_cell
+traffic_control_team,4,reduces_road_disruption,at_most_1_per_high_risk_cell

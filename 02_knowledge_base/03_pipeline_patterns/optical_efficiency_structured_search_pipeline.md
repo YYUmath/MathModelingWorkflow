@@ -7,6 +7,8 @@
 | pattern_id | `optical_efficiency_structured_search_pipeline` |
 | maturity | candidate |
 | evidence_count | 1 |
+| validation_status | needs_reaudit |
+| validation_evidence | `02_knowledge_base/00_indices/CUMCM_2023_A_targeted_reaudit.md` |
 | source_cases | `CUMCM_2023_A_case_study` |
 | source_type | official problem + official excellent paper + official guidance |
 | created | 2026-05-17 |
@@ -68,3 +70,29 @@ Use this pattern when:
 - Optimizing unit-area output while missing the required total-output constraint.
 - Using a popular intelligent algorithm before defining parameters and feasibility.
 - Reporting only final output power without component-efficiency explanation.
+
+## Maturity Note
+
+This pattern remains a candidate and is currently marked `needs_reaudit`.
+
+Targeted re-audit:
+
+```text
+02_knowledge_base/00_indices/CUMCM_2023_A_targeted_reaudit.md
+```
+
+Allowed use:
+
+1. mechanism-evaluator case reference with explicit caveats;
+2. coordinate/interface and component-efficiency pitfall reference;
+3. candidate route in route comparison only when rated-output and template audit are listed as required gates.
+
+Forbidden use until reproduction:
+
+1. problem-fit exemplar;
+2. numerical benchmark;
+3. product scoring rubric;
+4. Skill rule evidence;
+5. stable or validated pipeline evidence.
+
+Promotion requires a runnable heliostat workflow that audits Problem 1 efficiency tables, Q2/Q3 rated-output compliance, layout constraints, and official result templates.

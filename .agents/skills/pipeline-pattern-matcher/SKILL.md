@@ -13,6 +13,8 @@ Design or update whole-problem modeling routes before selecting detailed models 
 
 Use the candidate routes, rejected models, and verification gates from `modeling-idea-analyzer` as preferred inputs when available.
 
+For competition use, turn candidate ideas into a technical roadmap that is concrete enough for expert modeling, feasibility testing, code planning, figure planning, and paper writing.
+
 ## Pipeline maturity rule
 
 When creating or updating a Pipeline Pattern, record:
@@ -36,18 +38,28 @@ A first-source Pipeline Pattern should normally be marked as candidate.
 3. Moderate innovation route.
 4. High-risk high-reward route.
 5. Subproblem-to-stage mapping.
-6. Model interface table.
-7. Risks of each route.
-8. Routes that should not be used.
-9. Pipeline maturity metadata if a pattern is created or updated.
-10. Mapping from modeling-idea candidates to final pipeline routes when `modeling-idea-analyzer` was used.
+6. Model choice rationale and horizontal comparison.
+7. Question-chain fit and internal handoff table.
+8. Innovation contribution and evidence needed to support it.
+9. Question-level technical route table.
+10. Final technical route diagram or ordered route table.
+11. Risks of each route.
+12. Routes that should not be used.
+13. Pipeline maturity metadata if a pattern is created or updated.
+14. Mapping from modeling-idea candidates to final pipeline routes when `modeling-idea-analyzer` was used.
+
+Use this table for competition route design:
+
+| Question | Selected model | Core formula or algorithm | Function | Input | Output | Downstream use | Figure/table plan | Verification gate | Fallback |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Rules
 
 - Choose the overall structure before choosing detailed models.
 - Every stage must serve the overall objective.
-- Every stage should have clear input and output.
+- Every stage should have a clear modeling role, result use, and output.
 - Do not stack models only to make the paper look complex.
-- If a pipeline has weak interfaces, say so explicitly.
+- If a pipeline has weak question-chain fit or internal handoff, say so explicitly.
 - Do not mark a pipeline as stable from only one source case.
-- Do not promote a modeling idea into a pipeline unless it has a plausible feasibility test and clear data/result/conclusion interfaces.
+- Do not promote a modeling idea into a pipeline unless it has a plausible feasibility test, clear model-choice rationale, and clear data/result/conclusion support.
+- Do not output only route names. The route must show what each question does, how it is solved, and how it supports later questions and the paper.

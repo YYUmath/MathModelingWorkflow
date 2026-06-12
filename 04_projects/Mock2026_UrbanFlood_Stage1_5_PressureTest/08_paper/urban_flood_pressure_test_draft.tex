@@ -1,0 +1,209 @@
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\geometry{left=2.7cm,right=2.7cm,top=2.6cm,bottom=2.6cm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setlist{nosep}
+\captionsetup{font=small,labelsep=quad}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+\title{\heiti\zihao{2} 城市内涝风险评估与应急排水调度\\建模压测报告}
+\author{MathModelingWorkflow 模拟赛题压测}
+\date{2026年5月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文以一个合成城市内涝赛题为对象，压测数学建模工作流中从读题、领域理解、专业建模基调到技术路线设计和论文生成的完整链条。针对六个简化排水分区，本文首先根据暴雨过程、汇水面积、不透水率、蓄滞能力、管网与泵排能力建立降雨--径流--排水--积水的离散水量平衡模型；再将最大积水深度、积水持续时间、人口暴露和道路重要性综合为内涝风险指标；最后在移动泵、临时挡板和交通管制队数量受限的条件下，建立应急资源分配模型，并比较无行动、贪心基线和组合优化三种情景。合成算例结果显示，商业区 B 和交通枢纽 F 为严重风险单元，低洼节点 C 和老城区 A 为高风险单元；组合优化方案的合成总风险指数由 3.2834 降至 2.2739，降幅为 30.75\%，优于贪心基线的 27.04\%。本文所有数据均为压测用合成数据，结论仅用于检验工作流，不代表真实城市运行建议。
+
+\textbf{关键词：}城市内涝；水量平衡；风险评价；资源优化；工作流压测
+\end{abstract}
+
+\section{问题重述与分析}
+
+城市内涝问题的本质不是单一的排序或优化问题，而是暴雨输入、地表径流、排水能力、蓄滞空间和应急响应共同作用下的系统性风险问题。模拟题给出六个排水分区的面积、不透水率、蓄滞空间、管网排水能力、固定泵排能力、人口暴露和道路重要性，并给出一场三小时合成暴雨过程。要求完成四项任务：风险评价、积水机理建模、应急资源配置和情景比较。
+
+从专业角度看，若直接采用层次分析法、TOPSIS 或启发式优化，会忽略降雨--径流--排水之间的水量约束。本文因此采用``机理递推--风险评价--离散优化--情景比较''的技术路线：先估计各分区随时间变化的积水状态，再把积水强度和暴露程度转化为风险指标，进而把有限应急资源分配到最能降低残余风险的位置。
+
+\section{模型假设与符号说明}
+
+本文为工作流压测而构造合成数据，作如下假设：
+\begin{enumerate}
+  \item 各排水分区在本轮模型中相互独立，仅在专业分析中记录下游关系，不建立完整水力网络。
+  \item 暴雨过程在每个 30 分钟时段内强度恒定。
+  \item 地表径流系数由不透水率近似确定，用于压测而非真实城市校准。
+  \item 移动泵主要降低物理积水，临时挡板和交通管制主要降低暴露或道路扰动风险。
+  \item 风险权重和资源效果系数均为合成压力测试设定，不作为真实应急管理参数。
+\end{enumerate}
+
+主要符号如表 \ref{tab:symbols} 所示。
+
+\begin{table}[H]
+\centering
+\caption{主要符号说明}
+\label{tab:symbols}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{2.5cm}X>{\centering\arraybackslash}p{2.4cm}}
+\toprule
+符号 & 含义 & 单位 \\
+\midrule
+$i_t$ & 第 $t$ 个时段的降雨强度 & mm/h \\
+$A_j$ & 第 $j$ 个排水分区面积 & m$^2$ \\
+$\rho_j$ & 第 $j$ 个分区不透水率 & -- \\
+$C_j$ & 第 $j$ 个分区径流系数 & -- \\
+$S_j$ & 第 $j$ 个分区地面蓄滞能力 & m$^3$ \\
+$Q_j$ & 管网与固定泵综合排水能力 & m$^3$/s \\
+$V_{j,t}$ & 第 $t$ 时段末的积水体积 & m$^3$ \\
+$h_{j,t}$ & 第 $t$ 时段末的积水深度 & m \\
+$R_j$ & 第 $j$ 个分区风险指数 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{模型建立与求解}
+
+\subsection{降雨--径流--排水--积水递推模型}
+
+为体现专业领域约束，本文先建立简化水量平衡模型。根据不透水率构造合成径流系数
+\begin{equation}
+  C_j = 0.20 + 0.70\rho_j.
+\end{equation}
+第 $t$ 个时段的入流体积为
+\begin{equation}
+  I_{j,t} = C_j \cdot \frac{i_t}{1000} \cdot A_j \cdot \Delta t,
+\end{equation}
+其中 $\Delta t=0.5$ h。排水能力折算为时段排水体积
+\begin{equation}
+  O_{j,t}=\min\{V_{j,t}+I_{j,t},(Q_{\mathrm{pipe},j}+Q_{\mathrm{pump},j}+Q_{\mathrm{mobile},j})\Delta t_s\}.
+\end{equation}
+积水体积递推为
+\begin{equation}
+  V_{j,t+1}=\max\{0,V_{j,t}+I_{j,t}-O_{j,t}-S_j\}.
+\end{equation}
+设有效积水面积为 $A_{\mathrm{eff},j}=0.18A_j$，则
+\begin{equation}
+  h_{j,t}=V_{j,t}/A_{\mathrm{eff},j}.
+\end{equation}
+
+\subsection{内涝风险评价模型}
+
+以最大积水深度、积水持续时间、人口暴露和道路重要性构造综合风险指标：
+\begin{equation}
+  R_j = 0.35H(h_{\max,j})+0.20H(d_j)+0.25P'_j+0.20L'_j,
+\end{equation}
+其中 $H(\cdot)$、$P'_j$ 和 $L'_j$ 均为归一化指标。风险等级设为低、中、高、严重四级。该权重仅用于合成压测，正式应用时应做敏感性分析。
+
+\subsection{应急资源配置模型}
+
+设 $x_j$ 表示是否向分区 $j$ 投放移动泵，$b_j$ 表示临时挡板数量，$y_j$ 表示是否部署交通管制队。优化目标为最小化残余风险：
+\begin{equation}
+  \min \sum_j \mathrm{ResidualRisk}_j(x_j,b_j,y_j),
+\end{equation}
+约束为
+\begin{align}
+  &\sum_j x_j \le 3,\quad x_j\in\{0,1\},\\
+  &\sum_j b_j \le 6,\quad b_j\in\{0,1,2\},\\
+  &\sum_j y_j \le 4,\quad y_j\in\{0,1\}.
+\end{align}
+由于本压测只有六个分区，采用枚举搜索即可得到透明可复现的资源方案，并与按高风险优先的贪心方案进行对照。
+
+\section{结果分析}
+
+\subsection{积水过程与风险排序}
+
+递推结果表明，B 商业区与 F 交通枢纽的最大积水深度约为 0.10 m，持续时间为 1.5 h，是本合成算例中的严重风险分区；C 低洼节点和 A 老城区为高风险分区。E 公园海绵区由于不透水率较低且蓄滞能力较高，在本轮合成暴雨下未形成显著积水。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{../06_figures/ponding_depth_curves.jpg}
+\caption{各排水分区合成积水深度过程}
+\label{fig:depth}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{基准情景下各分区风险排序}
+\label{tab:risk}
+\begin{tabular}{lrrrrl}
+\toprule
+分区 & 最大深度/m & 持续时间/h & 人口/万人 & 风险指数 & 等级 \\
+\midrule
+B\_commercial & 0.1034 & 1.5 & 2.4 & 0.8339 & 严重 \\
+F\_station\_hub & 0.1055 & 1.5 & 1.8 & 0.7955 & 严重 \\
+C\_low\_junction & 0.0471 & 1.0 & 4.5 & 0.7396 & 高 \\
+A\_old\_town & 0.0546 & 1.0 & 3.8 & 0.7114 & 高 \\
+D\_residential & 0.0000 & 0.0 & 3.0 & 0.2030 & 低 \\
+E\_park\_sponge & 0.0000 & 0.0 & 1.2 & 0.0000 & 低 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../06_figures/risk_ranking.jpg}
+\caption{合成风险指数排序}
+\label{fig:risk}
+\end{figure}
+
+\subsection{应急资源配置与情景比较}
+
+贪心方案优先将资源分配到风险最高的 B、F、C 等分区；组合优化方案则将一个移动泵从 F 调整到 A，同时保留对 B、C、F 的挡板和交通管制支持。其原因是 F 虽然风险高，但其固定泵能力较强，移动泵的边际收益低于 A。
+
+\begin{table}[H]
+\centering
+\caption{三种情景下的合成总风险指数}
+\label{tab:scenario}
+\begin{tabular}{lrr}
+\toprule
+情景 & 总残余风险指数 & 风险降低比例 \\
+\midrule
+无行动 & 3.2834 & 0.00\% \\
+贪心基线 & 2.3955 & 27.04\% \\
+组合优化 & 2.2739 & 30.75\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../06_figures/scenario_comparison.jpg}
+\caption{不同应急情景的合成残余风险比较}
+\label{fig:scenario}
+\end{figure}
+
+\section{模型检验与局限性}
+
+本压测模型通过单位换算、非负积水约束、贪心基线对照和情景一致性检查验证了内部逻辑。组合优化方案在合成目标下优于贪心方案，说明``机理输出--风险评价--资源优化''的链条具有实际建模价值。
+
+但该结果不能解释为真实城市调度建议。主要局限包括：
+\begin{enumerate}
+  \item 缺少真实地形、管网拓扑、管径、坡度、糙率和河道水位等水力条件。
+  \item 积水有效面积、径流系数和资源效果均为压测假设。
+  \item 风险权重和等级阈值未经过专家或历史事件校准。
+  \item 交通管制和临时挡板只通过风险折减表示，未建立交通流和地下空间入流模型。
+\end{enumerate}
+
+\section{结论}
+
+本文完成了一个城市内涝合成赛题的前后链路压测。结果表明，若在路线选择前加入专业领域建模基线，模型会自然从降雨过程、径流生成、排水能力和蓄滞约束出发，而不是直接套用通用评价或优化方法。对本合成算例，B 商业区和 F 交通枢纽是严重风险单元，C 低洼节点和 A 老城区为高风险单元。组合优化方案使合成总风险指数降低 30.75\%，优于贪心基线的 27.04\%。该结论仅用于工作流压测，正式应用需引入真实城市数据、地方暴雨强度公式和水力模型校准。
+
+\begin{thebibliography}{9}
+\bibitem{statecouncil2021} 国务院办公厅. 国务院办公厅关于加强城市内涝治理的实施意见[EB/OL]. 2021.
+\bibitem{mohurd2022} 住房和城乡建设部, 国家发展改革委, 水利部. ``十四五''城市排水防涝体系建设行动计划[EB/OL]. 2022.
+\bibitem{rainfallguide2014} 住房和城乡建设部, 中国气象局. 城市暴雨强度公式编制和设计暴雨雨型确定技术导则[EB/OL]. 2014.
+\bibitem{sponge2014} 住房城乡建设部. 海绵城市建设技术指南--低影响开发雨水系统构建（试行）[EB/OL]. 2014.
+\end{thebibliography}
+
+\end{document}

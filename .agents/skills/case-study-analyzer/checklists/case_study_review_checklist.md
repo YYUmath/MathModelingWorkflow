@@ -65,7 +65,24 @@ Use this checklist to review whether a generated case study is acceptable.
 - [ ] Blind-imitation risks are stated.
 - [ ] Recommended knowledge cards are specific.
 
-## 9. Integrity
+## 9. Excellent-paper writing anatomy
+
+- [ ] Writing anatomy is included when the source is an excellent paper.
+- [ ] Paper-level argument architecture is distinguished from the modeling pipeline.
+- [ ] Section jobs and their order are explained.
+- [ ] Representative paragraph roles and sentence-group moves are analyzed.
+- [ ] Figure and table placement is linked to a rhetorical or evidence job.
+- [ ] Weak or risky expressions are identified instead of imitated.
+- [ ] Sampled passages have language source roles.
+- [ ] Positive language passages have official-source, page-image, and
+  passage-quality verification.
+- [ ] Official excellent-paper status is not treated as proof that every
+  passage is a positive language benchmark.
+- [ ] Candidate writing strategies include triggers and unsuitable conditions.
+- [ ] OCR-derived wording is not treated as an exact language exemplar.
+- [ ] No original wording is deposited as a reusable writing pattern.
+
+## 10. Integrity
 
 - [ ] No fabricated data.
 - [ ] No fabricated formulas.
@@ -74,7 +91,7 @@ Use this checklist to review whether a generated case study is acceptable.
 - [ ] No copied long passages.
 - [ ] Uncertain claims are marked as uncertain.
 
-## 10. Pass criteria
+## 11. Pass criteria
 
 A case study is acceptable only if:
 
@@ -86,3 +103,4 @@ A case study is acceptable only if:
 6. It identifies non-transferable parts.
 7. It includes evidence confidence.
 8. It recommends concrete knowledge cards.
+9. For an excellent paper, it includes a strategy-level writing anatomy.

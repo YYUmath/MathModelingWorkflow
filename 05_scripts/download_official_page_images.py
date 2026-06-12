@@ -41,18 +41,13 @@ def extract_asset_links(html: str, page_url: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
+    parser.add_argument("--html-input")
     parser.add_argument("--html-output", required=True)
     parser.add_argument("--image-dir", required=True)
     parser.add_argument("--urls-output", required=True)
     parser.add_argument("--manifest-output", required=True)
     parser.add_argument("--contains", action="append", default=[])
     args = parser.parse_args()
-
-    session = build_session()
-    resp = session.get(args.url, timeout=50, verify=False)
-    resp.raise_for_status()
-    resp.encoding = resp.apparent_encoding or resp.encoding
-    html = resp.text
 
     html_output = Path(args.html_output)
     image_dir = Path(args.image_dir)
@@ -62,6 +57,15 @@ def main() -> None:
     image_dir.mkdir(parents=True, exist_ok=True)
     urls_output.parent.mkdir(parents=True, exist_ok=True)
     manifest_output.parent.mkdir(parents=True, exist_ok=True)
+
+    session = build_session()
+    if args.html_input:
+        html = Path(args.html_input).read_text(encoding="utf-8")
+    else:
+        resp = session.get(args.url, timeout=50, verify=False)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or resp.encoding
+        html = resp.text
     html_output.write_text(html, encoding="utf-8")
 
     links = [
@@ -73,6 +77,7 @@ def main() -> None:
         selected = [u for u in links if all(token in u for token in args.contains)]
         if selected:
             links = selected
+    links = list(dict.fromkeys(links))
 
     urls_output.write_text("\n".join(links), encoding="utf-8")
 

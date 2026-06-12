@@ -1,0 +1,7 @@
+cell,max_ponding_depth_m,ponding_duration_h,population_1e4,road_importance,risk_index,risk_grade
+B_commercial,0.1034,1.5,2.4,5,0.8339,severe
+F_station_hub,0.1055,1.5,1.8,5,0.7955,severe
+C_low_junction,0.0471,1.0,4.5,5,0.7396,high
+A_old_town,0.0546,1.0,3.8,5,0.7114,high
+D_residential,0.0,0.0,3.0,3,0.203,low
+E_park_sponge,0.0,0.0,1.2,2,0.0,low

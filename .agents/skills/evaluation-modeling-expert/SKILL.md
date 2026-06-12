@@ -11,6 +11,8 @@ Use this skill for evaluation, ranking, scoring, grading, indicator-system const
 
 Design a mathematically justified evaluation model that matches the evaluation objective, data structure, and real-world meaning of indicators.
 
+For competition use, this skill should explain why evaluation is needed, what decision or comparison it supports, which indicators are defensible, which weighting/evaluation alternatives were rejected, and how the result will be used by later questions or the final recommendation.
+
 ## Required reasoning order
 
 1. Define the evaluation object.
@@ -34,7 +36,9 @@ Design a mathematically justified evaluation model that matches the evaluation o
 7. Result interpretation plan.
 8. Robustness analysis plan.
 9. Figure and table plan.
-10. Misuse risks.
+10. Upstream input and downstream use.
+11. Baseline method, moderate innovation option, and rejected alternatives.
+12. Misuse risks.
 
 ## References
 
@@ -45,6 +49,7 @@ Use the following files for detailed model knowledge:
 - `references/misuse_warnings.md`
 - `references/validation_and_metrics.md`
 - `references/implementation_notes.md`
+- `references/training_informed_competition_use.md`
 
 ## Rules
 
@@ -52,4 +57,5 @@ Use the following files for detailed model knowledge:
 - Do not use weights without explaining their source.
 - Do not give rankings without explaining reasons.
 - Do not treat correlation or ranking as causality.
-- Prefer clear, explainable models unless the problem requires otherwise.
+- Prefer clear, explainable models unless the problem requires otherwise, but compare at least one stronger alternative when the evaluation result drives a major decision.
+- Do not let weighting or scoring choices become hidden assumptions; test sensitivity when rankings or decisions depend on them.

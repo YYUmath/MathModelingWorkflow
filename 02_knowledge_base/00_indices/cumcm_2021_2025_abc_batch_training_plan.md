@@ -3,7 +3,7 @@
 - Created: 2026-05-16
 - Scope: CUMCM undergraduate A/B/C problems from 2021, 2022, 2023, 2024, and 2025.
 - Training mode: official-source-first batch training.
-- Status: six units completed; continuing official-source batch training.
+- Status: nine units completed; continuing official-source batch training.
 
 ## 1. Source Policy
 
@@ -80,6 +80,21 @@ Each unit should eventually produce:
 
 The 2025 official excellent-paper display page is verified. The official problem-statement download page still needs a direct official problem PDF or official contest-site download link before full case-study analysis. Until then, 2025 A/B/C should remain in `source_inventory_pending_problem_statement` state, even though official paper pages and official news/lecture pages exist.
 
+## 5.1 2026-05-26 Completion Priority
+
+The current batch priority is training-deposition completion, not Skill optimization.
+
+| Priority | Unit or artifact family | Required next evidence | Allowed target level |
+|---|---|---|---|
+| P0 | CUMCM 2022 C | compositional preprocessing contract, unknown-sample interface, sensitivity table, artifact manifest | `reusable_template_ready` candidate |
+| P0 | CUMCM 2024 C | multi-year rotation, bean-rotation audit, uncertainty/correlation extensions, full official-template export | `reusable_template_ready` candidate |
+| P0 | CUMCM 2023 B | route-coordinate generation, overlap/leakage audit, raw/interpolated terrain comparison | `reusable_template_ready` candidate |
+| P0 | CUMCM 2024 B | sampled-parameter status table, quality-state transition audit, expected-profit uncertainty rerun | `reusable_template_ready` candidate |
+| P1 | WZU2026 project review | consolidated run contract, artifact manifest, figure/table claim-evidence map | `workflow_template_candidate` |
+| P2 | 2021 and 2025 A/B/C | official problem statement, excellent paper, attachments/templates, guidance inventory | source-verified case-study candidate |
+
+No item in this table authorizes `SKILL.md` edits. Any later Skill support-layer proposal must pass `skill-evolution-manager` and require human approval.
+
 ## 6. First Execution Order
 
 Recommended order:
@@ -121,3 +136,6 @@ Reason: start with years where official problem statement and official paper dis
 | 2026-05-18 | `CUMCM_2023_A` | case study completed | case study, official guidance note, 7 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | A0165 official paper and official Wu Mengda lecture were OCRed; submitted result2/result3 xlsx and original runnable code were not available, and OCR-read rated-output values require caution. |
 | 2026-05-18 | `CUMCM_2023_B` | case study completed | case study, official guidance note, 7 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | B477 official paper and official Xue Yi lecture were OCRed; submitted result1/result2 xlsx and original runnable code were not available, and B477's heuristic Q4 route is kept separate from official guidance. |
 | 2026-05-18 | `CUMCM_2023_C` | case study completed | case study, official guidance note, 8 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | C228 official paper and official Wang Zhiyong lecture were OCRed; original support files and runnable code were not available, and C228's LSTM/PSO/NSGA-II route is kept separate from official guidance's interpretable economic-inventory route. |
+| 2026-05-24 | `CUMCM_2022_A` | case study completed | case study, official guidance note, 5 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | A001 official paper and official Cai Zhijie lecture were OCRed with `paddleocr-local`; official A problem archive and result templates were downloaded; submitted result workbooks and original runnable code were not available, so numerical reproduction remains unverified. |
+| 2026-05-25 | `CUMCM_2022_B` | case study completed | case study, official guidance note, 5 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | B030 official paper and official Qiao Chen lecture were OCRed with `paddleocr-local`; official B problem statement was extracted; no B-specific attachment/result template was found; submitted support files and original runnable code were not available, so numerical reproduction remains unverified. |
+| 2026-05-25 | `CUMCM_2022_C` | case study completed | case study, official guidance note, 6 cards, 1 candidate pipeline, modeling-idea report, reproduction note, presentation note, skill-evolution recommendation | C155 official paper and official Deng Minghua lecture were OCRed with `paddleocr-local`; official C problem statement and `附件.xlsx` were extracted; workbook schema and valid-row count were audited; original runnable code was not independently verified. |

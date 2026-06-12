@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "diagram": "python scripts/export-flowchart.py svg",
+    "diagram:pdf": "python scripts/export-flowchart.py pdf",
+    "diagram:export": "python scripts/export-flowchart.py all"
+  }
+}

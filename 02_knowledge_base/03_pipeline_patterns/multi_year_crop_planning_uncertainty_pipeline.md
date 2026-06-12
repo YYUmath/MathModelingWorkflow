@@ -5,8 +5,9 @@
 | Field | Value |
 |---|---|
 | pattern_id | `multi_year_crop_planning_uncertainty_pipeline` |
-| maturity | candidate |
+| maturity | validated_reference |
 | evidence_count | 1 |
+| validation_evidence | `06_outputs/mock_judging_2023b_2024bc_second_pass.md`; `06_outputs/tables/cumcm_2024_c_lp_template_audit/reproduction_report.md` |
 | source_cases | `CUMCM_2024_C_case_study` |
 | source_type | official problem + official excellent paper + official guidance |
 | created | 2026-05-17 |
@@ -73,3 +74,25 @@ Use this pattern when:
 - Treating correlation plots as a model contribution when they do not change the optimization logic.
 - Ignoring official output templates and reporting only paper tables.
 - Mixing hard constraints and convenience preferences in a way that hides infeasibility.
+
+## Maturity Note
+
+This pattern is a validated reference, not a stable pipeline.
+
+Validation evidence:
+
+1. one official-source case study: `CUMCM_2024_C_case_study`;
+2. one second-pass mock-judging review: `06_outputs/mock_judging_2023b_2024bc_second_pass.md`;
+3. one single-year LP/template-audit skeleton run: `06_outputs/tables/cumcm_2024_c_lp_template_audit/reproduction_report.md`.
+
+What the skeleton validates:
+
+1. official land, crop, statistics, and result-template workbooks can be parsed into normalized tables;
+2. a deterministic LP can connect area variables with production, normal-sales, and surplus variables;
+3. capacity and sales-flow audits can run on solver output;
+4. LP decisions can be mapped to 2024 result-template cells and exported to skeleton workbook copies;
+5. artifact manifests and boundary notes can prevent profit values from being treated as C038 reproduction.
+
+Important boundary:
+
+This supports using the pattern as a reviewed route reference with stronger code evidence. It still does not support promotion to `reusable_template`, `stable_pipeline`, or `SKILL.md` rule because the run covers only a single deterministic year. Full 2024-2030 no-replanting, bean-rotation, Q2 uncertainty, Q3 correlation/substitution, and complete official template exports remain unresolved.

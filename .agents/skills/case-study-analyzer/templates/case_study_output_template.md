@@ -91,17 +91,22 @@ Official problem
 
 ## 13. Paper narrative structure
 
-## 14. Full-problem strengths
+## 14. Excellent-paper writing anatomy
 
-## 15. Full-problem risks and weaknesses
+Use `templates/writing_anatomy_section_template.md` when the source is an
+excellent paper. If writing anatomy is not applicable, state the reason.
 
-## 16. Transferable experience
+## 15. Full-problem strengths
 
-## 17. Non-transferable parts
+## 16. Full-problem risks and weaknesses
 
-## 18. Recommended knowledge cards
+## 17. Transferable experience
+
+## 18. Non-transferable parts
+
+## 19. Recommended knowledge cards
 
 | Card topic | Knowledge type | Tags | Transferability | Blind-imitation risk | Evidence source |
 |---|---|---|---|---|---|
 
-## 19. Confidence and limitations
+## 20. Confidence and limitations

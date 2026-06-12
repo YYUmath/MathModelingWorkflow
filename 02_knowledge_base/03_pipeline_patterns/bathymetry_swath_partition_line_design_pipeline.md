@@ -5,8 +5,9 @@
 | pattern_id | `bathymetry_swath_partition_line_design_pipeline` |
 | source_case | `02_knowledge_base/01_case_studies/CUMCM_2023_B_case_study.md` |
 | source_material | CUMCM 2023 B official problem, B477 official excellent paper, official guidance |
-| maturity | candidate |
+| maturity | validated_reference |
 | evidence_count | 1 |
+| validation_evidence | `06_outputs/mock_judging_2023b_2024bc_second_pass.md` |
 | transferability | medium-high |
 | risk_of_blind_imitation | medium-high |
 
@@ -47,3 +48,14 @@ problem geometry and units
 - Planning curved or nonparallel lines without redefining overlap rate.
 - Using a fitted plane to generate lines but never checking actual overlap on the original grid.
 - Reporting only route plots without coordinates and metric tables.
+
+## Maturity Note
+
+This pattern is a validated reference, not a stable pipeline.
+
+Validation evidence:
+
+1. one official-source case study: `CUMCM_2023_B_case_study`;
+2. one second-pass mock-judging review: `06_outputs/mock_judging_2023b_2024bc_second_pass.md`.
+
+This supports using the pattern as a reviewed route reference with caveats. It does not support promotion to `reusable_template`, `stable_pipeline`, or `SKILL.md` rule until a runnable swath-formula, route-coordinate, overlap/leakage-audit, and template-export workflow exists.

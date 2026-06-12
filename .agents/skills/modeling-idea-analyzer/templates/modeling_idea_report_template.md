@@ -12,9 +12,21 @@
 
 ## 2. Candidate Routes
 
+Before selecting a route, keep the conservative baseline, moderate innovation route, and high-risk high-reward route visible. The goal is to compare modeling value, not to automatically choose the easiest route.
+
+## 2.1 Question-Level Model Options
+
+| Question | Candidate model | Core formula or algorithm | Function in solution | Inputs | Outputs | Advantage | Main risk | Decision |
+|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  | keep / revise / branch / reject |
+
 ### Route A: Conservative and Stable
 
 - Core idea:
+- Model choice reason:
+- Horizontal advantage:
+- Question-chain fit:
+- Innovation value:
 - Suitable subproblems:
 - Required data:
 - Main assumptions:
@@ -26,6 +38,10 @@
 ### Route B: Moderate Innovation
 
 - Core idea:
+- Model choice reason:
+- Horizontal advantage:
+- Question-chain fit:
+- Innovation value:
 - Suitable subproblems:
 - Required data:
 - Main assumptions:
@@ -37,6 +53,10 @@
 ### Route C: High-Risk High-Reward
 
 - Core idea:
+- Model choice reason:
+- Horizontal advantage:
+- Question-chain fit:
+- Innovation value:
 - Suitable subproblems:
 - Required data:
 - Main assumptions:
@@ -53,6 +73,9 @@
 ## 4. Recommendation
 
 - Main route:
+- Why this route is not merely the safest route:
+- Why this route is not decorative complexity:
 - Backup route:
 - Abandoned routes:
+- Technical route sketch:
 - Next skills:

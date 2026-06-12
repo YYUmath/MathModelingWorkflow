@@ -37,3 +37,36 @@ Add figures when the result depends on spatial relationships, temporal evolution
 - The table uses different fields or units from the official deliverable.
 - Multi-resource results omit target IDs or action order.
 - Constraint violations are hidden because no check column is shown.
+
+## APMCM 2024 Chinese Optimization Table Candidates
+
+Source basis: APMCM 2024 Chinese track official problem statements A and C. Evidence level is official problem statements only; use as table-design references for similar optimization tasks.
+
+### Engineering shape optimization table
+
+Use when the output is an optimized set of structural or geometric parameters.
+
+| Scheme | Structural parameters | Binary layout | Objective or proxy value | Area/volume change | Constraint check | Improvement vs baseline |
+|---|---|---|---:|---:|---|---:|
+
+The table should show both the optimized decision variables and why the scheme is better. If comparing several shape families, keep the objective and constraint columns identical across all rows.
+
+### Logistics optimization table
+
+Use when the output is a transport, routing, vehicle, or allocation plan.
+
+| Scenario/company | Source | Destination | Route or transfer node | Mode | Vehicle type | Load | Time | Cost | Constraint check |
+|---|---|---|---|---|---|---:|---:|---:|---|
+
+### Cooperation-benefit table
+
+Use when comparing independent operation with joint operation.
+
+| Metric | Independent operation | Cooperative operation | Difference | Interpretation |
+|---|---:|---:|---:|---|
+| Total cost |  |  |  | Whether cooperation lowers the objective |
+| Vehicle use |  |  |  | Whether consolidation reduces empty or inefficient trips |
+| High-cost mode use |  |  |  | Whether air or urgent transport is avoided |
+| Transfer complexity |  |  |  | Whether the cheaper plan is harder to implement |
+
+Do not report only the savings percentage. Show the strategy change that produced the savings.

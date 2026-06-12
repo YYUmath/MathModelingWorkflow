@@ -1,0 +1,16 @@
+# Core modeling and data processing
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+openpyxl
+
+# Source acquisition and document processing
+requests
+urllib3
+PyMuPDF
+python-docx
+lxml
+latex2mathml

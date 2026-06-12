@@ -1,7 +1,22 @@
 # Route Comparison Table
 
-| Route | Problem fit | Data demand | Implementation difficulty | Interpretability | Interface clarity | Validation plan | Paper presentation value | Main risk | Decision |
-|---|---|---|---|---|---|---|---|---|---|
-| Conservative |  |  |  |  |  |  |  |  | keep / revise / abandon |
-| Moderate innovation |  |  |  |  |  |  |  |  | keep / revise / abandon |
-| High-risk high-reward |  |  |  |  |  |  |  |  | keep / revise / abandon |
+| Route | Model choice reason | Horizontal advantage | Innovation level | Question-chain fit | Data demand | Implementation difficulty | Validation plan | Paper presentation value | Main failure risk | Fallback | Decision |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Conservative |  |  | Baseline |  |  |  |  |  |  |  | keep / revise / abandon |
+| Moderate innovation |  |  | Moderate |  |  |  |  |  |  |  | keep / revise / abandon |
+| High-risk high-reward |  |  | High |  |  |  |  |  |  |  | keep / revise / abandon |
+
+## Question-Level Fit
+
+| Question | Conservative model | Moderate innovation model | High-risk model | Best current choice | Reason | Minimum verification |
+|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |
+
+## Decision Notes
+
+- Selected route:
+- Why it is not merely the safest route:
+- Why it is not decorative complexity:
+- Backup route:
+- Abandoned routes and reasons:
+- Minimum feasibility test before final commitment:

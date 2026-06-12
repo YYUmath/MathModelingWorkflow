@@ -59,3 +59,38 @@ This file records external Skill imports and the routing decisions used to preve
 - Some examples are ML/CV/NLP-oriented and may not transfer to operations research, prediction, or evaluation-modeling papers without adaptation.
 - The source repository is also stored as a plain snapshot under `99_external/skill_sources/Research-Paper-Writing-Skills/`; its nested `.git` metadata was removed during integration so the outer repository can track it as ordinary files.
 - The pre-existing external source at `99_external/skill_sources/external_skills/` has also been normalized from a gitlink/nested Git source into ordinary tracked files, so external Skill sources under `99_external/skill_sources/` are now repository-visible snapshots rather than embedded repositories.
+
+## 2026-05-26 External Skill Localization Boundary
+
+This entry records the next training-deposition step for external Skills. It does not approve any Skill edits.
+
+Boundary file:
+
+```text
+02_knowledge_base/00_indices/external_skill_localization_evidence_boundary.md
+```
+
+| External capability | Current role | Project filter | Upgrade status |
+|---|---|---|---|
+| `nature-figure` | scientific figure evidence and QA foundation | `visualization-designer` must enforce conclusion support and reproducibility | no Skill update |
+| `nature-polishing` | academic language and argument polishing | `chinese-paper-writer` must enforce Chinese competition style and traceability | no Skill update |
+| `research-paper-writing` | research paper structure and claim-evidence flow | `model-validity-auditor` must reject unsupported model claims | no Skill update |
+
+Evidence required before any support-layer proposal:
+
+1. WZU2026 figure evidence map as a localized figure case.
+2. WZU2026 after-body abstract distillation as a localized writing case.
+3. At least one CUMCM official-source presentation note showing adoption and rejection decisions.
+4. One explicit rejected external suggestion because it conflicts with competition style, evidence traceability, or reproducibility.
+
+Do not update `SKILL.md`, create a new Skill, or replace project Skills with external Skills from the current evidence. External ideas remain useful only through the project filters recorded above.
+
+### 2026-05-26 Evidence Completion
+
+Localization examples are now recorded in:
+
+```text
+02_knowledge_base/00_indices/external_skill_localization_examples_2026-05-26.md
+```
+
+This is enough for an `external-skill-integrator` support-layer reference proposal after human approval. It is still not enough to change `SKILL.md` or alter routing precedence.
