@@ -1,0 +1,2 @@
+﻿Model,WAPE,MAE,RMSE,Bias,NegativePredictionClipCount,n_estimators,learning_rate,max_depth,min_child_weight,subsample,colsample_bytree,reg_alpha,reg_lambda,tree_method,n_jobs,verbosity,MacroTypeWAPE
+XGBoost_depth4_lr003,0.6611866181446998,26.706123379645526,54.06689833046943,-0.17729943980118,0,400,0.03,4,20.0,0.9,0.9,1.0,10.0,hist,-1,0,0.2852685202417609
