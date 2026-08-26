@@ -27,6 +27,7 @@ config.local.*
 00_raw_papers/
 04_projects/*/data_raw/
 04_projects/*/data_processed/
+04_projects/*/05_data_processed/
 *.zip
 *.rar
 *.7z
@@ -43,8 +44,12 @@ config.local.*
 # Project generated review artifacts
 04_projects/*/06_figures/_tmp*/
 04_projects/*/08_paper/preview*.png
+04_projects/*/08_paper/**/qa_render/
 04_projects/*/08_paper/*.xdv
 04_projects/*/09_audit/*preview_pages*/
+04_projects/*/09_audit/**/*pages*/
+04_projects/*/09_audit/reference_*.pdf
+04_projects/*/09_audit/reference_*.txt
 04_projects/*/09_audit/**/ocr_pages/
 04_projects/*/09_audit/**/page_*.png
 04_projects/*/09_audit/**/page_*.txt
@@ -72,3 +77,6 @@ config.local.*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Root temporary review workspace
+/tmp/
