@@ -1,0 +1,4 @@
+scenario,change,thermal_resistance_effect,pressure_drop_effect,nonuniformity_effect,evidence_level
+inlet_flow,increase,usually decreases,increases strongly,may improve if distribution remains balanced,mechanism-only
+inlet_temperature,increase,absolute junction temperature rises; dimensionless trend uncertain,property-dependent,property-dependent,mechanism-only
+heat_source,increase,temperature rise approximately increases under linear conduction,weak direct effect if properties fixed,hot-spot risk increases,mechanism-only

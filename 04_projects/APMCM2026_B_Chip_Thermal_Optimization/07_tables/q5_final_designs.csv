@@ -1,0 +1,3 @@
+design,design_label,pin_width_ratio,manifold_depth_ratio,pin_rows,thermal_resistance,pressure_drop,temperature_nonuniformity
+q3_balanced,Q3 综合最优,0.2174999999999999,4.5,5.0,0.7368481584311168,0.0903107135817403,0.7793776537132688
+q4_preference_robust,Q4 偏好鲁棒,0.2249999999999999,4.5,6.0,0.73432621138335,0.0980114714717175,0.7901907047680906

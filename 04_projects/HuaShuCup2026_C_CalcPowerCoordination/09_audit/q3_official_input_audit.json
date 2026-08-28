@@ -1,0 +1,46 @@
+{
+  "question": "Q3_storage_coordination",
+  "regions": [
+    "RegionA",
+    "RegionB",
+    "RegionC",
+    "RegionD",
+    "RegionE",
+    "RegionF"
+  ],
+  "region_time_rows": 14442,
+  "hour_range": [
+    0,
+    2406
+  ],
+  "main_operation_hours": [
+    0,
+    2399
+  ],
+  "terminal_settlement_hours": [
+    2400,
+    2405
+  ],
+  "terminal_soc_hour": 2406,
+  "given_load_formula": "Q3_Facility_Load_MW=(Baseline_AI_IT_Load_MW+NonAI_IT_Load_MW)*PUE; PUE来自GPU_information.xlsx",
+  "pue_reproduces_official_total_load": true,
+  "storage_initial_state": "InitialSOC_MWh is before Hour 0; SOC_MWh is end-of-hour",
+  "terminal_requirement": "SOC(2406)>=InitialSOC_MWh",
+  "storage_input_rows": 6,
+  "storage_bounds_pass": true,
+  "official_baseline_max_load_balance_residual_MW": 0.00010000000013121735,
+  "official_baseline_max_renewable_balance_residual_MW": 0.00020000000002085017,
+  "official_baseline_max_charge_power_gap_MW": 0.00010000000001753051,
+  "official_baseline_soc_bounds_pass": true,
+  "official_baseline_terminal_soc_pass": false,
+  "excluded_decisions": [
+    "task migration",
+    "task start time",
+    "GPU allocation"
+  ],
+  "allowed_decisions": [
+    "storage charge/discharge",
+    "grid purchase/sale",
+    "renewable allocation"
+  ]
+}

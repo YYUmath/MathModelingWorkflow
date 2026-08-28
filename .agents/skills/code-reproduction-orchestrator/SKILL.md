@@ -33,7 +33,11 @@ Required actions:
 
 ## Competition Stage
 
-Use this skill after a final modeling route is selected, or whenever multiple subproblem scripts must become one coherent competition project.
+Use this skill after a question has a current-best baseline, after the
+whole-problem route is finalized, or whenever multiple subproblem scripts must
+become one coherent competition project. Question-level organization may begin
+before the whole-problem route is final, but provisional and frozen artifacts
+must be distinguished explicitly.
 
 Required actions:
 
@@ -50,6 +54,8 @@ Required actions:
 11. Preserve the connection from code outputs to paper conclusions.
 12. Compare generated outputs against task requirements, expected ranges, professional literature or real-world constraints when available, and planned conclusions.
 13. Record rollback options when results are invalid, unstable, incomplete, or too weak for the paper.
+14. Build a versioned question-level delivery snapshot after the current-best baseline passes its result and writing gates.
+15. Map snapshot files back to canonical project sources and record hashes so copied core code, figures, tables, and results cannot drift silently.
 
 ## Required Output
 
@@ -67,6 +73,8 @@ When applicable, provide:
 10. Result traceability table.
 11. Environment snapshot when code is run.
 12. Run result review and rollback recommendation.
+13. Question-level delivery manifest and canonical-source mapping.
+14. Frozen, provisional, and superseded artifact status.
 
 ## Boundary With Other Skills
 
@@ -86,6 +94,24 @@ When applicable, provide:
 - During a live competition, do not search current-year problem answers, GitHub repositories, CSDN posts, forums, social media, or chat groups.
 - Do not sacrifice runnability or paper interpretability just to use a more complex model.
 - Do not treat a successful run as a successful solution. The outputs must still answer the problem and support the paper.
+- Do not freeze or package a question as accepted when DOCX, TeX, compiled PDF, final figures/tables, core code, key results, audit evidence, or human acceptance is missing.
+- Do not maintain a separate teammate-only figure design. Package the same final approved figures used in the paper, with multiple file encodings only when needed.
+
+## Supporting workflow files
+
+Use the project-level question-delivery contract and auditor when they are
+available:
+
+- `03_templates/competition_workflow/routing/question_baseline_state_contract.md`
+- `03_templates/competition_workflow/routing/question_delivery_manifest_template.json`
+- `05_scripts/audit_question_deliverables.py`
+- `../../../02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md` for optional external reference patterns in data handling, statistical reporting, and experiment logging.
+- `references/data_provenance_experiment_record_localization.md`
+
+Use the latest Nature Skills snapshot as a reference for experiment-log fields,
+data provenance, and reproducibility narrative when those improve this
+project's traceability. It cannot replace runnable code, project artifact
+manifests, environment records, or the dependency-consent gate.
 
 ## Candidate Future Supporting Files
 
@@ -94,7 +120,6 @@ The items below are candidate support resources, not current required references
 - code architecture rules reference
 - reproduction rules reference
 - project code structure template
-- artifact manifest template
 - run result review and rollback template
 - reproducibility checklist
 - code interface checklist

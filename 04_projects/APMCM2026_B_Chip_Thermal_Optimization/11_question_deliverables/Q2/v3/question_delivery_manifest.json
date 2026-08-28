@@ -1,0 +1,30 @@
+{
+  "project": "APMCM2026_B_Chip_Thermal_Optimization",
+  "question": "Q2",
+  "version": "v3",
+  "status": "paper_ready",
+  "human_accepted": false,
+  "supersedes": "../v2",
+  "revision_scope": [
+    "competition-paper language",
+    "abstract progression connectors",
+    "removal of internal engineering and workflow wording"
+  ],
+  "model_and_result_changed": false,
+  "current_model": "unified cubic polynomial ridge surrogate",
+  "strict_internal_level_holdout_nrmse": {
+    "thermal_resistance": 0.0673,
+    "pressure_drop": 0.0368,
+    "temperature_nonuniformity": 0.0695
+  },
+  "abstract_progression": "针对问题i -> 首先 -> 其次 -> 再次 -> 最后",
+  "word_formula_backend": "editable_omml",
+  "word_structural_audit_status": "passed",
+  "word_native_render_status": "blocked_by_local_word_mathtype_automation",
+  "latex_compile_status": "passed_twice",
+  "pdf_visual_qa_status": "all_11_pages_passed",
+  "abstract_audit_status": "passed_without_warning",
+  "canonical_figure_count": 6,
+  "table_count": 9,
+  "core_code_count": 7
+}

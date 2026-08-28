@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "APMCM2026_B_Chip_Thermal_Optimization",
+  "question": "Q2",
+  "version": "v1",
+  "baseline_status": "paper_ready",
+  "current_best_model": "three-degree polynomial response surface with ridge penalty, selected under repeated CV and grouped/whole-level validation",
+  "supersedes": null,
+  "downstream_contract": {
+    "consumers": ["Q3 mixed-variable multi-objective optimization"],
+    "inputs": ["pin_width_ratio a", "manifold_depth_ratio b", "integer pin_rows n"],
+    "outputs": ["predicted dimensionless thermal resistance", "predicted dimensionless pressure drop", "predicted temperature nonuniformity", "validation risk labels"],
+    "reopen_trigger": "new high-fidelity or experimental data contradicts the response surface; odd-row predictions exceed strict holdout error; Q3 search approaches or crosses the attachment support boundary"
+  },
+  "artifacts": [
+    {"role": "docx", "path": "02_paper/q2_surrogate_model.docx", "canonical_source": "05_core_code/build_q2_word.py", "sha256": "5777F49B8E4BA57FC8A3C39ABC62CAFAE47DEDD300C463AA2163168B11007172"},
+    {"role": "tex", "path": "02_paper/q2_surrogate_model.tex", "canonical_source": "project Q2 LaTeX source with package-local figure path", "sha256": "25F27CB77EA0BD37E0E64862B2563988B6B4AD3A46317ECE15DA81F4FC106655"},
+    {"role": "pdf", "path": "02_paper/q2_surrogate_model.pdf", "canonical_source": "02_paper/q2_surrogate_model.tex", "sha256": "8C5E10A80FA94D94B51756601BD64941EC618DCF9EBD1615198576AE495FEC2A"},
+    {"role": "figures", "path": "03_figures", "canonical_source": "05_core_code/generate_q2_paper_figures.py", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "tables", "path": "04_tables", "canonical_source": "Q2 validation and evidence scripts", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "core_code", "path": "05_core_code", "canonical_source": "project Q2 code snapshot", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "key_results", "path": "06_key_results", "canonical_source": "04_tables selected summaries", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "audit", "path": "07_audit", "canonical_source": "project Q2 audits and package QA", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "parity_record", "path": "07_audit/semantic_parity.md", "canonical_source": "Word/PDF text extraction and page render review", "sha256": "see 00_manifest/hashes.sha256"},
+    {"role": "human_acceptance", "path": "00_manifest/human_acceptance.md", "canonical_source": "human checkpoint", "sha256": "see 00_manifest/hashes.sha256"}
+  ]
+}

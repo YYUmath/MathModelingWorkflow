@@ -1,0 +1,40 @@
+{
+  "official_q2_input_files": [
+    "GPU_information.xlsx",
+    "workload_trace.xlsx",
+    "network_latency.xlsx",
+    "region_time_data.xlsx",
+    "power_mapping.xlsx"
+  ],
+  "sample_size": 6,
+  "capacity_validation_window_hours": [
+    0,
+    23
+  ],
+  "candidate_count_per_task": 3,
+  "enumerated_combinations": 729,
+  "feasible_combinations_after_baseline_guards": 566,
+  "selected_choice_indices": [
+    1,
+    1,
+    2,
+    0,
+    1,
+    1
+  ],
+  "source_arrival_baseline_ai_max_abs_error_mw": 3.333344800182658e-07,
+  "baseline_cost_cny": 1801786859.5289981,
+  "baseline_carbon_tco2": 2045367.465306405,
+  "baseline_renewable_utilization": 0.3284640644816533,
+  "best_cost_cny": 1801741543.917024,
+  "best_carbon_tco2": 2045319.7164419922,
+  "best_renewable_utilization": 0.32847860680997465,
+  "best_capacity_audit": {
+    "gpu_excess": -74.36666666666679,
+    "it_excess": -2.339999999999975,
+    "facility_excess": -3.158999999999878,
+    "feasible": true
+  },
+  "best_max_energy_residual_mw": 0.00020000000006348273,
+  "scope_boundary": "这是固定候选集、指定连续窗口上的精确枚举验证，不是全量50000任务的全局最优证明；全时域容量需由后续正式调度统一满足。"
+}

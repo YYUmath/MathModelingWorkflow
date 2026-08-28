@@ -13,7 +13,9 @@ Design or update whole-problem modeling routes before selecting detailed models 
 
 Use the candidate routes, rejected models, and verification gates from `modeling-idea-analyzer` as preferred inputs when available.
 
-For competition use, turn candidate ideas into a technical roadmap that is concrete enough for expert modeling, feasibility testing, code planning, figure planning, and paper writing.
+For competition use, turn candidate ideas into a concise route hypothesis that
+is concrete enough to guide expert modeling and feasibility testing without
+pretending that detailed question models and algorithms are already final.
 
 ## Pipeline maturity rule
 
@@ -33,7 +35,7 @@ A first-source Pipeline Pattern should normally be marked as candidate.
 
 ## Required output
 
-1. Recommended main pipeline.
+1. Provisional main pipeline hypothesis.
 2. Conservative route.
 3. Moderate innovation route.
 4. High-risk high-reward route.
@@ -41,16 +43,16 @@ A first-source Pipeline Pattern should normally be marked as candidate.
 6. Model choice rationale and horizontal comparison.
 7. Question-chain fit and internal handoff table.
 8. Innovation contribution and evidence needed to support it.
-9. Question-level technical route table.
-10. Final technical route diagram or ordered route table.
+9. Question-level provisional route table.
+10. Compact route-hypothesis diagram or ordered route table.
 11. Risks of each route.
 12. Routes that should not be used.
 13. Pipeline maturity metadata if a pattern is created or updated.
 14. Mapping from modeling-idea candidates to final pipeline routes when `modeling-idea-analyzer` was used.
 
-Use this table for competition route design:
+Use this table for competition route-hypothesis design:
 
-| Question | Selected model | Core formula or algorithm | Function | Input | Output | Downstream use | Figure/table plan | Verification gate | Fallback |
+| Question | Candidate model family or tactical choice | Status | Function | Input | Output | Downstream use | Expected evidence | Verification gate | Fallback |
 |---|---|---|---|---|---|---|---|---|---|
 
 ## Rules
@@ -63,3 +65,5 @@ Use this table for competition route design:
 - Do not mark a pipeline as stable from only one source case.
 - Do not promote a modeling idea into a pipeline unless it has a plausible feasibility test, clear model-choice rationale, and clear data/result/conclusion support.
 - Do not output only route names. The route must show what each question does, how it is solved, and how it supports later questions and the paper.
+- Mark detailed model, algorithm, solver, parameter, and figure choices as provisional until the corresponding question passes reproducible comparison and human review.
+- Update the route hypothesis after each accepted question baseline; do not silently preserve an early route when question-level evidence contradicts it.

@@ -1,0 +1,13 @@
+{
+  "question": "Q4_joint_compute_storage_power",
+  "tables": {
+    "attachment_baseline_vs_joint": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q4_joint\\q4_attachment_baseline_vs_joint.csv",
+    "regional_results_comparison": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q4_joint\\q4_regional_results_comparison.csv",
+    "final_dispatch_strategy_summary": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q4_joint\\q4_final_dispatch_strategy_summary.csv",
+    "result_table_evidence_map": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q4_joint\\q4_result_table_evidence_map.csv"
+  },
+  "baseline_boundary": "附件基准运行状态中 RegionD--F 终端 SOC 低于 InitialSOC，仅作原始运行状态对照。",
+  "joint_plan_terminal_soc_feasible": true,
+  "task_schedule_file": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\05_data_processed\\q4_joint\\q4_joint_schedule.csv",
+  "energy_ledger_file": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\05_data_processed\\q4_joint\\q4_joint_energy_ledger.csv"
+}

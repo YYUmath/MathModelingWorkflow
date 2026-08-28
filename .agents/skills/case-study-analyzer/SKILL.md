@@ -149,6 +149,13 @@ Use these supporting files when needed:
 - checklists/case_study_review_checklist.md
 - `../chinese-paper-writer/references/language_learning_source_eligibility.md`
 - `../chinese-paper-writer/templates/language_source_eligibility_record.md`
+- `../../../02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md` for optional external paper-reading, citation, and reference-verification practices.
+- `references/source_grounded_paper_reading_localization.md`
+
+The external paper-reading and citation practices may improve source records,
+claim attribution, and reading notes. They do not make a non-official source
+into official guidance and do not weaken the input-completeness or evidence-
+confidence rules above.
 
 ## Output location
 

@@ -38,6 +38,30 @@ retrieve relevant writing strategies
 The reusable unit is a rhetorical move or structural decision, not an
 excellent-paper sentence.
 
+## Problem-specific writing architecture
+
+Before drafting each question, complete
+`templates/problem_specific_question_writing_profile.md`.
+
+Build the profile from the active problem statement, accepted model and result
+evidence, applicable official guidance or expert commentary, and eligible
+official excellent-paper sections when available. Retrieve by mathematical
+task, reader question, evidence type, and question-chain role. Do not select a
+structure merely because another paper uses the same algorithm name.
+
+The standard paper headings are a compliance skeleton, not a universal
+excellent-paper internal structure. Mechanism, prediction, optimization,
+evaluation, classification, simulation, decision, and validation questions
+need different subsection sequences. When several task types coexist, design a
+sequence that answers the current reader questions without mechanically
+concatenating multiple templates.
+
+Official commentary may provide requirements, cautions, or common-error
+signals. Excellent papers may provide candidate section moves and evidence
+placement. Preserve their source roles separately. If they conflict, prioritize
+the current problem requirements, validity, and applicable official guidance;
+record why a source-paper strategy was rejected.
+
 ## Required principles
 
 1. Do not exaggerate model performance.
@@ -64,6 +88,10 @@ excellent-paper sentence.
 16. Before accepting a major section, compare baseline and enhanced drafts
     with the same fact/evidence packet and apply the language-quality release
     gate.
+17. Explain the full modeling and algorithm chain at the depth needed for a teammate to reconstruct it: real-object mapping, derivation, complete formulation, parameter meaning and source, algorithm choice, initialization, iteration or search logic, stopping rule, feasibility handling, complexity, numerical risks, baseline comparison, and result checks when applicable.
+18. Treat Markdown as an intermediate source or audit artifact, not the only final question-level paper delivery.
+19. Before entering the next question, produce a formatted DOCX, editable TeX, compiled PDF, canonical final figures/tables, core code/results/audits, semantic-parity record, final-delivery manifest, and human acceptance record unless the active contest or user explicitly changes the required set.
+20. Apply `references/word_formula_backend_policy.md`: use editable OMML with a canonical LaTeX semantic source as the current automated Word default; allow manual MathType refinement, but do not call MathType the unified backend until its batch conversion, object, editability, Word-render and parity gate passes.
 
 ## Standard structure
 
@@ -85,21 +113,26 @@ excellent-paper sentence.
 - Keep terminology consistent.
 - Do not draft a generic paper first and retrofit CUMCM, APMCM, MCM/ICM, or other contest formatting at the end.
 - Do not generate a full paper draft before question-level writing packets have been reviewed and accepted.
+- Do not enter the next question before the current question's final delivery package is listed and explicitly accepted by the human reviewer.
 - Treat the abstract, model establishment and solution, and results and analysis as high-priority human-review sections.
 - Do not submit monotonous text-and-formula sections for human review when diagrams, result tables, comparisons, or constraint checks are necessary to make the reasoning clear and persuasive.
 - For optimization problems, write the model section in this order: decision variables, constraints, objective function, consolidated `max/min + s.t.` formulation, model analysis, and solution method.
 - Every optimization paper section must include a consolidated formulation containing the objective and all core constraints; separate constraint explanations do not replace it.
 - Write or revise the abstract after the main body is complete. Use the competition abstract reference, template, and checklist when available.
-- For competition abstracts, use the fixed surface structure `overall opening + one paragraph for each top-level question + optional final validation/conclusion paragraph`. Keep subquestions, parallel branches, shared models, and scenario variants inside their corresponding top-level question paragraph.
-- For CUMCM-style multi-question papers, default to one abstract paragraph per question. Each question paragraph should state the task, model or method, solution process, and principal result; preserve cross-question links without replacing the question-level paragraph structure with a single model-chain narrative.
+- For competition abstracts, default to the familiar surface structure `overall opening + one evidence-weighted paragraph for each top-level question + optional final validation/conclusion paragraph`. Keep subquestions, parallel branches, shared models, and scenario variants inside their corresponding top-level question paragraph unless the active official template requires otherwise.
+- Do not force equal paragraph length, a fixed number of connectors, or an identical sentence sequence across questions. Each question paragraph should expose its decisive task-model-evidence-result chain, and space should follow scoring importance and evidence density.
 - Before drafting an abstract, build one question-level content packet for every top-level question: target, modeling basis, constructed mathematical object, solving action, principal result, result interpretation, and downstream use. Do not draft directly from section titles or model names.
 - In an abstract, an algorithm name must be accompanied by the action it performs, and a numerical result must be accompanied by its meaning, comparison, decision implication, or applicable condition.
+- For data-type questions, also use `references/data_problem_abstract_scoring_alignment.md`. Require the material data condition, problem-specific mathematical object, validation unit/split, primary metric or uncertainty evidence, and decision or downstream meaning whenever applicable; routine preprocessing lists and generic model comparisons do not satisfy this requirement.
+- For this team's data-question body sections, use the body architecture in `references/team_progressive_data_writing_profile.md` as the human-accepted default, then adapt subsection order to the current problem and applicable official guidance. This team baseline does not make it a universal excellent-paper rule or pre-approve a future question packet.
+- When the active project selects the team's established progressive style, also use `references/team_progressive_data_writing_profile.md`. Begin each question paragraph from its target, basis, inherited result, or mathematical object rather than a bare conclusion; let `首先—其次—再次/在此基础上—最后` expose real steps instead of treating connector count as a scoring rule.
 - Before submitting an abstract for human review, run `scripts/audit_competition_abstract.py` when the abstract is available as Markdown or text. Treat its structural findings as a hard gate and its content findings as revision prompts; the script does not replace evidence review or human judgment.
-- Use modeling-facing language such as model fit, comparative advantage, parameter transfer, result use, evidence chain, and final conclusion support; avoid making backend interface vocabulary the main paper expression.
+- Use modeling-facing language such as model fit, comparative advantage, parameter transfer, result use, evidence chain, and final conclusion support; keep workflow, backend, delivery, version-state, and interface-contract jargon out of the formal paper unless a term has genuine domain meaning. Run `scripts/audit_competition_paper_language.py` before human review.
 - When using `research-paper-writing`, `nature-polishing`, or `nature-figure` as references, adapt them to Chinese mathematical modeling competition style and evidence constraints.
 - When writing a first draft, include section skeleton, question-level model paragraphs, result explanations, figure/table placeholders, limitation notes, and claim-evidence links.
 - For each question, use `templates/question_section_review_packet.md` and `checklists/question_section_human_review_checklist.md` before inserting the question into `templates/competition_paper_first_draft_outline.md`.
 - Do not imitate an excellent paper's exact phrasing, parameter choices, thresholds, or unsupported novelty claims.
+- Do not use one year's one excellent paper as the judging standard. Promote an abstract or section-writing rule only after triangulating official guidance/evaluation evidence with multiple independently verified papers or cases; keep single-paper patterns as candidates.
 - Do not use a universal paragraph sequence for every section. Mechanism,
   optimization, classification, data-analysis, decision, and validation
   sections have different reader questions and evidence needs.
@@ -115,16 +148,20 @@ excellent-paper sentence.
 - Do not use project or practice papers to establish excellent-paper language
   norms. Use them only for negative-case diagnosis, evidence-chain checks, or
   before/after revision tests.
+- Do not force the same subsection order on different mathematical task types.
+- Do not submit model or algorithm explanations that stop at names, software, formulas without derivation, or pseudocode without parameter, feasibility, stopping, complexity, and validation discussion when those details matter.
+- Do not allow DOCX, TeX, and PDF outputs to diverge in section structure, equations, figures, tables, numerical claims, references, or conclusion boundaries.
 
 ## Complete writing learning loop
 
 ### Before drafting
 
-1. State the section job and the reader question.
-2. Retrieve relevant writing strategy cards and excellent-paper anatomy notes.
-3. Reject strategies whose unsuitable conditions match the current section.
-4. Build a paragraph-role plan and assign evidence, figures, and tables.
-5. Define how the section receives information from the previous section and
+1. Complete the problem-specific question writing profile.
+2. State the section job and the reader question.
+3. Retrieve relevant official guidance, writing strategy cards, and eligible excellent-paper anatomy notes.
+4. Reject strategies whose unsuitable conditions match the current section.
+5. Build a paragraph-role plan and assign derivations, algorithm details, evidence, figures, and tables.
+6. Define how the section receives information from the previous section and
    what it must pass to the next section.
 
 ### During drafting
@@ -146,18 +183,24 @@ excellent-paper sentence.
 5. Run the mechanical artifact audit, then submit to human review.
 6. For high-priority sections, prepare an anonymized paired comparison and
    apply `checklists/language_quality_release_gate.md`.
+7. Generate DOCX, TeX, and compiled PDF from the accepted content, check semantic parity, render or inspect both publication paths, complete `checklists/question_final_release_checklist.md`, and list the full delivery package for human acceptance.
 
 ## Supporting files
 
 - `references/competition_abstract_writing.md`
 - `references/excellent_abstract_style_patterns.md`
+- `references/data_problem_abstract_scoring_alignment.md`
+- `references/team_progressive_data_writing_profile.md`
+- `references/word_formula_backend_policy.md`
 - `references/nature_polishing_localization.md`
+- `references/nature_polishing_2026_08_28_localization.md`
 - `references/model_choice_and_innovation_writing.md`
 - `references/competition_paper_structure_and_paragraph_moves.md`
 - `references/competition_chinese_rhetorical_moves.md`
 - `references/excellent_paper_strategy_retrieval_and_localization.md`
 - `references/language_learning_source_eligibility.md`
 - `references/enhanced_competition_language_quality_rubric.md`
+- `references/problem_specific_writing_architecture.md`
 - `templates/abstract_after_fullpaper.md`
 - `templates/model_choice_innovation_paragraph.md`
 - `templates/competition_paper_first_draft_outline.md`
@@ -169,10 +212,14 @@ excellent-paper sentence.
 - `templates/excellent_paper_comparative_review.md`
 - `templates/language_source_eligibility_record.md`
 - `templates/blind_language_comparison_packet.md`
+- `templates/problem_specific_question_writing_profile.md`
+- `templates/question_final_delivery_manifest.md`
 - `checklists/abstract_competition_style_checklist.md`
 - `checklists/excellent_paper_style_reference_checklist.md`
 - `checklists/question_section_human_review_checklist.md`
 - `checklists/section_structure_language_review_checklist.md`
 - `checklists/language_quality_release_gate.md`
+- `checklists/question_final_release_checklist.md`
 - `scripts/audit_writing_learning_artifact.py`
 - `scripts/audit_competition_abstract.py`
+- `scripts/audit_competition_paper_language.py`

@@ -2,11 +2,11 @@
 
 ## Candidate Model Tests
 
-| Route level | Model or algorithm | Minimal test | Input data | Output | Runtime | Stability | Result sanity | Decision |
+| Route level | Model or algorithm | Minimal test | Common data/constraint/metric contract | Output | Runtime | Stability | Result sanity | Status decision |
 |---|---|---|---|---|---|---|---|---|
-| Baseline |  |  |  |  |  |  |  | proceed / revise / reject |
-| Moderate innovation |  |  |  |  |  |  |  | proceed / branch / simplify / reject |
-| High-risk high-reward |  |  |  |  |  |  |  | branch / fallback / reject |
+| Baseline |  |  |  |  |  |  |  | candidate / feasibility_passed / current_best / rejected |
+| Moderate innovation |  |  |  |  |  |  |  | candidate / feasibility_passed / current_best / rejected |
+| High-risk high-reward |  |  |  |  |  |  |  | candidate / feasibility_passed / current_best / rejected |
 
 ## Result Expectation Check
 
@@ -20,4 +20,7 @@
 - Route to revise:
 - Route to abandon:
 - Fallback trigger:
+- Why `current_best` is justified among the candidates actually tested:
+- Downstream input-output contract if promoted:
+- Full-problem route-hypothesis update:
 - Next code or modeling action:

@@ -1,0 +1,229 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.18em}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=small,labelsep=quad}
+\graphicspath{{../06_figures/}{04_projects/APMCM2026_B_Chip_Thermal_Optimization/06_figures/}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries 问题五：关键参数小范围扰动下的敏感性与稳定性分析}
+\end{center}
+
+\section{问题分析}
+
+实际制造与运行过程中，名义最优结构并不能被完全准确地实现。问题五的核心不是重新改变三项性能指标的评价权重，而是检验结构参数发生小范围偏差后，已有设计方案的性能是否发生明显退化。为避免将不同性质的扰动混为一体，本文作如下区分：
+\begin{enumerate}[label=(\arabic*)]
+    \item 针肋宽度比 $a$ 与歧管深高比 $b$ 为连续结构参数，采用有界扰动集合进行定量分析；
+    \item 针肋排数 $n$ 为整数结构参数，只考察 $n_0-1$ 与 $n_0+1$ 两个离散偏差场景；
+    \item 入口流量、入口温度与热源功率属于运行工况。附件未提供多工况样本，故依据问题一物理模型给出条件性影响规律，不虚构精确波动结果。
+\end{enumerate}
+
+问题三给出的综合最优方案代表固定综合偏好下的性能折中，问题四给出的最小最大后悔方案代表评价权重不确定时的偏好鲁棒设计。本问同时评价二者，从而区分``偏好鲁棒''与``结构扰动稳定''两个概念。
+
+\section{结构扰动与评价模型}
+
+\subsection{连续结构参数的有界扰动}
+
+记名义设计为 $\bm x_0=(a_0,b_0,n_0)$，问题二代理模型为
+\begin{equation}
+\widehat{\bm y}(\bm x)
+=\left(\widehat R^*(\bm x),\widehat{\Delta p}^{\,*}(\bm x),
+\widehat U^*(\bm x)\right)^{\mathsf T}.
+\label{eq:q5-surrogate}
+\end{equation}
+题目未给出制造误差的概率分布，因此不预设正态分布或失效概率，而将连续参数扰动定义为
+\begin{equation}
+\mathcal U_{\rho}(\bm x_0)=
+\left\{
+(a,b,n_0)\in\mathcal D_{\mathrm{Q2}}:
+\frac{|a-a_0|}{a_0}\leq\rho,\ 
+\frac{|b-b_0|}{b_0}\leq\rho
+\right\},
+\quad \rho\in\{1\%,2\%,3\%,4\%,5\%\},
+\label{eq:q5-uncertainty-set}
+\end{equation}
+其中 $\mathcal D_{\mathrm{Q2}}$ 为问题二代理模型的数据支持域。对每个 $\rho$，在 $\mathcal U_{\rho}$ 内采用 $101\times101$ 规则网格传播代理模型。该处理给出的是现有数据支持范围内可验证的稳定性；当名义方案位于 $b=4.5$ 上边界时，不对 $b>4.5$ 作无依据外推。
+
+\subsection{整数排数偏差与工况变化}
+
+针肋排数不能连续化。对名义排数 $n_0$，定义离散结构场景
+\begin{equation}
+n'\in\{n_0-1,n_0+1\}\cap\{2,3,\ldots,10\},
+\label{eq:q5-row-scenario}
+\end{equation}
+并保持 $a=a_0,b=b_0$，利用式 \eqref{eq:q5-surrogate} 计算三项指标的相对变化。
+
+对运行工况，沿用问题一建立的热阻与流动子模型。若局部换热关系满足 $h\propto Q_v^m$，压降满足 $\Delta p\propto Q_v^{r_p}$，且对流热阻占总热阻的比例为 $\phi$，则
+\begin{equation}
+\frac{\partial\ln R_{\mathrm{th}}}{\partial\ln Q_v}
+=-m\phi,\qquad
+\frac{\partial\ln\Delta p}{\partial\ln Q_v}=r_p>0.
+\label{eq:q5-flow-condition}
+\end{equation}
+同时，由 $T_{\max}-T_{\mathrm{in}}=P R_{\mathrm{th}}$ 可得
+\begin{equation}
+\mathrm dT_{\max}
+=\mathrm dT_{\mathrm{in}}+R_{\mathrm{th}}\mathrm dP
++P\,\mathrm dR_{\mathrm{th}}.
+\label{eq:q5-temperature-condition}
+\end{equation}
+上述关系用于判断工况变化方向及适用边界，不替代缺失的多工况仿真数据。
+
+\subsection{敏感性与稳定性指标}
+
+为比较不同量纲参数对性能的局部影响，定义指标 $y_k$ 对参数 $x_j$ 的归一化敏感度
+\begin{equation}
+S_{kj}=
+\max_{\delta\in\Omega_j}
+\frac{
+\left|
+\widehat y_k(\bm x_0+\delta\bm e_j)-\widehat y_k(\bm x_0)
+\right|/\widehat y_k(\bm x_0)
+}{
+|\delta|/x_{0j}
+},
+\label{eq:q5-sensitivity}
+\end{equation}
+其中连续变量 $a,b$ 采用 $1\%$ 局部扰动，整数变量 $n$ 采用 $\delta=\pm1$；$\Omega_j$ 只保留位于代理模型支持域内的方向。
+
+由于 $R^*$、$\Delta p^*$ 与 $U^*$ 均为越小越优，定义有界扰动集合内指标 $k$ 的最坏退化率
+\begin{equation}
+W_k(\bm x_0,\rho)=
+\max_{\bm x\in\mathcal U_{\rho}(\bm x_0)}
+\left[
+\frac{\widehat y_k(\bm x)-\widehat y_k(\bm x_0)}
+{\widehat y_k(\bm x_0)}
+\right]_{+}\times100\% ,
+\label{eq:q5-worstcase}
+\end{equation}
+其中 $[z]_+=\max(z,0)$。$W_k$ 越小，表示该指标在给定扰动半宽下越稳定。本文逐项报告三项指标，不再设置主观权重或人为可靠性阈值。
+
+\section{模型求解与结果分析}
+
+\subsection{代表方案与局部敏感性}
+
+待评价的两个代表方案如表 \ref{tab:q5-designs} 所示。二者均位于 $b=4.5$，因此深高比敏感度仅由支持域内的减小方向计算，不能解释为 $b>4.5$ 时的变化规律。
+
+\begin{table}[H]
+\centering
+\caption{问题五待评价的代表方案}
+\label{tab:q5-designs}
+\begin{tabular}{lcccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$\\
+\midrule
+Q3 综合最优 & 0.2175 & 4.5000 & 5 & 0.736848 & 0.090311 & 0.779378\\
+Q4 偏好鲁棒 & 0.2250 & 4.5000 & 6 & 0.734326 & 0.098011 & 0.790191\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图 \ref{fig:q5-sensitivity} 给出归一化敏感度。两种方案呈现一致的主导关系：压降对结构参数扰动最敏感，且连续变量中歧管深高比 $b$ 的影响最强。Q3 方案中，$b$ 对压降的敏感度为 $0.93$，明显高于 $a$ 的 $0.36$；Q4 方案对应数值分别为 $0.86$ 与 $0.51$。相比之下，热阻与温度非均匀性的局部敏感度均不超过 $0.15$。这说明尺寸误差首先改变流动阻力，而不是直接造成同等幅度的传热性能退化。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{q5_sensitivity_matrix_final_cn.pdf}
+\caption{代表方案中结构参数对三项性能指标的归一化敏感度}
+\label{fig:q5-sensitivity}
+\end{figure}
+
+Q4 方案对温度非均匀性的连续参数敏感度较低，但其压降对 $a$ 和 $n$ 的敏感度高于 Q3 方案。因此，问题四得到的偏好鲁棒性并不会自动转化为所有性能指标上的结构扰动稳定性。
+
+\subsection{连续结构扰动下的最坏性能退化}
+
+图 \ref{fig:q5-worstcase} 展示了扰动半宽从 $1\%$ 增至 $5\%$ 时的最坏退化率。三项指标的最坏退化均随 $\rho$ 增大而上升，其中压降退化始终显著高于热阻与温度非均匀性。以 $\rho=3\%$ 为例，具体结果见表 \ref{tab:q5-rho3}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{q5_worstcase_stability_final_cn.pdf}
+\caption{有界连续结构扰动下代表方案的最坏性能退化}
+\label{fig:q5-worstcase}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{$\rho=3\%$ 时代表方案的最坏退化率}
+\label{tab:q5-rho3}
+\begin{tabular}{lccc}
+\toprule
+方案 & $W_R$/\% & $W_{\Delta p}$/\% & $W_U$/\%\\
+\midrule
+Q3 综合最优 & 0.429 & 3.930 & 0.398\\
+Q4 偏好鲁棒 & 0.420 & 4.184 & 0.326\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在 $\rho=3\%$ 时，两个方案的热阻和温度非均匀性最坏退化均小于 $0.43\%$，但压降最坏退化分别达到 $3.930\%$ 和 $4.184\%$。Q4 方案在热阻与均温性方面略稳定，Q3 方案则具有更低的压降退化。由于压降是连续扰动下的控制性风险，若工程设计优先避免泵功需求被加工误差放大，Q3 综合最优方案更有利；若更关注均温性能保持，Q4 偏好鲁棒方案具有局部优势。
+
+\subsection{整数排数偏差与运行工况}
+
+表 \ref{tab:q5-row-change} 给出排数变化一个整数层级时的性能变化。排数减少会降低压降，但通常以热阻上升为代价；排数增加则会提高压降，并使温度非均匀性上升。两个方案的压降变化幅度均约为 $6.3\%$--$6.8\%$，高于 $\rho=3\%$ 连续尺寸扰动造成的压降最坏退化。因此，针肋排数应作为独立的离散结构质量控制项，不能用连续尺寸公差替代。
+
+\begin{table}[H]
+\centering
+\caption{针肋排数偏离一个整数层级时的性能变化}
+\label{tab:q5-row-change}
+\begin{tabular}{lcccc}
+\toprule
+名义方案 & 排数场景 & $\Delta R^*$/\% & $\Delta(\Delta p^*)$/\% & $\Delta U^*$/\%\\
+\midrule
+Q3 综合最优（$n_0=5$） & $n=4$ &  0.597 & -6.483 & -0.946\\
+                         & $n=6$ & -0.276 &  6.814 &  1.415\\
+Q4 偏好鲁棒（$n_0=6$） & $n=5$ &  0.299 & -6.659 & -1.398\\
+                         & $n=7$ & -0.064 &  6.287 &  1.517\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+运行工况的条件性影响汇总于表 \ref{tab:q5-operation}。入口流量同时作用于换热与流动阻力，是最主要的运行权衡变量；入口温度和热源功率主要改变绝对温度与热点风险。由于附件未提供多工况数据，表中结论只给出机理方向，不报告缺乏证据的具体百分比。
+
+\begin{table}[H]
+\centering
+\caption{运行工况变化的条件性影响}
+\label{tab:q5-operation}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}
+>{\raggedright\arraybackslash}p{3.5cm}
+>{\raggedright\arraybackslash}p{4.6cm}
+>{\raggedright\arraybackslash}X}
+\toprule
+工况变量 & 条件关系 & 主要影响 & 结论边界\\
+\midrule
+入口流量 $Q_v$ &
+式 \eqref{eq:q5-flow-condition} &
+流量增大通常降低热阻、提高压降；均温性取决于支路流量分配 &
+需补充多流量仿真确定变化幅度\\
+入口温度 $T_{\mathrm{in}}$ &
+$\partial T_{\max}/\partial T_{\mathrm{in}}\approx1$ &
+近似等量抬升绝对最高温度 &
+物性显著变化时需重新计算\\
+热源功率 $P$ &
+$T_{\max}-T_{\mathrm{in}}=P R_{\mathrm{th}}$ &
+近似同比例放大温升与热点风险 &
+只在线性传热近似下成立\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{本问结论}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 连续结构参数小范围扰动首先放大压降风险。歧管深高比 $b$ 是连续参数中的主导敏感项，但由于代表方案位于 $b=4.5$ 边界，该结论仅由代理模型支持域内的单侧变化得到，不能外推至更大深高比。
+    \item 在 $\rho=3\%$ 时，Q3 与 Q4 方案的热阻和温度非均匀性最坏退化均小于 $0.43\%$；压降最坏退化分别为 $3.930\%$ 和 $4.184\%$。Q3 方案具有更好的压降稳定性，Q4 方案具有更好的均温性稳定性。
+    \item 针肋排数偏离一个整数层级可使压降变化约 $6.3\%$--$6.8\%$，其影响高于连续尺寸小扰动，应单独控制排数实施误差。
+    \item 入口流量是运行工况中的主要权衡变量；入口温度与热源功率主要提高绝对温度和热点风险。由于缺少多工况样本，本文不对工况波动给出超出数据支持的精确预测。
+\end{enumerate}
+
+\end{document}

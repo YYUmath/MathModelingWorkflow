@@ -1,0 +1,73 @@
+design,design_label,scenario,target,target_label,valid_in_surrogate_domain,relative_change_pct,absolute_change_pct
+q3_balanced,Q3综合最优,a_-3%,thermal_resistance,热阻 $R^*$,1,0.05672053804500322,0.05672053804500322
+q3_balanced,Q3综合最优,a_-3%,pressure_drop,压降 $\Delta p^*$,1,-0.9923513397901518,0.9923513397901518
+q3_balanced,Q3综合最优,a_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.06873041140249962,0.06873041140249962
+q3_balanced,Q3综合最优,a_+3%,thermal_resistance,热阻 $R^*$,1,-0.039611293229708945,0.039611293229708945
+q3_balanced,Q3综合最优,a_+3%,pressure_drop,压降 $\Delta p^*$,1,1.1213120529591745,1.1213120529591745
+q3_balanced,Q3综合最优,a_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.029041408954664383,0.029041408954664383
+q3_balanced,Q3综合最优,b_-3%,thermal_resistance,热阻 $R^*$,1,0.37595643403974166,0.37595643403974166
+q3_balanced,Q3综合最优,b_-3%,pressure_drop,压降 $\Delta p^*$,1,2.8041647629907094,2.8041647629907094
+q3_balanced,Q3综合最优,b_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.340863663625736,0.340863663625736
+q3_balanced,Q3综合最优,b_+3%,thermal_resistance,热阻 $R^*$,0,,
+q3_balanced,Q3综合最优,b_+3%,pressure_drop,压降 $\Delta p^*$,0,,
+q3_balanced,Q3综合最优,b_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,0,,
+q3_balanced,Q3综合最优,n_-1,thermal_resistance,热阻 $R^*$,1,0.5974789567657012,0.5974789567657012
+q3_balanced,Q3综合最优,n_-1,pressure_drop,压降 $\Delta p^*$,1,-6.482646182840392,6.482646182840392
+q3_balanced,Q3综合最优,n_-1,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.9464857957067631,0.9464857957067631
+q3_balanced,Q3综合最优,n_+1,thermal_resistance,热阻 $R^*$,1,-0.2755586431425371,0.2755586431425371
+q3_balanced,Q3综合最优,n_+1,pressure_drop,压降 $\Delta p^*$,1,6.814354975387726,6.814354975387726
+q3_balanced,Q3综合最优,n_+1,temperature_nonuniformity,温度非均匀性 $U^*$,1,1.414534464934004,1.414534464934004
+q3_observed_backup,Q3已观测层备选,a_-3%,thermal_resistance,热阻 $R^*$,1,0.04009091810059544,0.04009091810059544
+q3_observed_backup,Q3已观测层备选,a_-3%,pressure_drop,压降 $\Delta p^*$,1,-0.6126975835719934,0.6126975835719934
+q3_observed_backup,Q3已观测层备选,a_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.0825531721488136,0.0825531721488136
+q3_observed_backup,Q3已观测层备选,a_+3%,thermal_resistance,热阻 $R^*$,1,-0.024707596664326228,0.024707596664326228
+q3_observed_backup,Q3已观测层备选,a_+3%,pressure_drop,压降 $\Delta p^*$,1,0.7298145034023904,0.7298145034023904
+q3_observed_backup,Q3已观测层备选,a_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.04402520282320357,0.04402520282320357
+q3_observed_backup,Q3已观测层备选,b_-3%,thermal_resistance,热阻 $R^*$,1,0.3661320041567475,0.3661320041567475
+q3_observed_backup,Q3已观测层备选,b_-3%,pressure_drop,压降 $\Delta p^*$,1,2.9740174919612095,2.9740174919612095
+q3_observed_backup,Q3已观测层备选,b_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.40318611249445463,0.40318611249445463
+q3_observed_backup,Q3已观测层备选,b_+3%,thermal_resistance,热阻 $R^*$,0,,
+q3_observed_backup,Q3已观测层备选,b_+3%,pressure_drop,压降 $\Delta p^*$,0,,
+q3_observed_backup,Q3已观测层备选,b_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,0,,
+q3_observed_backup,Q3已观测层备选,n_-1,thermal_resistance,热阻 $R^*$,1,0.9929427761978424,0.9929427761978424
+q3_observed_backup,Q3已观测层备选,n_-1,pressure_drop,压降 $\Delta p^*$,1,-5.675334155057412,5.675334155057412
+q3_observed_backup,Q3已观测层备选,n_-1,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.1298672185067266,0.1298672185067266
+q3_observed_backup,Q3已观测层备选,n_+1,thermal_resistance,热阻 $R^*$,1,-0.5856716409601421,0.5856716409601421
+q3_observed_backup,Q3已观测层备选,n_+1,pressure_drop,压降 $\Delta p^*$,1,6.795618723219824,6.795618723219824
+q3_observed_backup,Q3已观测层备选,n_+1,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.9555353635527455,0.9555353635527455
+q4_preference_robust,Q4偏好鲁棒,a_-3%,thermal_resistance,热阻 $R^*$,1,0.05913904091590995,0.05913904091590995
+q4_preference_robust,Q4偏好鲁棒,a_-3%,pressure_drop,压降 $\Delta p^*$,1,-1.4282703484031611,1.4282703484031611
+q4_preference_robust,Q4偏好鲁棒,a_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.02171839641376319,0.02171839641376319
+q4_preference_robust,Q4偏好鲁棒,a_+3%,thermal_resistance,热阻 $R^*$,1,-0.03825989473286489,0.03825989473286489
+q4_preference_robust,Q4偏好鲁棒,a_+3%,pressure_drop,压降 $\Delta p^*$,1,1.5810711705051939,1.5810711705051939
+q4_preference_robust,Q4偏好鲁棒,a_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.02386108197233197,0.02386108197233197
+q4_preference_robust,Q4偏好鲁棒,b_-3%,thermal_resistance,热阻 $R^*$,1,0.36604903221552587,0.36604903221552587
+q4_preference_robust,Q4偏好鲁棒,b_-3%,pressure_drop,压降 $\Delta p^*$,1,2.5965683973175246,2.5965683973175246
+q4_preference_robust,Q4偏好鲁棒,b_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.29227145294449347,0.29227145294449347
+q4_preference_robust,Q4偏好鲁棒,b_+3%,thermal_resistance,热阻 $R^*$,0,,
+q4_preference_robust,Q4偏好鲁棒,b_+3%,pressure_drop,压降 $\Delta p^*$,0,,
+q4_preference_robust,Q4偏好鲁棒,b_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,0,,
+q4_preference_robust,Q4偏好鲁棒,n_-1,thermal_resistance,热阻 $R^*$,1,0.29931036316716436,0.29931036316716436
+q4_preference_robust,Q4偏好鲁棒,n_-1,pressure_drop,压降 $\Delta p^*$,1,-6.658540679134652,6.658540679134652
+q4_preference_robust,Q4偏好鲁棒,n_-1,temperature_nonuniformity,温度非均匀性 $U^*$,1,-1.3977455269430579,1.3977455269430579
+q4_preference_robust,Q4偏好鲁棒,n_+1,thermal_resistance,热阻 $R^*$,1,-0.06351831295583331,0.06351831295583331
+q4_preference_robust,Q4偏好鲁棒,n_+1,pressure_drop,压降 $\Delta p^*$,1,6.286803939825567,6.286803939825567
+q4_preference_robust,Q4偏好鲁棒,n_+1,temperature_nonuniformity,温度非均匀性 $U^*$,1,1.5167949708348074,1.5167949708348074
+interior_b_reference,内部深高比参考,a_-3%,thermal_resistance,热阻 $R^*$,1,0.030814990170222673,0.030814990170222673
+interior_b_reference,内部深高比参考,a_-3%,pressure_drop,压降 $\Delta p^*$,1,-0.6399447503912237,0.6399447503912237
+interior_b_reference,内部深高比参考,a_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.07168765777815887,0.07168765777815887
+interior_b_reference,内部深高比参考,a_+3%,thermal_resistance,热阻 $R^*$,1,-0.014060288915500936,0.014060288915500936
+interior_b_reference,内部深高比参考,a_+3%,pressure_drop,压降 $\Delta p^*$,1,0.7561031866976043,0.7561031866976043
+interior_b_reference,内部深高比参考,a_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.03180612089349369,0.03180612089349369
+interior_b_reference,内部深高比参考,b_-3%,thermal_resistance,热阻 $R^*$,1,-0.23334737698877864,0.23334737698877864
+interior_b_reference,内部深高比参考,b_-3%,pressure_drop,压降 $\Delta p^*$,1,3.61803949592684,3.61803949592684
+interior_b_reference,内部深高比参考,b_-3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.22656798393838615,0.22656798393838615
+interior_b_reference,内部深高比参考,b_+3%,thermal_resistance,热阻 $R^*$,1,0.2442772567604224,0.2442772567604224
+interior_b_reference,内部深高比参考,b_+3%,pressure_drop,压降 $\Delta p^*$,1,-3.271838887885193,3.271838887885193
+interior_b_reference,内部深高比参考,b_+3%,temperature_nonuniformity,温度非均匀性 $U^*$,1,-0.09180725259927183,0.09180725259927183
+interior_b_reference,内部深高比参考,n_-1,thermal_resistance,热阻 $R^*$,1,0.5553246274408912,0.5553246274408912
+interior_b_reference,内部深高比参考,n_-1,pressure_drop,压降 $\Delta p^*$,1,-5.177021518176654,5.177021518176654
+interior_b_reference,内部深高比参考,n_-1,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.24999593935569067,0.24999593935569067
+interior_b_reference,内部深高比参考,n_+1,thermal_resistance,热阻 $R^*$,1,-0.33437338433860125,0.33437338433860125
+interior_b_reference,内部深高比参考,n_+1,pressure_drop,压降 $\Delta p^*$,1,5.846622025408901,5.846622025408901
+interior_b_reference,内部深高比参考,n_+1,temperature_nonuniformity,温度非均匀性 $U^*$,1,0.6244217869388666,0.6244217869388666

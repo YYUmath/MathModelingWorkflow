@@ -1,0 +1,44 @@
+{
+  "official_q2_input_files": [
+    "GPU_information.xlsx",
+    "workload_trace.xlsx",
+    "network_latency.xlsx",
+    "region_time_data.xlsx",
+    "power_mapping.xlsx"
+  ],
+  "algorithm": "randomized LNS destroy-repair with nondominated archive",
+  "strict_anchor": {
+    "cost_cny": 1604029432.234956,
+    "carbon_tco2": 1863002.0861144236,
+    "renewable_utilization": 0.3667430414986418
+  },
+  "official_guard": {
+    "cost_cny": 1801786859.5290928,
+    "renewable_utilization": 0.328464064481908
+  },
+  "cost_epsilons": [
+    0.0,
+    0.03,
+    0.08,
+    0.12
+  ],
+  "renewable_loss_epsilons": [
+    0.0,
+    0.01,
+    0.025,
+    0.038
+  ],
+  "iterations": 10,
+  "batch_size": 100,
+  "candidate_pool_size": 28,
+  "exploration_width": 8,
+  "seed": 20260810,
+  "outputs": {
+    "frontier": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_alns_epsilon_frontiers.csv",
+    "archive": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_alns_nondominated_archive.csv",
+    "feasible_solution_cloud": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_lns_feasible_solution_cloud.csv",
+    "figure": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q2\\q2_alns_epsilon_frontiers.png"
+  },
+  "scenario_definition": "成本--碳组取 C≤(1+epsilon_C)C* 且 eta≥eta0；新能源--碳组取 eta≥eta*−epsilon_eta 且 C≤C0。严格方案用于比较锚点，官方 C0、eta0 是未扫描指标的主方案守护阈值。",
+  "scope_boundary": "各 epsilon 情景独立运行成组破坏--重建搜索；前沿为有限候选、有限迭代的启发式近似，不构成全局 Pareto 最优证明。"
+}

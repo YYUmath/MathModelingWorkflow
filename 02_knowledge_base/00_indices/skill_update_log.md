@@ -1697,3 +1697,207 @@ Each update should be traceable to:
 - Human approval: user explicitly corrected the positive-language source
   boundary and requested continuation of the language-quality upgrade.
 - Git commit: pending
+
+### Update ID: 2026-08-28-nature-skills-secondary-capability-integration
+
+- Date: 2026-08-28
+- Source: latest `Yuan1z0825/nature-skills` snapshot already fixed at commit `bd4e415c1dcaf6df4ca701f8f8492a97e4b49921`.
+- User authorization: requested that other verified Nature Skills also be considered for integration.
+- Changed capability:
+  - literature search/reading/citation verification now contribute source-role, locator, and claim-to-source discipline;
+  - data/statistics/experiment-log concepts now contribute data provenance, analysis-unit, run record, uncertainty, and failure-preservation discipline;
+  - reviewer/response concepts now contribute evidence pointers, severity, repair test, and only-verified-change tracking;
+  - PPT/Image-to-PPT concepts now contribute optional evidence-led presentation and rendered-QA rules without changing paper figures.
+- New support records:
+  - `.agents/skills/problem-understanding-researcher/references/literature_research_citation_localization.md`
+  - `.agents/skills/case-study-analyzer/references/source_grounded_paper_reading_localization.md`
+  - `.agents/skills/code-reproduction-orchestrator/references/data_provenance_experiment_record_localization.md`
+  - `.agents/skills/model-validity-auditor/references/statistics_and_pre_review_localization.md`
+  - `.agents/skills/model-validity-auditor/templates/pre_review_issue_action_tracker.md`
+  - `.agents/skills/visualization-designer/references/derived_presentation_localization.md`
+  - `02_knowledge_base/00_indices/nature_skills_secondary_capability_integration_2026-08-28.md`
+- Evidence boundary: these are support layers under existing project Skills. No external paper, statistic, citation, image, reviewer conclusion, or presentation claim becomes project evidence without verification and human acceptance.
+- Verification: pending reference-link and whitespace audit.
+- Git commit: pending
+
+### Update ID: 2026-08-28-latest-nature-skills-localized-integration
+
+- Date: 2026-08-28
+- Source: latest verified `Yuan1z0825/nature-skills` GitHub snapshot at commit `bd4e415c1dcaf6df4ca701f8f8492a97e4b49921`; Apache-2.0 license retained.
+- User authorization: explicitly requested pulling the latest Nature Skills and adapting them to the workflow.
+- Target Skills:
+  - `visualization-designer`
+  - `chinese-paper-writer`
+  - `external-skill-integrator`
+  - `skill-evolution-manager`
+- Changed capability:
+  - pre-plot figure contract, multi-panel evidence-role design, rendered-PDF QA decision, and recheck after layout/data/text revision;
+  - whole-paper naming/unit/metric/precision consistency sweep and rendered LaTeX-layout review;
+  - explicit guardrails against separate teammate figures, unverified QA dependencies, AI graphics as evidence, and journal-specific rules being mistaken for contest rules.
+  - whole-package on-demand reference routing for literature search and reading, citation verification, data/statistics and experiment records, writing/review, and presentation work; each route returns to the relevant project Skill for final judgment.
+- Source snapshot and decision record:
+  - `99_external/skill_sources/nature-skills-upstream-2026-08-28/`
+  - `02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md`
+- Version hygiene: removed the superseded duplicate source snapshot `99_external/skill_sources/external_skills/` after verifying that the new snapshot contains the former five Nature modules plus the newer upstream modules. Active localized project Skills were retained.
+- Evidence boundary:
+  - only localized support-layer rules are active; `visualization-designer` and `chinese-paper-writer` retain final authority;
+  - the full upstream package remains an external snapshot, and missing dependencies must be reported before installation or lower-quality substitution;
+  - no Nature journal convention, visual example, or AI-generated schematic becomes competition evidence by itself.
+- Verification: pending source-metadata, reference-link, and diff checks.
+- Git commit: pending
+
+### Update ID: 2026-08-25-question-baseline-adaptive-writing-delivery-gate
+
+- Date: 2026-08-25
+- Source:
+  - User required the early technical route to remain concise and provisional,
+    with detailed model and algorithm choices refined question by question.
+  - User required each accepted question to become the current-best supported
+    baseline before it feeds downstream questions.
+  - User rejected Markdown-only question delivery and required formatted Word,
+    editable LaTeX, compiled PDF, final figures/tables, core code, results, and
+    a complete artifact list before the next question.
+  - User clarified that teammate-transferred figures must be the final paper
+    figures, not a separate WeChat or messaging design.
+  - Current project artifacts and previously reviewed official CUMCM format,
+    official post-contest/training resources, and eligible excellent-paper
+    writing strategies supplied the audit basis.
+- Target Skills:
+  - `modeling-idea-analyzer`
+  - `pipeline-pattern-matcher`
+  - `model-feasibility-tester`
+  - `model-interface-auditor`
+  - `code-reproduction-orchestrator`
+  - `chinese-paper-writer`
+  - `visualization-designer`
+- Changed capability:
+  - concise route hypothesis separated from detailed question-level model
+    commitment;
+  - versioned question states from candidate through frozen baseline and
+    explicit reopen/supersede handling;
+  - problem-specific writing architecture derived from mathematical task,
+    official guidance, eligible excellent-paper strategies, evidence type, and
+    question-chain role;
+  - detailed derivation and algorithm explanation depth contract;
+  - DOCX/TeX/PDF semantic parity and human-accepted question delivery package;
+  - one canonical final figure design with multiple format exports but no
+    separate teammate or messaging layout;
+  - mechanical structural audit for required question-delivery artifacts.
+- New support files:
+  - `.agents/skills/chinese-paper-writer/references/problem_specific_writing_architecture.md`
+  - `.agents/skills/chinese-paper-writer/templates/problem_specific_question_writing_profile.md`
+  - `.agents/skills/chinese-paper-writer/templates/question_final_delivery_manifest.md`
+  - `.agents/skills/chinese-paper-writer/checklists/question_final_release_checklist.md`
+  - `.agents/skills/visualization-designer/references/final_figure_export_standard.md`
+  - `03_templates/competition_workflow/routing/question_baseline_state_contract.md`
+  - `03_templates/competition_workflow/routing/question_delivery_manifest_template.json`
+  - `05_scripts/audit_question_deliverables.py`
+- Evidence boundary:
+  - `current_best` means best supported among candidates actually tested under
+    a common contract; it does not prove global optimality or automatic
+    best-route selection.
+  - Official event notices or video metadata do not establish detailed writing
+    rules until the actual article, recording, slides, or transcript is read.
+  - Excellent-paper structures remain candidate strategies and must be rebuilt
+    from the current question's formulas, evidence, figures, tables, and
+    conclusions.
+- Verification:
+  - question-delivery manifest JSON parses successfully;
+  - `audit_question_deliverables.py --self-test` passes both complete-package
+    and missing-PDF detection paths using the bundled runtime;
+  - `git diff --check` reports no whitespace errors; line-ending warnings are
+    repository/platform conversion notices only.
+- Human approval: user explicitly requested the revised plan and instructed the
+  workflow to be modified.
+- Git commit: pending
+
+### Update ID: 2026-08-26-data-abstract-cross-year-and-q2-delivery-pilot
+
+- Date: 2026-08-26
+- Source:
+  - official 2025 overall evaluation and 2026 format notice;
+  - official 2026 C-problem multi-year commentary covering 2020-2025;
+  - verified CUMCM 2022 C, 2023 C, and 2024 C case studies and official guidance;
+  - user correction that no single year or single excellent paper may become the only judging standard;
+  - user requirement that missing necessary dependencies be reported before installation or any lower-quality substitute is used.
+- Target Skills:
+  - `chinese-paper-writer`
+  - `knowledge-card-builder`
+  - `skill-evolution-manager`
+  - `visualization-designer`
+  - `code-reproduction-orchestrator`
+- Changed capability:
+  - data-question abstract profile aligned to data conditions, validation contract, metric/uncertainty, decision use, and applicability boundary;
+  - explicit cross-year, multi-paper, multi-source-role triangulation gate;
+  - one canonical final figure set shared by Word, LaTeX, PDF, and teammate transfer;
+  - versioned Q2 paper/code/figure/table/audit delivery package;
+  - native editable Word equations, two-pass XeLaTeX compilation, and visual/semantic parity review;
+  - missing-dependency user-consent gate with prohibition on quality-lowering fallback.
+- New support files:
+  - `.agents/skills/chinese-paper-writer/references/data_problem_abstract_scoring_alignment.md`
+  - `02_knowledge_base/02_knowledge_cards/writing/data_problem_abstract_score_aligned_cross_year.md`
+  - `02_knowledge_base/07_official_guidance/CUMCM_2026_data_problem_abstract_scoring_guidance_note.md`
+  - `04_projects/APMCM2026_B_Chip_Thermal_Optimization/11_question_deliverables/Q2/v1/`
+- Evidence boundary:
+  - official evaluation dimensions are broad judging principles, not a fabricated numerical scoring formula;
+  - excellent papers provide candidate structures and expression strategies, not official rules;
+  - the 2025 C132 paper was source-verified and visually inspected but was not promoted as a standalone standard or full case study;
+  - Q2 remains `paper_ready` and is not `human_accepted` or `frozen_baseline`.
+- Verification:
+  - data-profile abstract mechanical audit passes after isolating the formal abstract section;
+  - Q2 prediction-realism audit reproduced in the existing math-modeling environment;
+  - Q2 LaTeX compiled twice to a 10-page PDF with resolved references;
+  - Q2 Word rendered through Microsoft Word 2024 and all pages were visually inspected;
+  - duplicate cross-reference prefixes, plain-text inline formulas, and split result table were repaired.
+- Human approval: pending review of the Q2 package and abstract draft.
+- Git commit: pending
+
+### Update ID: 2026-08-28-cumcm-2025-c-multisource-data-writing-closure
+
+- Date: 2026-08-28
+- Source:
+  - official national CUMCM 2025 problem archive and Problem C workbook;
+  - 2025 C official post-contest lecture, 54 original slide images with key pages 49--52 cross-checked against OCR;
+  - C023 and C132 official display papers, separately stored, OCRed, analyzed as full cases, and screened at passage level;
+  - existing CUMCM 2022--2024 data-problem cases and the 2025/2026 official evaluation-format evidence already in the repository;
+  - user requirement to preserve the team's progressive abstract rhythm, avoid conclusion-first question openings, use mathematical-modeling rather than engineering-process prose, and never treat one paper/year as the sole standard.
+- Target Skills:
+  - `case-study-analyzer`
+  - `knowledge-card-builder`
+  - `chinese-paper-writer`
+  - `model-validity-auditor`
+  - `skill-evolution-manager`
+- Changed capability:
+  - direct 2025 C gates for repeated observations, ordered BMI grouping, risk-based timing and decision-rule completion;
+  - two independent 2025 C case studies and a paper-guidance comparison rather than a single-paper benchmark;
+  - passage-level split: C023 Q2 abstract move accepted as a limited positive rhetorical benchmark; C132 retained as structure-only evidence;
+  - opt-in `team-progressive` abstract profile with task/basis-first openings and real-step connector progression;
+  - data-question body sequence `observation unit -> statistical/decision object -> formulation -> algorithm -> grouped/common-contract validation -> result boundary`;
+  - formal-body audit for workflow/backend/delivery/version/interface jargon.
+  - evidence-based Word formula backend policy: editable OMML plus canonical LaTeX remains the automated default; manual MathType is allowed, while unified MathType automation remains rejected until a reproducible representative-document gate passes.
+- New support files:
+  - `02_knowledge_base/01_case_studies/CUMCM_2025_C_C023_case_study.md`
+  - `02_knowledge_base/01_case_studies/CUMCM_2025_C_C132_case_study.md`
+  - `02_knowledge_base/07_official_guidance/CUMCM_2025_C_official_guidance_note.md`
+  - `02_knowledge_base/06_general_presentation/CUMCM_2025_C_C023_C132_guidance_writing_comparison.md`
+  - two passage-level language-source records and four reusable knowledge cards;
+  - `.agents/skills/chinese-paper-writer/references/team_progressive_data_writing_profile.md`
+  - `.agents/skills/chinese-paper-writer/scripts/audit_competition_paper_language.py`
+  - `.agents/skills/chinese-paper-writer/references/word_formula_backend_policy.md`
+- Evidence boundary:
+  - Official guidance supplies problem-specific validity and failure signals, not a numerical abstract scoring table.
+  - C023 and C132 supply candidate route and writing evidence; neither paper is uniformly positive or a judging standard.
+  - OCR is navigation support. Formulae, exact values and code are not treated as reproduced results.
+  - Team connector and paragraph-opening preferences are an explicit style profile, not an official rule.
+  - Independent human blind review remains required before upgrading正文 strategies to `stable_reference`.
+- Verification:
+  - OCR completed for 54 official lecture slides, 122 C023 pages and 65 C132 pages using the existing `paddleocr-local` environment; no dependency installation or lower-quality fallback was used;
+  - source-eligibility audits pass for C023 and C132 records;
+  - team-progressive/data-profile abstract fixture passes;
+  - conclusion-first fixture is detected;
+  - internal-process-language fixture fails under strict mode as intended;
+  - the existing APMCM 2026 B five-question abstract passes the team-progressive profile, with Q2 under the data profile;
+  - the existing Q2 paper-ready TeX passes the strict formal-language audit.
+  - prior MathType trials were re-audited: one whole-document trial produced zero OLE equations and residual TeX text, while other batch conversion attempts blocked or raised Visual Basic dialogs; verified OMML packages retain editable objects and semantic-source parity.
+- Human approval: user explicitly requested completion of unfinished learning and workflow optimization, then on 2026-08-28 explicitly confirmed that the body-writing strategy passes. The data-question body architecture is therefore active as a `human_accepted_team_baseline`; independent acceptance of each future question packet remains question-specific, and universal `stable_reference` status is not claimed.
+- Git commit: pending

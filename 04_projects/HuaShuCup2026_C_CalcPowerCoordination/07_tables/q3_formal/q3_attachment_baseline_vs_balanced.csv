@@ -1,0 +1,8 @@
+﻿MetricKey,Metric,AttachmentBaseline,BalancedPlan,AbsoluteChange,RelativeChange_pct,BaselineFeasibilityNote
+NetOperatingCost_CNY,净运行成本（CNY）,1801660137.8918867,-458566749.1650935,-2260226887.05698,-125.452455739053,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+PurchaseCarbon_tCO2,购电碳排（tCO2）,2045367.4752840465,0.0,-2045367.4752840465,-100.0,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+SumRegionalPositivePeak_MW,六区域峰值净购电功率之和（MW）,2021.2629000000002,0.0,-2021.2629000000002,-100.0,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+MaxRegionalPositivePeak_MW,六区域最大单区峰值净购电功率（MW）,497.0016,0.0,-497.0016,-100.0,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+SystemSynchronousNetPurchasePeak_MW,系统同时净购电峰值（MW）,1907.6381999999999,0.0,-1907.6381999999999,-100.0,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+SumRegionalNetPurchaseVariation_MWh,六区域净购电总波动（MWh）,406169.7711,111.64654474320565,-406058.1245552568,-99.9725123451603,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解
+RenewableUtilization,新能源利用率,0.3286225213082708,0.6949619329661947,0.3663394116579239,111.47726887356939,原始运行对照；RegionD--F终端SOC低于InitialSOC，不属于本问统一约束下的可行解

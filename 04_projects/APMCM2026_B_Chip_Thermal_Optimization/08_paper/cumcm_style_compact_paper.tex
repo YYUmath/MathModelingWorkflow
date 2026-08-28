@@ -1,0 +1,754 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.60cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0em}
+\setlength{\parskip}{0.08em}
+\linespread{1.25}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=footnotesize,labelsep=quad}
+\setlist{nosep,leftmargin=2.6em}
+\graphicspath{{../06_figures/}{04_projects/APMCM2026_B_Chip_Thermal_Optimization/06_figures/}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Rey}{\mathrm{Re}}
+\newcommand{\Pran}{\mathrm{Pr}}
+\newcommand{\Rth}{R_{\mathrm{th}}}
+\newcommand{\Dp}{\Delta p}
+\newcommand{\NRMSE}{\mathrm{NRMSE}}
+
+\ctexset{
+  section = {format = \large\bfseries\centering},
+  subsection = {format = \normalsize\bfseries},
+  subsubsection = {format = \normalsize\bfseries}
+}
+\titlespacing*{\section}{0pt}{1.2ex plus .2ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus .2ex}{0.35ex}
+\titlespacing*{\subsubsection}{0pt}{0.6ex plus .2ex}{0.25ex}
+
+\begin{document}
+
+\begin{center}
+{\heiti\zihao{2} 高性能芯片热管理系统的优化问题}
+\end{center}
+
+\begin{abstract}
+本文研究高性能芯片歧管式微通道热管理系统的结构优化问题，围绕针肋宽度比、歧管深高比和针肋排数三个结构参数，建立“机理解释--数据代理--多目标优化--偏好鲁棒--扰动稳定性”的求解链，以在热阻、压降和温度非均匀性之间取得可解释折中。
+
+针对问题一，本文由质量守恒、能量守恒、流动阻力和分区热阻构建闭合降阶主模型，将三个结构参数嵌入换热面积、等效水力直径、分配层阻力和支路流量均匀性等中间物理量，再由热阻网络、压降方程和温度离散度计算三项指标。结果表明，针肋宽度比和排数体现换热强化与流动阻力增加的竞争，歧管深高比主要影响支路流量分配，针肋排数应作为整数变量处理。
+
+针对问题二，本文先对附件数据进行分布、趋势和交互效应可视化分析，再比较多类代理模型，选取三次岭响应面刻画三项性能指标，并用重复交叉检验和整数层分层检验评估预测效果。在严格分层检验下，热阻、压降和温度非均匀性的归一化均方根误差约为 6.73\%、3.68\% 和 6.95\%，可支持给定设计域内的结构搜索。
+
+针对问题三，本文建立含两个连续变量和一个整数变量的混合变量三目标优化模型，筛选 Pareto 前沿并以归一化理想点距离选择综合方案。综合最优结构为针肋宽度比 0.2175、歧管深高比 4.5、针肋排数 5，对应无量纲热阻 0.736848、无量纲压降 0.090311、温度非均匀性 0.779378。
+
+针对问题四，本文在权重单纯形内设置典型场景并遍历全权重空间，统计最优结构参数响应，并计算最大后悔值评价偏好未知下的代表方案。偏好鲁棒代表方案为针肋宽度比 0.225、歧管深高比 4.5、针肋排数 6，其优势是权重不确定下的折中，而非单一性能最优。
+
+针对问题五，本文将针肋宽度比和歧管深高比定义为有界连续扰动变量，将针肋排数作为整数偏差场景，并用问题一机理模型给出工况波动条件关系。当扰动半宽为 3\% 时，问题三方案与问题四方案的压降最坏退化率分别为 3.930\% 和 4.184\%，热阻和温度非均匀性的最坏退化均小于 0.43\%；排数偏离一个整数层级可使压降变化约 6.3\%--6.8\%。
+
+综合来看，固定综合偏好下建议采用问题三综合最优方案；应用偏好不确定且更重视热阻表现时，可参考问题四偏好鲁棒方案。工程实施中应重点控制歧管深高比和排数偏差，并在超出附件支持域的深高比和运行工况范围内补充仿真验证。
+
+\noindent\textbf{关键词：}芯片热管理；歧管式微通道；代理模型；多目标优化；权重鲁棒性；扰动稳定性
+\end{abstract}
+
+\section{问题重述与分析}
+
+高性能芯片持续运行会产生高热流密度，若热量不能及时传递至冷却介质，将导致最高温度升高、局部热点增强和可靠性下降。题目研究的歧管式微通道热管理系统通过改变针肋宽度比 $a$、歧管深高比 $b$ 和针肋排数 $n$，影响冷却液分配、局部换热和流动阻力，从而决定无量纲热阻 $R^*$、无量纲压降 $\Delta p^*$ 和温度非均匀性 $U^*$。
+
+本题的主要矛盾在于三项性能相互耦合：降低热阻通常需要强化局部换热，但可能增大压降；降低压降可能削弱冲刷换热；改善均温性还依赖支路流量分配和局部换热均衡。因此，本文采用“机理模型解释结构作用、代理模型实现快速计算、混合变量优化给出综合方案、权重空间分析偏好变化、扰动分析检验稳定性”的建模链。
+
+\section{模型假设与符号}
+
+为保证模型可计算并与附件数据边界一致，作如下假设：冷却液为稳态、不可压缩单相流体，固定工况下物性参数视为常数；芯片热源在问题一至问题四中按附件给定工况处理；$a,b$ 为连续结构变量，$n$ 为整数结构变量；代理模型仅在附件支持域内使用，不作设计域外推；三项性能指标均为越小越优；问题五中的制造误差只表示透明的小范围扰动场景，不等同于真实加工公差概率分布。
+
+\begin{table}[H]
+\centering
+\caption{主要符号及含义}
+\begin{tabularx}{0.90\linewidth}{cXc}
+\toprule
+符号 & 含义 & 说明\\
+\midrule
+$a$ & 针肋宽度比 & 连续结构变量\\
+$b$ & 歧管深高比 & 连续结构变量\\
+$n$ & 针肋排数 & 整数结构变量\\
+$R^*$ & 无量纲热阻 & 越小越优\\
+$\Delta p^*$ & 无量纲压降 & 越小越优\\
+$U^*$ & 无量纲温度非均匀性 & 越小越优\\
+$\bm x$ & 结构设计向量 & $\bm x=(a,b,n)^{\mathsf T}$\\
+$\widehat{\bm y}$ & 代理模型预测性能向量 & 问题二输出\\
+$\bm w$ & 三指标权重向量 & $w_R+w_P+w_U=1$\\
+$\rho$ & 连续结构扰动半宽 & 问题五使用\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{模型的建立与求解}
+
+\subsection{问题一：结构参数--性能指标闭合降阶物理模型}
+
+问题一的任务是建立关键结构参数与三项性能指标之间的数学关系。将结构参数记为
+\[
+\bm{x}=(a,b,n)^{\mathsf T},\qquad n\in\mathbb Z_{\ge 0},
+\]
+将性能向量记为 $\bm Y=(R^*,\Delta p^*,U^*)^{\mathsf T}$，所构建的主模型为
+\begin{equation}
+\boxed{\bm{Y}=\mathcal F(a,b,n;\bm{\theta})}.
+\label{eq:q1-main}
+\end{equation}
+其中 $\bm\theta$ 包括固定几何尺寸、冷却液物性、热负荷和需标定的关联式系数。模型计算链为
+\begin{equation}
+\boxed{
+\bm{x}
+\xrightarrow{\mathcal G}
+\bm{g}
+\xrightarrow{\mathcal H}
+\bm{q},\,\Delta p
+\xrightarrow{\mathcal T}
+\bm{T}_s,\,\Delta p
+\xrightarrow{\mathcal P}
+\bm{Y}},
+\label{eq:q1-chain}
+\end{equation}
+其中 $\mathcal G$、$\mathcal H$、$\mathcal T$、$\mathcal P$ 分别表示等效几何、流动网络、传热网络和性能指标子模型，它们共同组成闭合降阶主模型。
+
+结构参数首先进入几何量：
+\begin{equation}
+d_p=aw_c,\qquad H_m=bH_c,\qquad N_p=mn,
+\label{eq:q1-geo1}
+\end{equation}
+\begin{equation}
+\varepsilon(a,n)=1-C_vna^2,\quad
+A_f(a,n)=A_{f,0}\varepsilon(a,n),\quad
+A_{\mathrm{ht}}(a,n)=A_{\mathrm{base}}+4mnaw_cH_p.
+\label{eq:q1-geo2}
+\end{equation}
+针肋区等效水力直径和歧管截面积写为
+\begin{equation}
+D_{h,p}(a,n)=
+\frac{4H_p[L_pW_p-mn(aw_c)^2]}
+{A_{w,0}+4mnaw_cH_p},\qquad
+A_m(b)=W_mH_cb.
+\label{eq:q1-geo3}
+\end{equation}
+
+流动网络中，第 $i$ 条等效支路满足
+\begin{equation}
+p_i^{\mathrm{s}}-p_i^{\mathrm{r}}
+=\left[
+f_p(\Rey_i)\frac{L_p}{D_{h,p}(a,n)}
++mnK_p(a,\Rey_i)
+\right]\frac{\rho u_i^2}{2},
+\quad
+u_i=\frac{q_i}{A_f(a,n)}.
+\label{eq:q1-flow}
+\end{equation}
+歧管内压降由 Darcy--Weisbach 关系和质量守恒确定：
+\begin{equation}
+\sum_{i=1}^{M}q_i=Q_v,\qquad
+(\bm q,\Delta p)=\mathcal H(\mathcal G(a,b,n);\bm\theta_f).
+\label{eq:q1-hydraulic}
+\end{equation}
+该式说明 $b$ 不仅影响歧管流动阻力，还通过支路流量分配影响后续换热和均温性。
+
+传热网络中，由局部流量得到
+\begin{equation}
+h_i(a,n,q_i)=\frac{k_f Nu_i}{D_{h,p}(a,n)},\qquad
+R_i=R_{\mathrm{cond},i}+R_{\mathrm{spread},i}
++\frac{1}{\eta_fh_iA_{\mathrm{ht},i}(a,n)}.
+\label{eq:q1-thermal}
+\end{equation}
+第 $i$ 个分区表面温度为
+\begin{equation}
+T_{s,i}=T_{\mathrm{in}}+\frac{P_i}{2\rho c_pq_i}+P_iR_i(a,n,q_i).
+\label{eq:q1-temp}
+\end{equation}
+最后由
+\begin{equation}
+R^*=\frac{\max_iT_{s,i}-T_{\mathrm{in}}}{P R_0},\quad
+\Delta p^*=\frac{\Delta p}{\Delta p_0},\quad
+U^*=\frac{\sqrt{M^{-1}\sum_{i=1}^{M}(T_{s,i}-\overline T_s)^2}}{U_0}
+\label{eq:q1-index}
+\end{equation}
+得到三项性能指标。
+
+\begin{table}[H]
+\centering
+\caption{三个结构参数对性能指标的机理影响}
+\begin{tabularx}{0.96\linewidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+参数 & 热阻影响 & 压降影响 & 均温性影响\\
+\midrule
+$a$ & 增大换热面积并增强扰动，但过大时阻塞流道 & 通常升高 & 存在局部最优区间\\
+$b$ & 通过流量分配间接影响 & 在附件域内明显降低 & 附件数据多在 $b\approx3.5$ 附近较优\\
+$n$ & 增加换热面积，通常降低热阻 & 增加局部阻力 & 非单调，必须按整数层比较\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+因此，问题一得到的是以 $(a,b,n)$ 为输入、以三项性能为输出的闭合数学模型。它解释了后续代理模型和优化结果的物理方向，也给出了两个关键边界：其一，$n$ 是整数变量，不能连续化后再取整；其二，$b$ 的均温效果具有最优区间，不能外推为越大越好。
+
+\subsection{问题二：结构--性能代理模型}
+
+问题二需要将附件 2 的离散样本转化为后续优化可反复调用的性能评价器：
+\begin{equation}
+\widehat{\bm y}(a,b,n)=
+\left(
+\widehat R^*,\widehat{\Delta p}^{\,*},\widehat U^*
+\right)^{\mathsf T}.
+\label{eq:q2-target}
+\end{equation}
+附件中有针肋样本构成完整析因设计：
+\[
+a\in\{0.10,0.15,0.20,0.30\},\quad
+b\in\{3.0,3.5,4.0,4.5\},\quad
+n\in\{2,4,6,8,10\}.
+\]
+无针肋样本与有针肋样本存在拓扑突变，因此仅作为基线，不参与有针肋连续代理拟合。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{q2_modeling_route_cn.png}
+\caption{问题二建模与结果传递路线}
+\label{fig:q2-route-compact}
+\end{figure}
+
+图 \ref{fig:q2-route-compact} 给出本问的数据处理顺序：先识别附件样本的分布特征与交互关系，再比较候选代理模型，最后把通过预测检验的结构--性能映射传递给问题三。这样处理可以避免预先指定某一算法，也能防止把仅适用于原始样本点的拟合结果误用于连续结构搜索。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{q2_spearman_correlation_heatmap_cn.png}
+\caption{结构参数与性能指标的 Spearman 秩相关热力图}
+\label{fig:q2-corr-compact}
+\end{figure}
+
+图 \ref{fig:q2-corr-compact} 表明，三个结构参数之间因完整析因设计而近似独立，后续参数--性能关系不是由输入共线性造成。热阻与压降呈较强负相关，说明降低热阻通常伴随压降上升，是三目标优化中的主要冲突；压降与温度非均匀性呈一定同向变化，但秩相关只能描述总体单调趋势，不能替代交互和曲率建模。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q2_parameter_group_boxplots_cn.png}
+\caption{不同结构参数水平下三项性能指标的分布}
+\label{fig:q2-boxplots-compact}
+\end{figure}
+
+图 \ref{fig:q2-boxplots-compact} 显示，针肋宽度比会同时改变热阻和压降分布，体现换热增强与流动阻塞的竞争；歧管深高比增大时压降分布整体下移，但热阻和温度非均匀性并非严格单调；针肋排数增加时热阻总体下降而压降上升，温度非均匀性呈明显层间非单调变化。因此，代理模型不能只描述单参数主效应，还必须包含曲率与交互项。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q2_data_main_effects_cn.png}
+\caption{针肋排数层上的三项性能均值及离散程度}
+\label{fig:q2-main-effect-compact}
+\end{figure}
+
+图 \ref{fig:q2-main-effect-compact} 进一步说明排数层的规律：随着 $n$ 增大，热阻均值总体下降而压降持续上升，温度非均匀性在 $n=4$ 附近较低并随后回升。这一现象与问题一的机理判断一致，即排数同时改变换热面积、局部阻力和流量分配，不能把 $n$ 当作连续变量平滑处理。
+
+对任一性能指标 $y_k$，采用标准化输入 $\bm z=(z_a,z_b,z_n)^{\mathsf T}$ 并构建三次岭响应面：
+\begin{equation}
+\widehat y_k^{(3)}(\bm z)
+=\sum_{|\bm\alpha|\le3}\beta_{k,\bm\alpha}\bm z^{\bm\alpha},
+\label{eq:q2-poly3}
+\end{equation}
+\begin{equation}
+\widehat{\bm\beta}_k
+=\arg\min_{\bm\beta}
+\left\|\bm y_k-\bm\Phi_3\bm\beta\right\|_2^2
++\lambda\left\|\bm\beta_{-0}\right\|_2^2,\qquad
+\lambda=10^{-4}.
+\label{eq:q2-ridge}
+\end{equation}
+最终映射写成
+\begin{equation}
+\boxed{
+\widehat{\bm y}(a,b,n)
+=\bm B^{\mathsf T}\bm\phi_3
+\left(
+\frac{a-\mu_a}{s_a},
+\frac{b-\mu_b}{s_b},
+\frac{n-\mu_n}{s_n}
+\right).}
+\label{eq:q2-final}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q2_key_interaction_surfaces_cn.png}
+\caption{三项性能指标最强双参数交互的响应面}
+\label{fig:q2-interaction-compact}
+\end{figure}
+
+图 \ref{fig:q2-interaction-compact} 表明，热阻和压降的最强交互均为 $a\times n$，对应强度分别为 0.0347 和 0.0474；温度非均匀性的最强交互为 $a\times b$，强度为 0.0348。特别是压降的 $a\times n$ 交互显著，说明宽针肋与多排针肋会协同放大流动阻塞，后续优化不能逐项拼接单参数最优值。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{q2_interaction_strength_cn.png}
+\caption{三项性能指标的双参数交互强度排序}
+\label{fig:q2-interaction-strength-compact}
+\end{figure}
+
+图 \ref{fig:q2-interaction-strength-compact} 的作用是从量化角度解释为什么需要含交互项的代理模型：若只使用单参数响应曲线，压降中的 $a\times n$ 协同阻塞和温度非均匀性中的 $a\times b$ 配合效应都会被削弱，从而影响问题三和问题四的结构选择。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q2_single_parameter_tradeoffs_cn.png}
+\caption{参考结构处单参数变化引起的三项性能权衡}
+\label{fig:q2-slices-compact}
+\end{figure}
+
+图 \ref{fig:q2-slices-compact} 给出了参考结构 $(a,b,n)=(0.20,3.75,6)$ 附近的切片规律。增大 $a$ 可先降低热阻和温度非均匀性，但压降持续上升；当 $a$ 超过约 $0.22$--$0.24$ 后，换热收益开始被阻塞损失抵消。增大 $b$ 对降低压降最明显，但热阻与温度非均匀性具有局部非单调变化，说明其主要通过流量分配间接影响换热，不能外推为“歧管越深越好”。排数增加则形成最直接的热阻--压降冲突。
+
+\begin{table}[H]
+\centering
+\caption{三类代表性代理模型的综合选择得分}
+\begin{tabular}{lccc}
+\toprule
+性能指标 & 二次响应面 & 三次岭响应面 & 最优 RBF 对照\\
+\midrule
+无量纲热阻 & $0.227542$ & $\bm{1.70\times10^{-5}}$ & $0.155115$\\
+无量纲压降 & $0.064711$ & $\bm{0.013403}$ & $0.022433$\\
+无量纲温度非均匀性 & $0.382283$ & $\bm{0.011535}$ & $0.129039$\\
+\bottomrule
+\end{tabular}
+\label{tab:q2-model-comparison-compact}
+\end{table}
+
+表 \ref{tab:q2-model-comparison-compact} 表明，二次响应面难以描述热阻和温度非均匀性的高阶变化；RBF 能改善局部拟合，但在重复交叉验证与留排数层验证的综合准则下仍不如三次岭响应面。因此本文选取三次岭响应面作为统一主代理，并把 RBF 差异作为后续风险修正的模型不确定性来源。
+
+\begin{table}[H]
+\centering
+\caption{三次岭响应面的拟合效果与分层预测误差}
+\begin{tabular}{lccc}
+\toprule
+指标 & 训练 $R^2$ & 随机交叉验证 NRMSE & 严格分层 NRMSE\\
+\midrule
+$R^*$ & 0.9996 & 0.0105 & 0.0673\\
+$\Delta p^*$ & 0.9999 & 0.0068 & 0.0368\\
+$U^*$ & 0.9983 & 0.0154 & 0.0695\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+严格分层检验误差高于随机交叉验证，说明千分数级误差只能解释为规则网格内部插值精度；当用于奇数排数或边界附近结构预测时，应按百分数级分层误差理解其风险。综合显式形式、交互解释和预测稳定性，本文采用三次岭响应面作为问题三和问题四的统一主代理。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{q2_prediction_hierarchy_cn.png}
+\caption{代理模型在不同检验强度下的预测误差阶梯}
+\label{fig:q2-prediction-compact}
+\end{figure}
+
+图 \ref{fig:q2-prediction-compact} 将训练拟合、随机交叉验证、留排数层验证和完整参数层留出四级检验放在同一尺度下比较。完整参数层留出的误差显著高于随机交叉验证，说明本文采用的预测效果评价较为保守，也解释了后续为什么要对奇数排数和边界结构保留验证风险。
+
+\subsection{问题三：混合变量多目标优化}
+
+问题三在问题二代理模型基础上，同时最小化三项性能指标。决策变量为
+\[
+\bm x=(a,b,n)^{\mathsf T},\qquad
+0.10\le a\le0.30,\quad 3.0\le b\le4.5,\quad n\in\{2,3,\ldots,10\}.
+\]
+考虑代理模型形式不确定性和奇数排数预测风险，引入风险修正目标 $\widetilde{\bm y}(\bm x)$，建立三目标模型：
+\begin{equation}
+\begin{aligned}
+\min_{\bm x}\quad&
+\left(\widetilde R^*(\bm x),
+\widetilde{\Delta p}^{\,*}(\bm x),
+\widetilde U^*(\bm x)\right),\\
+\mathrm{s.t.}\quad&
+0.10\le a\le0.30,\quad
+3.0\le b\le4.5,\quad
+n\in\{2,3,\ldots,10\}.
+\end{aligned}
+\label{eq:q3-model-compact}
+\end{equation}
+该模型含两个连续变量和一个整数变量，不能把 $n$ 连续化后简单取整。本文按整数层搜索 Pareto 前沿，再对三项指标进行极差归一化，并用理想点距离
+\begin{equation}
+D(\bm x)=
+\left[
+\bar R(\bm x)^2+\bar P(\bm x)^2+\bar U(\bm x)^2
+\right]^{1/2}
+\label{eq:q3-distance-compact}
+\end{equation}
+选择固定综合偏好下的代表方案。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q3_pareto_tradeoff_cn.png}
+\caption{风险修正 Pareto 解集与代表方案三目标权衡}
+\label{fig:q3-pareto-compact}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{问题三综合最优方案与已观测层备选}
+\begin{tabular}{lccccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$ & $D$\\
+\midrule
+综合最优 & 0.2175 & 4.5000 & 5 & 0.736848 & 0.090311 & 0.779378 & 0.46473\\
+已观测层备选 & 0.2150 & 4.5000 & 4 & 0.741336 & 0.084229 & 0.772172 & 0.52897\\
+\bottomrule
+\end{tabular}
+\label{tab:q3-selected-compact}
+\end{table}
+
+表 \ref{tab:q3-selected-compact} 显示，综合最优结构为 $a=0.2175,b=4.5,n=5$。相较已观测层备选，热阻降低约 0.605\%，理想点距离降低约 12.141\%；代价是压降增加约 7.219\%、温度非均匀性增加约 0.933\%。由于该方案位于奇数排数层，正式制造前仍需补充高保真仿真或实验验证。另需强调，$b=4.5$ 只表示在附件允许域和当前综合准则下取上界，不能外推为继续增大深高比仍更优。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{q3_integer_layer_contribution_cn.png}
+\caption{不同整数排数层对 Pareto 权衡边界的贡献}
+\label{fig:q3-layers-compact}
+\end{figure}
+
+图 \ref{fig:q3-layers-compact} 表明，不同排数层分别占据权衡边界的不同区域。$n=4$ 更偏向低压降和低温度非均匀性，$n=10$ 更偏向低热阻；$n=5$ 的理想点距离最低，因而成为三项指标等关注条件下的综合最优排数。该结果再次说明针肋排数必须在整数域逐层比较。
+
+\begin{table}[H]
+\centering
+\caption{综合最优方案的网格加密结果}
+\begin{tabular}{ccccc}
+\toprule
+候选数量 & $a$ & $b$ & $n$ & 理想点距离 $D$\\
+\midrule
+$3213$ & $0.2200$ & $4.5000$ & $5$ & $0.46160$\\
+$6975$ & $0.2200$ & $4.5000$ & $5$ & $0.46318$\\
+$12177$ & $0.2200$ & $4.5000$ & $5$ & $0.46569$\\
+$47385$ & $0.2175$ & $4.5000$ & $5$ & $0.46473$\\
+\bottomrule
+\end{tabular}
+\label{tab:q3-convergence-compact}
+\end{table}
+
+表 \ref{tab:q3-convergence-compact} 显示，连续网格加密后综合最优排数始终为 $n=5$，歧管深高比始终位于给定域上界，针肋宽度比仅有小幅移动。因此，整数层和主要结构位置具有稳定性，但连续参数的小数位不应被解释为唯一精确真值。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{q3_risk_sensitivity_cn.png}
+\caption{风险参数变化下综合最优排数}
+\label{fig:q3-risk-compact}
+\end{figure}
+
+在模型差异权重和奇数层风险参数的 20 组组合下，综合最优排数均保持为 $n=5$；对应 $a$ 位于 $0.2075$--$0.2250$，$b$ 均为 $4.5$。这说明综合最优的整数排数对风险参数设定不敏感，但边界深高比仍需在工程上补充仿真验证。
+
+\subsection{问题四：应用场景权重敏感性与偏好鲁棒设计}
+
+问题四研究不同应用场景下三项指标关注重点的变化如何影响最优结构。设权重向量
+\begin{equation}
+\bm w=(w_R,w_P,w_U),\qquad
+w_R+w_P+w_U=1,\quad w_R,w_P,w_U\ge0.
+\label{eq:q4-weight}
+\end{equation}
+对问题三得到的风险修正 Pareto 候选集 $\mathcal P$，先对三项指标归一化，再定义加权损失
+\begin{equation}
+L(\bm x;\bm w)=
+w_R\bar R(\bm x)+w_P\bar P(\bm x)+w_U\bar U(\bm x).
+\label{eq:q4-loss}
+\end{equation}
+给定权重时，场景最优方案为 $\bm x^*(\bm w)=\arg\min_{\bm x\in\mathcal P}L(\bm x;\bm w)$。当偏好未知时，采用最大后悔值
+\begin{equation}
+\Gamma(\bm x)=
+\max_{\bm w\in\mathcal W}
+\left[
+L(\bm x;\bm w)-L(\bm x^*(\bm w);\bm w)
+\right]
+\label{eq:q4-regret}
+\end{equation}
+并选择 $\arg\min_{\bm x\in\mathcal P}\Gamma(\bm x)$ 作为偏好鲁棒方案。
+
+\begin{table}[H]
+\centering
+\caption{代表性应用场景下的最优结构参数与性能}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+应用场景 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$\\
+\midrule
+综合均衡 & 0.2150 & 4.5000 & 4 & 0.741336 & 0.084230 & 0.772170\\
+散热能力优先 & 0.2200 & 4.5000 & 5 & 0.736721 & 0.090684 & 0.779253\\
+泵功约束优先 & 0.2075 & 4.5000 & 4 & 0.741691 & 0.083639 & 0.772937\\
+均温可靠性优先 & 0.2175 & 4.5000 & 4 & 0.741251 & 0.084456 & 0.772001\\
+散热--均温并重 & 0.2250 & 3.4219 & 4 & 0.736487 & 0.111704 & 0.772676\\
+低泵功--均温并重 & 0.2150 & 4.5000 & 3 & 0.748697 & 0.079450 & 0.771167\\
+\bottomrule
+\end{tabular}
+\label{tab:q4-scenario-results-compact}
+\end{table}
+
+表 \ref{tab:q4-scenario-results-compact} 表明，散热能力优先时，模型提高针肋宽度比并增加排数，以扩大固液换热面积和增强局部扰动；泵功约束优先时，模型减小针肋宽度比并保持较大歧管深高比，以降低流动阻塞；散热--均温并重时，$b$ 反而降至 3.4219，说明温度非均匀性并不总是随深高比增大而改善。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q4_application_scenario_weight_effects_cn.png}
+\caption{应用场景权重变化下的结构参数响应}
+\label{fig:q4-application-compact}
+\end{figure}
+
+图 \ref{fig:q4-application-compact} 将代表性场景下的参数迁移可视化。图中需要关注的是 $a,b,n$ 的组合方向：散热类偏好对应较大的 $a$ 和较多的 $n$，压降类偏好对应较小的 $a$ 和较大的 $b$，均温类偏好则在中低排数下调整 $a$ 与 $b$。这正对应题目所要求的“指标权重变化对最优设计方案的影响”。
+
+\begin{table}[H]
+\centering
+\caption{不同应用偏好区域下的结构参数响应}
+\begin{tabular}{lccc}
+\toprule
+权重区域 & $a$ 均值（范围） & $b$ 均值（范围） & $n$ 均值（范围）\\
+\midrule
+热阻主导 & 0.2190（0.2000--0.2250） & 3.600（3.000--4.500） & 7.55（4--10）\\
+压降主导 & 0.2106（0.2000--0.2250） & 4.500（4.500--4.500） & 3.35（2--5）\\
+均温主导 & 0.2199（0.2000--0.2250） & 4.278（3.000--4.500） & 3.71（3--6）\\
+无单项主导 & 0.2153（0.2000--0.2250） & 4.434（3.000--4.500） & 4.02（2--10）\\
+\bottomrule
+\end{tabular}
+\label{tab:q4-region-compact}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q4_weight_space_regions_cn.png}
+\caption{全权重空间中的最优结构参数分布}
+\label{fig:q4-weight-space-compact}
+\end{figure}
+
+表 \ref{tab:q4-region-compact} 和图 \ref{fig:q4-weight-space-compact} 说明，场景权重变化不是只改变排数标签，而是引起三维结构参数组合共同迁移：热阻偏好主要推动 $a$ 和 $n$ 增大，同时允许 $b$ 回落至中等深高比；压降偏好推动 $a$ 和 $n$ 减小，并保持较大 $b$；均温偏好主要依靠中低排数下 $a$ 与 $b$ 的配合改善温度分布。
+
+\begin{table}[H]
+\centering
+\caption{Q3 代表方案与 Q4 偏好鲁棒方案比较}
+\begin{tabular}{lccccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$ & 最大后悔\\
+\midrule
+Q3 综合最优 & 0.2175 & 4.5 & 5 & 0.736848 & 0.090311 & 0.779378 & 0.40395\\
+Q4 偏好鲁棒 & 0.2250 & 4.5 & 6 & 0.734326 & 0.098011 & 0.790191 & 0.345522\\
+\bottomrule
+\end{tabular}
+\label{tab:q4-designs-compact}
+\end{table}
+
+Q4 偏好鲁棒方案为 $(a,b,n)=(0.2250,4.5,6)$，最大后悔为 0.345522，较 Q3 综合最优降低 14.46\%。但其偏好鲁棒性并非无代价：相对于 Q3 综合最优，热阻降低约 0.34\%，压降增加约 8.53\%，温度非均匀性增加约 1.39\%。因此，当应用场景已明确时应优先采用场景权重最优方案；只有偏好难以确定时，才使用最小最大后悔方案作为防御性折中推荐。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{q4_regret_comparison_cn.png}
+\caption{代表方案后悔值比较及最大后悔最小的邻域候选}
+\label{fig:q4-regret-compact}
+\end{figure}
+
+图 \ref{fig:q4-regret-compact} 显示，Q4 方案并不是某个单一权重下最优，而是在权重空间中控制最不利情形下的相对损失。将权重网格从 11 级加密到 101 级时，该方案始终保持为 $a=0.2250,b=4.5,n=6$，最大后悔稳定为 0.345522，说明该推荐对权重离散分辨率不敏感。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{q4_weight_convergence_cn.png}
+\caption{权重网格加密下的偏好鲁棒方案收敛}
+\label{fig:q4-convergence-compact}
+\end{figure}
+
+图 \ref{fig:q4-convergence-compact} 从数值角度验证了权重空间分析的稳定性。随着权重网格逐步加密，最小最大后悔方案没有发生跳变，说明偏好鲁棒推荐不是由某一粗网格偶然产生。
+
+\subsection{问题五：关键参数小范围扰动敏感性与稳定性分析}
+
+问题五评价已有代表方案在加工误差和工况波动下的稳定性。连续结构参数采用有界扰动集合
+\begin{equation}
+\mathcal U_\rho(\bm x_0)=
+\left\{(a,b,n_0):
+|a-a_0|\le \rho a_0,\ |b-b_0|\le \rho b_0,\ (a,b)\in\mathcal D_{\mathrm{Q2}}
+\right\},
+\label{eq:q5-set}
+\end{equation}
+针肋排数作为整数偏差场景
+\begin{equation}
+n\in\{n_0-1,n_0,n_0+1\}.
+\label{eq:q5-row}
+\end{equation}
+运行工况波动由于缺少多工况附件样本，只沿用问题一机理模型给出条件关系，不报告缺乏证据支持的具体百分比。
+
+对任一指标 $y_k$，定义最坏退化率
+\begin{equation}
+W_k(\bm x_0,\rho)=
+\max_{\bm x\in\mathcal U_\rho(\bm x_0)}
+\frac{[y_k(\bm x)-y_k(\bm x_0)]_+}{y_k(\bm x_0)}\times100\%.
+\label{eq:q5-worst}
+\end{equation}
+该指标逐项报告三项性能，不再设置主观权重或人为可靠性阈值。
+
+\begin{table}[H]
+\centering
+\caption{问题五待评价的代表方案}
+\begin{tabular}{lcccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$\\
+\midrule
+Q3 综合最优 & 0.2175 & 4.5 & 5 & 0.736848 & 0.090311 & 0.779378\\
+Q4 偏好鲁棒 & 0.2250 & 4.5 & 6 & 0.734326 & 0.098011 & 0.790191\\
+\bottomrule
+\end{tabular}
+\label{tab:q5-designs-compact}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{q5_sensitivity_matrix_final_cn.pdf}
+\caption{代表方案中结构参数对三项性能指标的归一化敏感度}
+\label{fig:q5-sensitivity-compact}
+\end{figure}
+
+图 \ref{fig:q5-sensitivity-compact} 显示，压降对结构参数扰动最敏感，且连续变量中歧管深高比 $b$ 的影响最强。Q3 方案中，$b$ 对压降的敏感度为 0.93，明显高于 $a$ 的 0.36；Q4 方案对应数值分别为 0.86 和 0.51。相比之下，热阻与温度非均匀性的局部敏感度均不超过 0.15。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{q5_worstcase_stability_final_cn.pdf}
+\caption{有界连续结构扰动下代表方案的最坏性能退化}
+\label{fig:q5-worst-compact}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{$\rho=3\%$ 时代表方案的最坏退化率}
+\begin{tabular}{lccc}
+\toprule
+方案 & $W_R$/\% & $W_{\Delta p}$/\% & $W_U$/\%\\
+\midrule
+Q3 综合最优 & 0.210 & 3.930 & 0.427\\
+Q4 偏好鲁棒 & 0.116 & 4.184 & 0.195\\
+\bottomrule
+\end{tabular}
+\label{tab:q5-rho3-compact}
+\end{table}
+
+由图 \ref{fig:q5-worst-compact} 和表 \ref{tab:q5-rho3-compact} 可知，连续结构扰动首先放大压降风险。在 $\rho=3\%$ 时，两种方案的热阻和温度非均匀性最坏退化均小于 0.43\%，但压降最坏退化分别为 3.930\% 和 4.184\%。Q3 方案具有更好的压降稳定性，Q4 方案具有更好的均温性稳定性。
+
+\begin{table}[H]
+\centering
+\caption{针肋排数偏离一个整数层级时的性能变化}
+\begin{tabular}{llccc}
+\toprule
+名义方案 & 排数场景 & $\Delta R^*$/\% & $\Delta(\Delta p^*)$/\% & $\Delta U^*$/\%\\
+\midrule
+Q3 综合最优 & $n_0-1$ & 0.609 & -6.734 & -0.925\\
+Q3 综合最优 & $n_0+1$ & -0.326 & 6.825 & 1.364\\
+Q4 偏好鲁棒 & $n_0-1$ & 0.343 & -6.331 & -1.390\\
+Q4 偏好鲁棒 & $n_0+1$ & -0.361 & 6.547 & 1.577\\
+\bottomrule
+\end{tabular}
+\label{tab:q5-row-compact}
+\end{table}
+
+排数偏离一个整数层级可使压降变化约 6.3\%--6.8\%，其影响高于 $\rho=3\%$ 连续尺寸扰动造成的压降退化。因此，针肋排数应作为独立的离散结构质量控制项，不能用连续尺寸公差替代。入口流量是运行工况中的主要权衡变量；入口温度与热源功率主要提高绝对温度和热点风险。由于缺少多工况样本，本文不对工况波动给出超出数据支持的精确预测。
+
+\begin{table}[H]
+\centering
+\caption{运行工况变化的条件性影响}
+\begin{tabularx}{0.96\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}
+>{\raggedright\arraybackslash}p{3.5cm}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X}
+\toprule
+工况变量 & 条件关系 & 主要影响 & 结论边界\\
+\midrule
+入口流量 $Q_v$ &
+$\partial\ln R_{\mathrm{th}}/\partial\ln Q_v<0$，$\partial\ln\Delta p/\partial\ln Q_v>0$ &
+流量增大通常降低热阻、提高压降；均温性取决于支路流量分配 &
+需补充多流量仿真确定变化幅度\\
+入口温度 $T_{\mathrm{in}}$ &
+$\partial T_{\max}/\partial T_{\mathrm{in}}\approx1$ &
+近似等量抬升绝对最高温度 &
+物性显著变化时需重新计算\\
+热源功率 $P$ &
+$T_{\max}-T_{\mathrm{in}}=P R_{\mathrm{th}}$ &
+近似同比例放大温升与热点风险 &
+只在线性传热近似下成立\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{综合结果与方案建议}
+
+为避免五个问题的结论相互割裂，表 \ref{tab:whole-flow-compact} 汇总全文的数据流和结果流。问题一提供机理关系，问题二把附件样本转化为代理评价器，问题三在固定综合偏好下给出最优设计，问题四说明应用场景权重变化如何改变结构选择，问题五检验代表方案在扰动下的稳定性。
+
+\begin{table}[H]
+\centering
+\caption{全题模型、输入输出与结果传递关系}
+\begin{tabularx}{0.96\linewidth}{c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+问题 & 输入 & 输出 & 后续用途\\
+\midrule
+问题一 & 结构参数、物性、热负荷 & 闭合降阶物理模型与参数影响规律 & 解释代理模型和扰动条件关系\\
+问题二 & 附件 2 有针肋样本 & 三次岭响应面代理模型与预测误差 & 为问题三至问题五提供快速评价器\\
+问题三 & 代理模型、设计域、风险修正 & Pareto 候选集与综合最优方案 & 作为固定综合偏好推荐方案\\
+问题四 & Pareto 候选集、权重空间 & 场景最优结构与偏好鲁棒方案 & 回答不同应用场景下的方案变化\\
+问题五 & Q3、Q4 代表方案与扰动集合 & 敏感性、最坏退化和工况条件关系 & 判断实施风险和控制重点\\
+\bottomrule
+\end{tabularx}
+\label{tab:whole-flow-compact}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{代表方案的适用场景与主要风险}
+\begin{tabularx}{0.96\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+方案 & 结构参数 & 适用条件 & 主要风险\\
+\midrule
+Q3 综合最优 &
+$(0.2175,4.5,5)$ &
+三项指标近似等关注，且允许对奇数排数层补充验证 &
+$n=5$ 属于附件未直接观测层；$b=4.5$ 位于边界\\
+Q3 已观测层备选 &
+$(0.2150,4.5,4)$ &
+更重视附件直接证据和较低压降、较低温度非均匀性 &
+热阻略高于 Q3 综合最优\\
+Q4 偏好鲁棒 &
+$(0.2250,4.5,6)$ &
+应用偏好难以确定，且希望降低最坏权重后悔 &
+压降和温度非均匀性高于 Q3 综合最优\\
+\bottomrule
+\end{tabularx}
+\label{tab:final-recommendation-compact}
+\end{table}
+
+综合表 \ref{tab:final-recommendation-compact} 可得：若比赛论文只需给出固定综合偏好下的结构推荐，应采用 Q3 综合最优方案；若工程上不希望依赖奇数排数跨层预测，可采用 Q3 已观测层备选；若实际应用场景尚未确定，且希望在多类权重下控制最坏相对损失，则采用 Q4 偏好鲁棒方案。无论采用哪一方案，都不能把 $b=4.5$ 解释为“歧管越深越好”，因为附件数据只支持给定设计域内的判断。
+
+\section{模型评价与推广}
+
+本文模型的优点在于形成了较完整的问题链：问题一给出机理解释，问题二提供可复现的代理评价器，问题三和问题四分别回答固定偏好与偏好不确定条件下的结构选择，问题五进一步检查结构扰动和工况变化带来的稳定性风险。该流程避免了只给出单个最优点而缺少机理解释、预测检验和鲁棒性边界的问题。
+
+模型局限也较明确：第一，附件数据设计域有限，多个代表方案位于 $b=4.5$ 边界，因此深高比继续增大时的物理表现不能由现有代理模型外推；第二，奇数排数和边界附近结构存在跨层预测不确定性；第三，运行工况波动缺少多流量、多入口温度和多热源强度样本，本文只能给出基于问题一的条件性机理关系。后续可补充边界外和奇数排数层的高保真仿真，并将入口流量、入口温度和热源强度纳入联合结构--工况代理模型。
+
+\begin{thebibliography}{9}
+\bibitem{hottrim} Hot-Trim: Thermal and Reliability Management for Commercial Multicore Processors Considering Workload Dependent Hot Spots.
+\bibitem{manifold3d} Integrated manifold microchannels and near-junction cooling for enhanced thermal management in 3D heterogeneous packaging technology.
+\bibitem{tsv} Design and intelligent optimization of TSV-based embedded microchannel heatsinks in 2.5D Packaging.
+\end{thebibliography}
+
+\appendix
+\section{附录：主要代码与结果文件}
+
+\begin{table}[H]
+\centering
+\caption{主要可复现文件}
+\small
+\begin{tabular}{ll}
+\toprule
+类别 & 文件\\
+\midrule
+代码 & run\_stage6\_8\_feasibility.py\\
+代码 & generate\_q5\_robustness\_evidence.py\\
+问题二结果 & q2\_fit\_prediction\_metrics.csv\\
+问题二结果 & q2\_interaction\_strength\_summary.csv\\
+问题三结果 & q3\_selected\_designs.csv\\
+问题三结果 & q3\_risk\_adjusted\_pareto.csv\\
+问题四结果 & q4\_weight\_regions.csv\\
+问题四结果 & q4\_representative\_designs.csv\\
+问题五结果 & q5\_final\_sensitivity\_indices.csv\\
+问题五结果 & q5\_final\_worstcase\_stability.csv\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

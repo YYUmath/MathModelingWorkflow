@@ -75,3 +75,11 @@ State one of:
 
 - `checklists/final_reproducibility_closure_checklist.md`
 - `checklists/result_reasonableness_and_rollback_checklist.md`
+- `../../../02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md` for optional external reference patterns in statistical reporting, citation verification, consistency review, and reviewer-style issue discovery.
+- `references/statistics_and_pre_review_localization.md`
+- `templates/pre_review_issue_action_tracker.md`
+
+Use those external patterns to expose omissions, inconsistent terminology,
+unfair comparisons, weak citations, or unsupported claims. The final judgment
+must still be grounded in the current problem, formal model, code outputs,
+official requirements, and this audit's dimensions.

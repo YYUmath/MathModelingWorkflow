@@ -5,10 +5,12 @@ Use this checklist before finalizing a Chinese mathematical modeling abstract.
 ## Whole-Paper Distillation
 
 - [ ] The abstract reflects the final paper, not an early solution plan.
-- [ ] The abstract uses the fixed structure: overall opening + one paragraph for each top-level question + optional final validation/conclusion paragraph.
+- [ ] The abstract uses the default competition surface: overall opening + one evidence-weighted paragraph for each top-level question + optional final validation/conclusion paragraph, unless the official template requires another form.
 - [ ] Paragraph count follows top-level questions; subquestions, branches, and scenarios remain inside their corresponding top-level question paragraph.
 - [ ] Each question paragraph states its target, model or method, solution process, and principal result.
-- [ ] Each question paragraph has excellent-paper rhythm: `首先/随后/最后/结果表明` or equivalent logical progression.
+- [ ] Each question paragraph has visible logical progression, but connector count and identical sentence rhythm are not treated as quality targets.
+- [ ] If the active profile is `team-progressive`, each question paragraph begins with its target, basis, inherited result, or mathematical object rather than a bare conclusion or headline number.
+- [ ] If the active profile is `team-progressive`, `首先—其次—再次/在此基础上—最后` (or the recorded project sequence) appears only where the paragraph contains those distinct reasoning jobs; this team preference is not described as an official scoring rule.
 - [ ] Each substantial question paragraph explains its modeling basis, model construction, solution logic, and result interpretation; it is not reduced to `model name + result`.
 - [ ] A question-level content packet was completed before drafting each substantive question paragraph.
 - [ ] Transition words expose real reasoning steps rather than connecting a flat algorithm list.
@@ -32,6 +34,11 @@ Use this checklist before finalizing a Chinese mathematical modeling abstract.
 - [ ] Evaluation paragraphs identify indicator construction, weighting/scoring logic, ranking procedure, and decision conclusion.
 - [ ] Mechanism or simulation paragraphs identify the mechanism/state relation, calculation or parameter process, scenario comparison, and resulting law.
 - [ ] Classification paragraphs identify the feature basis, classification/clustering logic, training or selection action, evaluation evidence, and category result.
+- [ ] Data-type paragraphs identify the real decision target, the data property that materially affects the route, the constructed relationship or mapping, the validation unit/split, the principal metric or uncertainty evidence, and the decision/downstream use when applicable.
+- [ ] For repeated observations, the abstract names the person/item/batch/time-series validation unit when row-wise validation would change credibility.
+- [ ] Missing values, unusual values, imbalance, repeated measures, time order, seasonality, grouping, or small-sample conditions are mentioned only when they change model validity; any fill/delete/repair operation is justified in the body.
+- [ ] A claim of selecting a better model is based on a common data split, constraint, and metric; the abstract reports the actual advantage rather than only saying several models were compared.
+- [ ] For data-to-optimization chains, the paragraph states why the learned mapping is reliable enough to serve as an objective, constraint, or evaluator.
 - [ ] Only the checklist row matching the question type is enforced; irrelevant model-type vocabulary is not inserted mechanically.
 
 ## Competition Style
@@ -42,6 +49,7 @@ Use this checklist before finalizing a Chinese mathematical modeling abstract.
 - [ ] The formal abstract avoids internal audit language such as `待核验`, `未复现`, `论文报告`, or `claim-evidence map`.
 - [ ] Keywords cover object, constraint, method, scenario, and decision target.
 - [ ] `scripts/audit_competition_abstract.py` has been run on the intended abstract section, and structural findings are resolved.
+- [ ] For a data-type paper, the audit was run with `--profile data`, and every profile warning was either repaired or explicitly resolved in the review record.
 
 ## External Source and Skill Use
 

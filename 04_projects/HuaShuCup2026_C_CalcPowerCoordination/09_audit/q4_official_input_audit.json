@@ -1,0 +1,47 @@
+{
+  "question": "Q4_joint_compute_storage_power",
+  "task_rows": 50000,
+  "regions": [
+    "RegionA",
+    "RegionB",
+    "RegionC",
+    "RegionD",
+    "RegionE",
+    "RegionF"
+  ],
+  "region_time_rows": 14442,
+  "time_range": [
+    0,
+    2406
+  ],
+  "task_type_counts": {
+    "RealTimeInference": 16724,
+    "BatchInference": 16717,
+    "AITraining": 16559
+  },
+  "realtime_tasks": 16724,
+  "realtime_feasible_destination_min": 1,
+  "realtime_feasible_destination_max": 3,
+  "terminal_crossing_tasks": 33300,
+  "q4_input_rule": "实际任务和实际逐时电力参数；不以Q1预测、Q2调度或Q3储能结果替代输入",
+  "joint_decisions": [
+    "任务执行区域",
+    "实时任务执行区域",
+    "弹性任务开工时段",
+    "储能充放电",
+    "购售电",
+    "新能源分配"
+  ],
+  "fixed_rules": [
+    "实时任务到达即开工并满足单向时延",
+    "任务连续不可抢占不可拆分",
+    "2406不安排任务",
+    "SOC(2406)>=InitialSOC",
+    "不建立线路潮流或网络带宽模型"
+  ],
+  "scenario_dimensions": [
+    "碳约束",
+    "电价机制",
+    "新能源波动"
+  ]
+}

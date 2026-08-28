@@ -1,0 +1,33 @@
+{
+  "project": "APMCM2026_B_Chip_Thermal_Optimization",
+  "question": "Q2",
+  "version": "v2",
+  "status": "paper_ready",
+  "human_accepted": false,
+  "supersedes": "../v1",
+  "current_best_model": {
+    "name": "unified cubic polynomial ridge surrogate",
+    "ridge_lambda": 0.0001,
+    "basis_terms": 20,
+    "selection_score": "repeated_5fold_cv_nrmse + 1.5 * internal_level_holdout_nrmse",
+    "random_seed": 20260613
+  },
+  "strict_internal_level_holdout_nrmse": {
+    "thermal_resistance": 0.0673,
+    "pressure_drop": 0.0368,
+    "temperature_nonuniformity": 0.0695
+  },
+  "paper_files": [
+    "02_paper/问题二_论文正文与建模算法补充说明.docx",
+    "02_paper/问题二_论文正文与建模算法补充说明.tex",
+    "02_paper/问题二_论文正文与建模算法补充说明.pdf",
+    "02_paper/摘要_模型算法成果明确稿.md"
+  ],
+  "canonical_figure_count": 6,
+  "word_formula_backend": "editable_omml",
+  "mathtype_backend_status": "rejected_after_failed_trial",
+  "latex_compile_status": "passed_twice",
+  "abstract_audit_status": "passed",
+  "acceptance_record": "00_manifest/human_acceptance.md"
+}
+

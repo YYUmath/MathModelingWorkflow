@@ -1,0 +1,78 @@
+{
+  "input_audit": {
+    "task_rows": 50000,
+    "task_id_unique": true,
+    "critical_missing_values": 0,
+    "regions": [
+      "RegionA",
+      "RegionB",
+      "RegionC",
+      "RegionD",
+      "RegionE",
+      "RegionF"
+    ],
+    "arrival_min": 0,
+    "arrival_max": 2399,
+    "task_type_counts": {
+      "RealTimeInference": 16724,
+      "BatchInference": 16717,
+      "AITraining": 16559
+    },
+    "delay_sensitivity_counts": {
+      "High": 16724,
+      "Medium": 16717,
+      "Low": 16559
+    },
+    "task_type_delay_sensitivity_mapping": {
+      "RealTimeInference": "High",
+      "BatchInference": "Medium",
+      "AITraining": "Low"
+    },
+    "execution_mode": "NonPreemptive",
+    "region_time_rows": 14442,
+    "q2_metric_rows": 14436,
+    "q2_metric_hours": [
+      0,
+      2405
+    ],
+    "official_q2_input_files": [
+      "GPU_information.xlsx",
+      "workload_trace.xlsx",
+      "network_latency.xlsx",
+      "region_time_data.xlsx",
+      "power_mapping.xlsx"
+    ]
+  },
+  "task_flexibility": {
+    "total_tasks": 50000,
+    "high_tasks": 16724,
+    "medium_tasks": 16717,
+    "low_tasks": 16559,
+    "mean_feasible_regions": 4.84684,
+    "no_remote_feasible_share": 0.00976
+  },
+  "baseline_total": {
+    "Region": "ALL",
+    "BaselineCost_CNY": 1801786872.6918871,
+    "BaselineCarbon_tCO2": 2045367.4752840467,
+    "AvailableRenewable_MWh": 11545068.360000001,
+    "UsedRenewable_MWh": 2209562.252182,
+    "RenewableCharge_MWh": 207941.6239,
+    "RenewableExport_MWh": 1374636.182358,
+    "Curtailment_MWh": 7752928.31106,
+    "GridPurchase_MWh": 4134366.123567,
+    "GridSell_MWh": 1374636.182358,
+    "MeanPrice_CNY_per_MWh": 584.5716409837701,
+    "MeanCarbonIntensity_tCO2_per_MWh": 0.49256327118276105,
+    "MeanRenewableCoveragePotential": 1.806419232482761,
+    "BaselineAITLoad_MWh": 738927.9853356668,
+    "NonAIITLoad_MWh": 4223898.005331,
+    "RenewableUtilization": 0.32846406276627704
+  },
+  "outputs": {
+    "task_detail": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\05_data_processed\\q2_data_audit\\q2_task_flexibility_detail.csv",
+    "task_summary": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_data_audit\\q2_task_flexibility_summary.csv",
+    "baseline_summary": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_data_audit\\q2_baseline_energy_recalculation.csv",
+    "signal_summary": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_data_audit\\q2_region_energy_signal_summary.csv"
+  }
+}

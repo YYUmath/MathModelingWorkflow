@@ -77,3 +77,14 @@ During a live competition:
 - Do not fabricate data, literature, standards, or citations.
 - Do not hide uncertainty; mark unverifiable information.
 - Do not let an excellent-paper pattern replace the current problem's requirements.
+
+## External reference support
+
+When authoritative literature, data, or citation work is needed, consult the
+task-to-capability mapping in
+`../../../02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md`.
+The latest Nature Skills source snapshot can inform search-query design,
+paper-reading records, citation traceability, and source verification, but the
+live-competition search boundary above remains controlling.
+
+- `references/literature_research_citation_localization.md`

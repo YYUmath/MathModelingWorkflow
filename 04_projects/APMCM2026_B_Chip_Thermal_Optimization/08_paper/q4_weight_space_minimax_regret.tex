@@ -1,0 +1,320 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{titleblue}{RGB}{31,78,121}
+\hypersetup{colorlinks=true,linkcolor=titleblue,urlcolor=titleblue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.18}
+\graphicspath{{../06_figures/}{04_projects/APMCM2026_B_Chip_Thermal_Optimization/06_figures/}}
+
+\title{\textcolor{titleblue}{问题四：应用场景权重敏感性与结构参数响应分析}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section{问题分析}
+
+问题四的核心不是重新给出一个固定权重下的综合最优解，而是研究应用场景改变后，三项性能指标的关注重点如何传导到结构参数选择上。也就是说，本问需要回答的不是“哪一个排数最好”，而是权重向热阻、压降或温度均匀性倾斜时，针肋宽度比 $a$、歧管深高比 $b$ 和针肋排数 $n$ 组成的结构方案如何整体迁移；当偏好权重无法预先确定时，再给出可作为工程备选的稳健折中方案。
+
+三项指标对应的工程含义不同。热阻 $R^*$ 反映芯片热量向冷却流体传递的总体难易程度，适用于高热流密度或算力释放受散热约束的场景；压降 $\Delta p^*$ 反映泵功和系统流动代价，适用于冷却系统能耗、压头或体积受限的场景；温度非均匀性 $U^*$ 反映芯片局部热点和温度梯度风险，适用于可靠性和局部热点控制要求更高的场景。因此，本问将应用场景偏好表示为三指标权重，并把场景最优映射
+\[
+\bm w \longmapsto x^*(\bm w)=(a^*(\bm w),b^*(\bm w),n^*(\bm w))
+\]
+作为主要分析对象。
+
+为保持与问题三的一致性，本文以问题三得到的 $1103$ 个风险修正 Pareto 候选为评价对象，记为 $\mathcal P$。权重只改变评价偏好，不改变候选集、代理模型、几何可行域和风险修正方式。候选 $x\in\mathcal P$ 的保守性能向量记为
+\[
+\bm g(x)=
+\left(
+\widetilde R^*(x),
+\widetilde{\Delta p}^{\,*}(x),
+\widetilde U^*(x)
+\right)^{\mathsf T},
+\]
+其中三项指标均为越小越优。
+
+\section{场景权重评价模型}
+
+\subsection{指标归一化}
+
+由于三项指标的数值范围不同，直接加权会使量纲和取值范围较大的指标主导评价结果。对每个指标 $k\in\{R,P,U\}$，在候选集 $\mathcal P$ 内进行极差归一化：
+\begin{equation}
+z_k(x)=
+\frac{g_k(x)-\min\limits_{x\in\mathcal P}g_k(x)}
+{\max\limits_{x\in\mathcal P}g_k(x)-\min\limits_{x\in\mathcal P}g_k(x)}.
+\label{eq:q4-normalization}
+\end{equation}
+归一化后 $z_k(x)\in[0,1]$，且仍保持越小越优。该步骤只在问题三筛出的风险修正 Pareto 候选集上进行，避免将已被多目标优化淘汰的候选重新纳入问题四比较。
+
+\subsection{应用场景权重}
+
+设三项指标权重为
+\begin{equation}
+\bm w=(w_R,w_P,w_U)^{\mathsf T},\qquad
+w_R,w_P,w_U\ge0,\qquad
+w_R+w_P+w_U=1.
+\label{eq:q4-simplex}
+\end{equation}
+给定场景权重 $\bm w$ 时，候选方案的加权损失为
+\begin{equation}
+J(x,\bm w)=w_R z_R(x)+w_P z_P(x)+w_U z_U(x),
+\label{eq:q4-weight-loss}
+\end{equation}
+对应场景下的最优方案为
+\begin{equation}
+x^*(\bm w)=\arg\min_{x\in\mathcal P} J(x,\bm w).
+\label{eq:q4-weight-optimum}
+\end{equation}
+
+为了使权重具有明确应用含义，本文设置表 \ref{tab:q4-scenario-weights} 中的代表性场景。这里的权重不是行业常数，而是用于刻画偏好变化的场景原型：既包括三指标均衡，也包括单指标主导和双指标并重。随后再通过全权重空间分析减少单点权重设定的主观性。
+
+\begin{table}[H]
+\centering
+\caption{代表性应用场景及权重设定}
+\label{tab:q4-scenario-weights}
+\small
+\begin{tabularx}{\textwidth}{lcccX}
+\toprule
+应用场景 & $w_R$ & $w_P$ & $w_U$ & 场景含义\\
+\midrule
+综合均衡 & 1/3 & 1/3 & 1/3 & 常规综合设计，三项性能同等关注\\
+散热能力优先 & 0.60 & 0.20 & 0.20 & 高热流密度或算力释放受散热约束，优先降低热阻\\
+泵功约束优先 & 0.20 & 0.60 & 0.20 & 泵功、能耗或系统压头受限，优先降低压降\\
+均温可靠性优先 & 0.20 & 0.20 & 0.60 & 热点可靠性和温度梯度受限，优先降低温度非均匀性\\
+散热--均温并重 & 0.45 & 0.10 & 0.45 & 热阻和热点控制均较重要，允许一定流动代价\\
+低泵功--均温并重 & 0.10 & 0.45 & 0.45 & 泵功受限，同时需要控制局部温度不均\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{权重区域与偏好鲁棒判据}
+
+代表性权重只能说明若干典型偏好点，不能完全代表全部应用场景。为此，本文进一步枚举权重单纯形
+\[
+\mathcal W=\{(w_R,w_P,w_U):w_R,w_P,w_U\ge0,\;w_R+w_P+w_U=1\},
+\]
+并将其划分为四类应用偏好区域：
+\begin{align}
+\mathcal W_R &= \{\bm w\in\mathcal W: w_R\ge0.5\},\\
+\mathcal W_P &= \{\bm w\in\mathcal W: w_P\ge0.5\},\\
+\mathcal W_U &= \{\bm w\in\mathcal W: w_U\ge0.5\},\\
+\mathcal W_0 &= \{\bm w\in\mathcal W: \max(w_R,w_P,w_U)<0.5\}.
+\end{align}
+其中 $\mathcal W_R,\mathcal W_P,\mathcal W_U$ 分别表示热阻主导、压降主导和均温主导场景，$\mathcal W_0$ 表示无单项指标占绝对主导的均衡偏好区域。实际计算时采用 $101$ 级离散权重网格，共 $5151$ 个权重场景。
+
+当应用场景权重无法确定时，仅给出若干场景最优解会使推荐结果依赖主观权重。为此定义后悔值
+\begin{equation}
+\operatorname{Reg}(x,\bm w)=J(x,\bm w)-\min_{y\in\mathcal P}J(y,\bm w),
+\label{eq:q4-regret}
+\end{equation}
+并采用最小最大后悔准则给出偏好未知时的折中方案：
+\begin{equation}
+x^{\mathrm{MR}}
+=
+\arg\min_{x\in\mathcal P}
+\max_{\bm w\in\mathcal W}
+\operatorname{Reg}(x,\bm w).
+\label{eq:q4-minimax}
+\end{equation}
+该准则不追求在某一个权重下最优，而是控制最不利权重场景下相对场景最优解的最大损失。
+
+\section{求解方法}
+
+问题四的候选集和权重网格均为有限集合，因此可采用枚举求解。具体步骤如下：
+\begin{enumerate}[label=(\arabic*)]
+  \item 读取问题三的风险修正 Pareto 候选集 $\mathcal P$；
+  \item 对三项保守性能指标按式 \eqref{eq:q4-normalization} 归一化；
+  \item 对表 \ref{tab:q4-scenario-weights} 的代表性场景权重，按式 \eqref{eq:q4-weight-optimum} 求场景最优方案；
+  \item 枚举 $5151$ 个权重场景，统计不同应用偏好区域中的 $a,b,n$ 响应规律；
+  \item 对全部候选计算式 \eqref{eq:q4-regret} 的最大后悔，得到偏好未知时的鲁棒折中方案；
+  \item 使用 $11,21,41,61,81,101$ 级权重网格检查鲁棒方案对网格分辨率的敏感性。
+\end{enumerate}
+该求解过程的主要计算量为 $1103\times5151$ 次加权评价，属于有限集合上的精确枚举，结果可由脚本完全复现。
+
+\section{结果分析}
+
+\subsection{代表性应用场景下的三参数响应}
+
+\begin{table}[H]
+\centering
+\caption{代表性应用场景下的最优结构参数与性能}
+\label{tab:q4-scenario-results}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+应用场景 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$\\
+\midrule
+综合均衡 & 0.2150 & 4.5000 & 4 & 0.741336 & 0.084230 & 0.772170\\
+散热能力优先 & 0.2200 & 4.5000 & 5 & 0.736721 & 0.090684 & 0.779253\\
+泵功约束优先 & 0.2075 & 4.5000 & 4 & 0.741691 & 0.083639 & 0.772937\\
+均温可靠性优先 & 0.2175 & 4.5000 & 4 & 0.741251 & 0.084456 & 0.772001\\
+散热--均温并重 & 0.2250 & 3.4219 & 4 & 0.736487 & 0.111704 & 0.772676\\
+低泵功--均温并重 & 0.2150 & 4.5000 & 3 & 0.748697 & 0.079450 & 0.771167\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表 \ref{tab:q4-scenario-results} 的作用不是单独筛选某一个排数，而是比较不同应用偏好下三个结构参数如何协同变化。以综合均衡场景为基准，方案取 $a=0.2150,b=4.5000,n=4$，对应较低压降和较低温度非均匀性；当场景转为散热能力优先时，模型首先提高针肋宽度比至 $0.2200$，并增加排数至 $5$，热阻由 $0.741336$ 降至 $0.736721$。这一变化说明热阻权重上升后，模型通过扩大固液换热面积和增强局部扰动来改善散热，而不是只靠单一变量变化完成优化。
+
+压降相关场景给出了相反的参数迁移方向。泵功约束优先时，针肋宽度比降至 $0.2075$，歧管深高比保持 $4.5000$，结构设计表现为减小局部阻塞并保持较低分配层流动阻力；低泵功--均温并重时，排数进一步降至 $3$，压降降至 $0.079450$，但热阻升至 $0.748697$。这说明压降偏好会把设计推向“较小针肋宽度、较深歧管、较少针肋排数”的组合，其代价是整体换热能力下降。
+
+均温相关场景则体现出不同于热阻单目标的调节方式。均温可靠性优先时，方案保持 $n=4$，但 $a$ 调整为 $0.2175$；散热--均温并重时，$a$ 增至 $0.2250$，而 $b$ 降至 $3.4219$。这表明当温度非均匀性参与权衡时，模型并不简单地将歧管深高比推到上界，而是在针肋宽度和歧管深度之间重新分配强化换热与局部冲刷作用。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_application_scenario_weight_effects_cn.png}
+\caption{应用场景权重变化下的结构参数响应}
+\label{fig:q4-application-scenarios}
+\end{figure}
+
+图 \ref{fig:q4-application-scenarios} 将上述结论可视化：左图给出代表场景下的最优结构参数，右图给出权重区域内最优结构参数的均值与范围。图中最需要关注的是参数组合的方向性，而不是某个参数的单点大小：散热类偏好对应较大的 $a$ 和较多的 $n$，压降类偏好对应较小的 $a$ 和较大的 $b$，均温类偏好则在中低排数下调整 $a$ 与 $b$。因此，场景权重变化对方案的影响应解释为三维结构参数响应，而不是排数标签的切换。
+
+\subsection{权重区域下的参数稳定区间}
+
+代表性场景只能说明若干典型权重点。为避免单点权重带来的偶然性，进一步把 $5151$ 个权重场景划分为热阻主导、压降主导、均温主导和无单项主导四类区域，并统计每类区域中场景最优解的结构参数。该统计的主要结论见表 \ref{tab:q4-parameter-region}；表 \ref{tab:q4-application-region} 仅用于补充说明离散变量 $n$ 的分布和奇数排数的代理预测风险。
+
+\begin{table}[H]
+\centering
+\caption{不同应用偏好区域下的结构参数响应}
+\label{tab:q4-parameter-region}
+\small
+\begin{tabular}{lccc}
+\toprule
+权重区域 & 针肋宽度比 $a$ 均值（范围） & 歧管深高比 $b$ 均值（范围） & 排数 $n$ 均值（范围）\\
+\midrule
+热阻主导 & 0.2190（0.2025--0.2300） & 3.600（3.000--4.500） & 7.55（4--10）\\
+压降主导 & 0.2106（0.1950--0.2275） & 4.500（4.500--4.500） & 3.35（2--5）\\
+均温主导 & 0.2199（0.2150--0.2275） & 4.278（3.375--4.500） & 3.71（3--4）\\
+无单项主导 & 0.2153（0.2075--0.2275） & 4.434（3.375--4.500） & 4.02（3--5）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从表 \ref{tab:q4-parameter-region} 可以看出，热阻主导区域的平均结构为 $a=0.2190,b=3.600,n=7.55$。该组合体现了强化换热的主要路径：提高针肋宽度比和排数以增加换热面积和扰动强度，同时允许歧管深高比从上界回落到中等区间，以避免过深分配层削弱局部冲刷。压降主导区域的响应最为集中，平均结构为 $a=0.2106,b=4.500,n=3.35$。这说明流动代价受限时，模型倾向于减小针肋宽度和排数以降低局部阻力，并保持较大歧管深高比以降低分配层压降。
+
+均温主导区域的平均结构为 $a=0.2199,b=4.278,n=3.71$，说明温度非均匀性并不依赖继续增加排数来改善，而更依赖中低排数下针肋尺度和歧管深度的配合。无单项主导区域集中在 $a\approx0.2153,b\approx4.434,n\approx4.02$，对应常规综合场景下较稳定的结构折中。上述结果表明，权重区域分析给出的不是“哪个排数占优”的单变量结论，而是不同工程偏好下结构参数组合的稳定取值区间。
+
+\begin{table}[H]
+\centering
+\caption{不同应用偏好区域下最优排数的辅助分布}
+\label{tab:q4-application-region}
+\small
+\begin{tabular}{lcccc}
+\toprule
+权重区域 & 权重场景数 & 第一占比 & 第二占比 & 第三占比\\
+\midrule
+热阻主导 & 1326 & $n=10$:54.15\% & $n=5$:26.32\% & $n=4$:17.42\%\\
+压降主导 & 1325 & $n=4$:42.79\% & $n=3$:38.42\% & $n=2$:15.25\%\\
+均温主导 & 1324 & $n=4$:71.37\% & $n=3$:28.63\% & --\\
+无单项主导 & 1176 & $n=4$:86.48\% & $n=5$:7.91\% & $n=3$:5.61\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表 \ref{tab:q4-application-region} 进一步解释了离散排数变量的分布。热阻主导区域内 $n=10$ 占比最高，说明强散热偏好会把结构推向多排针肋；压降主导和均温主导区域则主要集中在中低排数层。由于 $n=3$ 和 $n=5$ 属于附件未直接观测的奇数排数层，该表主要用于标注预测证据等级，而不是作为本问的唯一结论依据。
+
+\subsection{全权重空间的三参数分布}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_weight_space_regions_cn.png}
+\caption{全权重空间中的最优结构参数分布}
+\label{fig:q4-weight-space}
+\end{figure}
+
+图 \ref{fig:q4-weight-space} 将 $5151$ 个权重场景下的最优 $a,b,n$ 映射到同一权重单纯形中。该图的阅读方式与传统单一分区图不同：左图观察针肋宽度比，中央图观察歧管深高比，右图观察针肋排数，从而判断权重变化是否引起结构参数的共同迁移。结果显示，$a$ 在热阻和均温权重较高区域整体偏大，在压降权重较高区域偏小；$b$ 在压降权重较高区域基本保持 $4.5$，而在热阻主导和部分均温相关区域降至中等深高比；$n$ 的增加主要发生在热阻权重较高区域。三幅图共同说明，不同应用场景不是简单对应一个排数，而是对应一组具有物理含义的参数组合。
+
+为保留与前文排数风险标记的一致性，表 \ref{tab:q4-region-summary} 仍给出全局最优排数占比。该表只用于说明离散层级的出现频率和跨层预测风险，不替代表 \ref{tab:q4-parameter-region} 与图 \ref{fig:q4-weight-space} 对三结构参数响应的解释。
+
+\begin{table}[H]
+\centering
+\caption{全权重空间中各最优排数的场景占比}
+\label{tab:q4-region-summary}
+\begin{tabular}{cccc}
+\toprule
+最优排数 $n$ & 是否奇数层 & 权重场景数 & 场景占比 \\
+\midrule
+2  & 否 & 202  & 3.92\%\\
+3  & 是 & 954  & 18.52\%\\
+4  & 否 & 2760 & 53.58\%\\
+5  & 是 & 489  & 9.49\%\\
+6  & 否 & 28   & 0.54\%\\
+10 & 否 & 718  & 13.94\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+从全权重空间看，$n=4$ 在 $53.58\%$ 的权重场景中直接最优，说明综合偏好下的结构排数较稳定；$n=10$ 主要出现在强热阻偏好区域；$n=3$ 和 $n=5$ 在部分区域内成为最优，但二者属于附件未直接观测的奇数排数层，正式推荐时需要保留代理模型跨层预测风险说明。
+
+\subsection{偏好未知时的最小最大后悔方案}
+
+若实际应用场景无法提前确定，直接采用某一代表权重的最优方案会产生偏好依赖。此时采用式 \eqref{eq:q4-minimax} 的最小最大后悔准则。计算结果见表 \ref{tab:q4-designs}。
+
+\begin{table}[H]
+\centering
+\caption{Q3 代表方案与 Q4 偏好鲁棒方案比较}
+\label{tab:q4-designs}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$ & 最大后悔\\
+\midrule
+Q3 综合最优 & 0.2175 & 4.5 & 5 & 0.736848 & 0.090311 & 0.779378 & 0.403918\\
+Q3 已观测层备选 & 0.2150 & 4.5 & 4 & 0.741336 & 0.084230 & 0.772170 & 0.519985\\
+Q4 偏好鲁棒 & 0.2250 & 4.5 & 6 & 0.734326 & 0.098011 & 0.790191 & 0.345522\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+最小最大后悔方案对应的结构参数组合为
+\[
+\boxed{(a,b,n)=(0.2250,\ 4.5,\ 6)}.
+\]
+该方案并不是出现频率最高的场景最优解，其特点是采用较大的针肋宽度比、较深歧管和中等偏高排数，使三项归一化性能偏离程度相对均衡。它的作用在于控制三类极端偏好下的最大相对损失，使最大后悔降至 $0.345522$。因此，该方案应解释为“偏好未知时的防御性折中推荐”，而不是某一具体应用场景下的最优设计。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q4_regret_comparison_cn.png}
+\caption{代表方案后悔值比较及最大后悔最小的邻域候选}
+\label{fig:q4-regret}
+\end{figure}
+
+与 Q3 综合最优相比，Q4 偏好鲁棒方案的最大后悔降低 $14.46\%$；与 Q3 已观测层备选相比，最大后悔降低 $33.55\%$。但这种偏好鲁棒性并非无代价：相对于 Q3 综合最优，Q4 方案热阻降低约 $0.34\%$，压降增加约 $8.53\%$，温度非均匀性增加约 $1.39\%$。因此，若应用场景已经明确，应优先采用场景权重最优方案；只有在偏好权重难以确定时，才使用最小最大后悔方案作为稳健折中。
+
+\subsection{权重网格收敛性}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{q4_weight_convergence_cn.png}
+\caption{权重网格加密下的偏好鲁棒方案收敛}
+\label{fig:q4-convergence}
+\end{figure}
+
+将权重网格从 $11$ 级加密到 $101$ 级时，最小最大后悔方案始终保持为 $(0.2250,4.5,6)$，最大后悔稳定为 $0.345522$。这说明在当前候选集和归一化规则下，偏好鲁棒方案对权重网格分辨率不敏感。
+
+\section{结论}
+
+问题四建立了面向应用场景的权重评价模型，并在问题三的风险修正 Pareto 候选集上分析权重变化对三结构参数组合的影响。结果表明：
+\begin{enumerate}[label=(\arabic*)]
+  \item 场景权重会实际改变三个结构参数的组合。散热能力优先时，结构由均衡方案的 $a=0.2150,b=4.5000,n=4$ 迁移到 $a=0.2200,b=4.5000,n=5$；散热--均温并重时，结构进一步调整为 $a=0.2250,b=3.4219,n=4$；低泵功--均温并重时，则转向 $a=0.2150,b=4.5000,n=3$。这些结果说明，权重变化通过 $a,b,n$ 联动影响方案，而不是只改变离散排数。
+  \item 权重区域统计显示，热阻主导时平均结构为 $a=0.2190,b=3.600,n=7.55$，压降主导时为 $a=0.2106,b=4.500,n=3.35$，均温主导时为 $a=0.2199,b=4.278,n=3.71$，无单项主导时为 $a=0.2153,b=4.434,n=4.02$。因此，热阻偏好主要推动 $a$ 和 $n$ 增大，同时允许 $b$ 回落到中等深高比；压降偏好主要推动 $a$ 和 $n$ 减小，并保持较大 $b$；均温偏好则主要依靠中低排数下的 $a,b$ 配合改善温度分布。
+  \item 当应用偏好未知时，最小最大后悔判据给出的折中方案为
+  \[
+  \boxed{a=0.2250,\qquad b=4.5,\qquad n=6,}
+  \]
+  其最大后悔为 $0.345522$，相较 Q3 综合最优降低 $14.46\%$。该方案适合作为偏好未知时的防御性推荐，而不是替代各具体应用场景下的最优方案。
+\end{enumerate}
+
+\end{document}

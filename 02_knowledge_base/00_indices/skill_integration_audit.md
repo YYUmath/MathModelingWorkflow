@@ -58,7 +58,7 @@ This file records external Skill imports and the routing decisions used to preve
 - The imported Skill is optimized for research manuscripts, not mathematical modeling contest papers.
 - Some examples are ML/CV/NLP-oriented and may not transfer to operations research, prediction, or evaluation-modeling papers without adaptation.
 - The source repository is also stored as a plain snapshot under `99_external/skill_sources/Research-Paper-Writing-Skills/`; its nested `.git` metadata was removed during integration so the outer repository can track it as ordinary files.
-- The pre-existing external source at `99_external/skill_sources/external_skills/` has also been normalized from a gitlink/nested Git source into ordinary tracked files, so external Skill sources under `99_external/skill_sources/` are now repository-visible snapshots rather than embedded repositories.
+- The pre-existing external source at `99_external/skill_sources/external_skills/` was retained as an ordinary snapshot at the time of the 2026-05-13 integration, then removed on 2026-08-28 after the user authorized replacement by the versioned `nature-skills-upstream-2026-08-28` snapshot. This avoids parallel Nature Skills source versions.
 
 ## 2026-05-26 External Skill Localization Boundary
 
@@ -94,3 +94,48 @@ Localization examples are now recorded in:
 ```
 
 This is enough for an `external-skill-integrator` support-layer reference proposal after human approval. It is still not enough to change `SKILL.md` or alter routing precedence.
+
+## 2026-08-28 Latest Nature Skills Update
+
+### Source
+
+- GitHub repository: `https://github.com/Yuan1z0825/nature-skills`
+- Resolved upstream commit: `bd4e415c1dcaf6df4ca701f8f8492a97e4b49921` (2026-08-28)
+- Local plain-source snapshot: `99_external/skill_sources/nature-skills-upstream-2026-08-28/`
+- License: Apache License 2.0, retained in the snapshot.
+- User authorization: explicit request to retrieve the latest Nature Skills from GitHub and adapt them into the workflow.
+
+### Audit and integration decision
+
+| Capability family | Decision | Integration boundary |
+|---|---|---|
+| `nature-figure` figure contract, evidence hierarchy, multi-panel role design, rendered-PDF QA | Adopt with guardrails | `visualization-designer` remains the entry/final gate; no separate teammate figure, no dependency assumption, and no AI graphic as data evidence. |
+| `nature-polishing` section-aware diagnosis, revision priority, consistency sweep, rendered layout inspection | Adopt with guardrails | `chinese-paper-writer` remains the entry/final gate; preserve Chinese contest structure and reconstructible model/algorithm detail. |
+| `nature-shared`, upstream routers, automated QA implementations | Reference layer | Kept in the source snapshot; use on demand after compatibility and dependency checks. |
+| Other upstream research, citation, literature, review, response, proposal, presentation, patent, data and statistics Skills | On-demand reference layer | Mapped to their owning project Skills; no automatic contest workflow entry, and live-contest source restrictions continue to govern. |
+
+### Project changes
+
+- Added `.agents/skills/visualization-designer/references/nature_figure_2026_08_28_localization.md` and linked it from the active skill.
+- Added `.agents/skills/chinese-paper-writer/references/nature_polishing_2026_08_28_localization.md` and linked it from the active skill.
+- Added rendered-PDF figure QA and whole-paper consistency/layout-review checks to the project checklists.
+- Added the detailed integration record `02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md`.
+- Linked the literature, citation, data/statistics, experiment-log, and reviewer-reference routing into the relevant project Skills without changing their final authority.
+
+### Do-not-merge decision
+
+Do not overwrite the current project Skills with upstream routers. The upstream package contains journal-targeted rules, optional backend preference state, AI-schematic routes, and research-manuscript modules that are not automatically compatible with Chinese mathematical-modeling competitions. The adaptation is deliberately capability-level, traceable, and reversible.
+
+### 2026-08-28 Secondary-capability integration
+
+The user subsequently authorized consideration of the other Nature Skills. The
+second integration pass converts the transferable parts of literature search,
+paper reading, citation verification, data/statistics/experiment records,
+reviewer issue discovery, and PPT derivation into localized support references.
+The exact decision matrix is:
+
+```text
+02_knowledge_base/00_indices/nature_skills_secondary_capability_integration_2026-08-28.md
+```
+
+It does not create parallel Skills or a duplicate model-selection workflow.

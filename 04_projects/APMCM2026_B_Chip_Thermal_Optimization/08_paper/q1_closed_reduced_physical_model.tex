@@ -1,0 +1,415 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{titleblue}{RGB}{31,78,121}
+\hypersetup{colorlinks=true,linkcolor=titleblue,urlcolor=titleblue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Rey}{\mathrm{Re}}
+\newcommand{\Pran}{\mathrm{Pr}}
+\newcommand{\Rth}{R_{\mathrm{th}}}
+\newcommand{\Dp}{\Delta p}
+
+\title{\textcolor{titleblue}{问题一：芯片热管理系统结构参数--性能指标闭合降阶物理模型}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section{问题分析与建模目标}
+
+问题一的核心任务是建立芯片热管理系统关键结构参数与性能指标之间的数学关系，而不是分别罗列传热方程、压降公式和经验关联式。为此，本文将针肋宽度比、歧管深高比和针肋排数记为
+\[
+\bm{x}=(a,b,n)^{\mathsf T},\qquad n\in\mathbb Z_{\ge 0},
+\]
+将无量纲热阻、无量纲压降和无量纲温度非均匀性记为
+\[
+\bm{Y}=(R^*,\Dp^*,U^*)^{\mathsf T}.
+\]
+所要构建的唯一主模型为
+\begin{equation}
+\boxed{\bm{Y}=\mathcal F(\bm{x};\bm{\theta})
+=\mathcal F(a,b,n;\bm{\theta}) ,}
+\label{eq:main-model}
+\end{equation}
+其中，$\bm{\theta}$ 包含固定几何尺寸、冷却液物性、热负荷和需要标定的关联式系数。
+
+式 \eqref{eq:main-model} 采用闭合降阶物理模型实现。所谓“闭合”，是指给定 $(a,b,n)$ 和参数向量 $\bm{\theta}$ 后，模型能够依次求得支路流量、系统压降、各分区温度，并最终唯一计算三项性能指标；所谓“降阶”，是指以歧管--支路液阻网络和分区热阻网络代替完整三维流固共轭数值计算，同时保留质量守恒、能量守恒、流动阻力和换热强化等关键机理。
+
+主模型的计算链为
+\begin{equation}
+\boxed{
+\bm{x}
+\xrightarrow{\ \mathcal G\ }
+\bm{g}
+\xrightarrow{\ \mathcal H\ }
+\bm{q},\,\Dp
+\xrightarrow{\ \mathcal T\ }
+\bm{T}_s,\,\Dp
+\xrightarrow{\ \mathcal P\ }
+\bm{Y}},
+\label{eq:model-chain}
+\end{equation}
+其中，$\mathcal G$、$\mathcal H$、$\mathcal T$ 和 $\mathcal P$ 分别为等效几何子模型、流动网络子模型、传热网络子模型和性能指标子模型。它们不是彼此独立的模型，而是共同组成主模型 $\mathcal F$ 的内部计算模块。
+
+\section{基本假设与符号}
+
+\subsection{基本假设}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 冷却液为稳态、不可压缩单相流体；固定工况下物性参数视为常数。
+  \item 歧管供液区域沿流向划分为 $M$ 个等效换热分区，每个分区对应一条等效支路。
+  \item 每个分区承担相同热负荷 $P_i=P/M$；若后续获得非均匀热源，可直接替换 $P_i$，不改变模型结构。
+  \item 针肋阵列以保持阻塞面积、湿周和换热面积的等效规则降阶表示。
+  \item 针肋排数 $n$ 为整数；针肋宽度比 $a$ 和歧管深高比 $b$ 为连续变量。
+\end{enumerate}
+
+\subsection{主要符号}
+
+\begin{table}[htbp]
+\centering
+\caption{主要变量与物理意义}
+\begin{tabularx}{0.95\textwidth}{>{\centering\arraybackslash}p{2.6cm}X>{\centering\arraybackslash}p{2.5cm}}
+\toprule
+符号 & 物理意义 & 单位\\
+\midrule
+$a=d_p/w_c$ & 针肋宽度与微通道特征宽度之比 & 1\\
+$b=H_m/H_c$ & 歧管深度与微通道高度之比 & 1\\
+$n$ & 沿流向的针肋排数 & 排，整数\\
+$q_i$ & 第 $i$ 条等效支路的体积流量 & $\mathrm{m^3/s}$\\
+$p_i^{\mathrm{s}},p_i^{\mathrm{r}}$ & 第 $i$ 个分区供液歧管、回液歧管压力 & $\mathrm{Pa}$\\
+$T_{s,i}$ & 第 $i$ 个分区的等效芯片表面温度 & $\mathrm{K}$\\
+$R^*,\Dp^*,U^*$ & 三项无量纲性能指标 & 1\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{结构参数--性能指标闭合降阶主模型}
+
+\subsection{子模型一：结构参数到等效几何量}
+
+设微通道特征宽度为 $w_c$，微通道高度为 $H_c$，针肋高度为 $H_p$，针肋区长度和宽度分别为 $L_p,W_p$，每排横向针肋数为 $m$。三个结构参数首先决定
+\begin{equation}
+d_p=aw_c,\qquad H_m=bH_c,\qquad N_p=mn .
+\label{eq:basic-geometry}
+\end{equation}
+
+针肋占据的总体积为 $N_pd_p^2H_p$，故针肋区孔隙率为
+\begin{equation}
+\varepsilon(a,n)
+=1-\frac{mn(aw_c)^2}{L_pW_p}
+=1-C_vna^2,
+\qquad
+C_v=\frac{mw_c^2}{L_pW_p}.
+\label{eq:porosity}
+\end{equation}
+由此得到等效流通面积
+\begin{equation}
+A_f(a,n)=A_{f,0}\varepsilon(a,n).
+\label{eq:flow-area}
+\end{equation}
+
+针肋侧壁提供附加换热面积，因此总有效换热面积写为
+\begin{equation}
+A_{\mathrm{ht}}(a,n)
+=A_{\mathrm{base}}+4mnaw_cH_p.
+\label{eq:heat-area}
+\end{equation}
+进一步利用 $D_h=4V_f/A_w$，针肋区等效水力直径为
+\begin{equation}
+D_{h,p}(a,n)
+=\frac{4H_p\left[L_pW_p-mn(aw_c)^2\right]}
+{A_{w,0}+4mnaw_cH_p}.
+\label{eq:pin-hydraulic-diameter}
+\end{equation}
+
+歧管截面积和水力直径分别为
+\begin{equation}
+A_m(b)=W_mH_cb,\qquad
+D_{h,m}(b)=\frac{2W_mH_cb}{W_m+H_cb}.
+\label{eq:manifold-geometry}
+\end{equation}
+
+因此，等效几何子模型可统一表示为
+\begin{equation}
+\bm{g}=\mathcal G(a,b,n)
+=\left(A_f,A_{\mathrm{ht}},D_{h,p},A_m,D_{h,m},N_p\right)^{\mathsf T}.
+\label{eq:geometry-submodel}
+\end{equation}
+
+\subsection{子模型二：等效几何到支路流量与系统压降}
+
+为了同时描述歧管深高比对供液均匀性的影响和针肋参数对支路阻力的影响，将系统降阶为 $M$ 条并联支路及其供、回液歧管。第 $i$ 个分区满足
+\begin{equation}
+p_i^{\mathrm{s}}-p_i^{\mathrm{r}}
+=\Dp_{b,i}
+=\mathcal R_b(a,n,q_i),
+\qquad i=1,\ldots,M,
+\label{eq:branch-pressure}
+\end{equation}
+其中支路压降由微通道沿程损失和针肋阵列局部损失组成：
+\begin{equation}
+\mathcal R_b(a,n,q_i)
+=
+\left[
+f_p(\Rey_i)\frac{L_p}{D_{h,p}(a,n)}
++mnK_p(a,\Rey_i)
+\right]\frac{\rho u_i^2}{2},
+\label{eq:branch-resistance}
+\end{equation}
+\begin{equation}
+u_i=\frac{q_i}{A_f(a,n)},\qquad
+\Rey_i=\frac{\rho u_iD_{h,p}(a,n)}{\mu}.
+\label{eq:branch-reynolds}
+\end{equation}
+针肋阻力系数可采用文献或独立试验标定的关联式，例如
+\begin{equation}
+K_p(a,\Rey_i)
+=C_K\frac{a^{r_K}}{(1-a)^{s_K}}\Rey_i^{-t_K},
+\qquad C_K,r_K,s_K>0,\quad t_K\ge 0.
+\label{eq:pin-loss}
+\end{equation}
+
+供液歧管和回液歧管相邻分区间满足 Darcy--Weisbach 压降关系：
+\begin{align}
+p_i^{\mathrm{s}}-p_{i+1}^{\mathrm{s}}
+&=
+f_m(\Rey_{m,i}^{\mathrm{s}})
+\frac{\Delta L_m}{D_{h,m}(b)}
+\frac{\rho (u_{m,i}^{\mathrm{s}})^2}{2},
+\label{eq:supply-manifold}\\
+p_{i+1}^{\mathrm{r}}-p_i^{\mathrm{r}}
+&=
+f_m(\Rey_{m,i}^{\mathrm{r}})
+\frac{\Delta L_m}{D_{h,m}(b)}
+\frac{\rho (u_{m,i}^{\mathrm{r}})^2}{2}.
+\label{eq:return-manifold}
+\end{align}
+歧管内的流量由质量守恒确定：
+\begin{equation}
+Q_{m,i+1}^{\mathrm{s}}=Q_{m,i}^{\mathrm{s}}-q_i,\qquad
+Q_{m,i+1}^{\mathrm{r}}=Q_{m,i}^{\mathrm{r}}+q_i,
+\qquad
+\sum_{i=1}^{M}q_i=Q_v,
+\label{eq:flow-conservation}
+\end{equation}
+且
+\begin{equation}
+u_{m,i}^{\mathrm{s}}=\frac{Q_{m,i}^{\mathrm{s}}}{A_m(b)},\qquad
+u_{m,i}^{\mathrm{r}}=\frac{Q_{m,i}^{\mathrm{r}}}{A_m(b)}.
+\label{eq:manifold-velocity}
+\end{equation}
+
+联立式 \eqref{eq:branch-pressure}--\eqref{eq:manifold-velocity}，在给定入口总流量 $Q_v$ 和出口压力后，可唯一求得
+\begin{equation}
+\left(\bm q,\Dp\right)
+=\mathcal H\!\left(\mathcal G(a,b,n);\bm{\theta}_{f}\right),
+\qquad
+\bm q=(q_1,\ldots,q_M)^{\mathsf T},
+\label{eq:hydraulic-submodel}
+\end{equation}
+其中系统压降为入口供液压力与出口回液压力之差。该子模型使 $b$ 不仅影响歧管自身压降，而且通过 $\bm q$ 影响各分区的换热能力和温度均匀性。
+
+\subsection{子模型三：支路流量到分区温度场}
+
+对第 $i$ 个分区，根据局部 Reynolds 数计算 Nusselt 数：
+\begin{equation}
+Nu_i
+=Nu_0+C_h\Rey_i^{r_h}\Pran^{s_h}
+\left(\frac{na}{1-C_vna^2}\right)^{t_h},
+\qquad
+\Pran=\frac{\mu c_p}{k_f}.
+\label{eq:nusselt}
+\end{equation}
+相应的局部对流换热系数为
+\begin{equation}
+h_i(a,n,q_i)=\frac{k_fNu_i}{D_{h,p}(a,n)}.
+\label{eq:local-h}
+\end{equation}
+
+第 $i$ 个分区的等效热阻由固体导热、扩展热阻和对流热阻组成：
+\begin{equation}
+R_i(a,n,q_i)
+=R_{\mathrm{cond},i}+R_{\mathrm{spread},i}
++\frac{1}{\eta_f h_i(a,n,q_i)A_{\mathrm{ht},i}(a,n)}.
+\label{eq:local-thermal-resistance}
+\end{equation}
+对于等面积分区，有
+\[
+A_{\mathrm{ht},i}(a,n)=\frac{A_{\mathrm{ht}}(a,n)}{M},
+\qquad
+A_i=\frac{A_{\mathrm{chip}}}{M}.
+\]
+由流体能量守恒，第 $i$ 条支路的平均流体温度近似为
+\begin{equation}
+\overline T_{f,i}
+=T_{\mathrm{in}}+\frac{P_i}{2\rho c_pq_i}.
+\label{eq:mean-fluid-temperature}
+\end{equation}
+故该分区的等效芯片表面温度为
+\begin{equation}
+T_{s,i}
+=\overline T_{f,i}+P_iR_i(a,n,q_i).
+\label{eq:surface-temperature}
+\end{equation}
+将所有分区组合，得到
+\begin{equation}
+\bm T_s
+=\mathcal T\!\left(a,n,\bm q;\bm{\theta}_{t}\right)
+=\left(T_{s,1},\ldots,T_{s,M}\right)^{\mathsf T}.
+\label{eq:thermal-submodel}
+\end{equation}
+式 \eqref{eq:surface-temperature} 同时体现了两种热点形成机制：支路流量不足造成流体温升增大，以及局部换热系数不足造成壁面--流体温差增大。
+
+\subsection{子模型四：状态量到性能指标}
+
+定义芯片平均表面温度与最高表面温度分别为
+\begin{equation}
+\overline T_s
+=\frac{\sum_{i=1}^{M}A_iT_{s,i}}{\sum_{i=1}^{M}A_i}.
+\qquad
+T_{\max}=\max_{1\le i\le M}T_{s,i}.
+\label{eq:characteristic-temperature}
+\end{equation}
+芯片热管理中，热阻应反映最高温升，因此系统热阻和无量纲热阻定义为
+\begin{equation}
+\Rth(a,b,n)
+=\frac{T_{\max}-T_{\mathrm{in}}}{P},
+\qquad
+R^*(a,b,n)=\frac{\Rth(a,b,n)}{R_{\mathrm{ref}}}.
+\label{eq:thermal-indicator}
+\end{equation}
+无量纲压降为
+\begin{equation}
+\Dp^*(a,b,n)
+=\frac{\Dp(a,b,n)}{\Dp_{\mathrm{ref}}}.
+\label{eq:pressure-indicator}
+\end{equation}
+
+温度非均匀性直接由已求得的分区温度场计算。若采用温升变异系数，则
+\begin{equation}
+U(a,b,n)
+=
+\frac{
+\sqrt{\dfrac{1}{M}\sum_{i=1}^{M}
+\left(T_{s,i}-\overline T_s\right)^2}
+}{
+\overline T_s-T_{\mathrm{in}}
+},
+\qquad
+U^*(a,b,n)=\frac{U(a,b,n)}{U_{\mathrm{ref}}}.
+\label{eq:uniformity-indicator}
+\end{equation}
+若附件规定温度非均匀性采用极差形式，只需将式 \eqref{eq:uniformity-indicator} 替换为
+\[
+U=\frac{\max_iT_{s,i}-\min_iT_{s,i}}
+{\overline T_s-T_{\mathrm{in}}},
+\]
+而无需改变几何、流动和传热子模型。
+
+\subsection{闭合主模型的最终表达}
+
+将四个子模型联立，问题一建立的结构参数--性能指标数学模型为
+\begin{equation}
+\boxed{
+\begin{aligned}
+\bm{Y}
+&=\mathcal F(a,b,n;\bm{\theta})\\
+&=\mathcal P\!\left[
+\mathcal T\!\left(
+a,n,\,
+\pi_q\mathcal H\!\left(
+\mathcal G(a,b,n);\bm{\theta}_{f}
+\right);
+\bm{\theta}_{t}
+\right),\,
+\pi_p\mathcal H\!\left(
+\mathcal G(a,b,n);\bm{\theta}_{f}
+\right)
+\right]\\
+&=
+\begin{bmatrix}
+\dfrac{T_{\max}(a,b,n)-T_{\mathrm{in}}}
+{P R_{\mathrm{ref}}}\\[1.1em]
+\dfrac{\Dp(a,b,n)}{\Dp_{\mathrm{ref}}}\\[1.1em]
+\dfrac{
+\sqrt{\dfrac{1}{M}\sum_{i=1}^{M}
+\left[T_{s,i}(a,b,n)-\overline T_s(a,b,n)\right]^2}
+}{
+U_{\mathrm{ref}}
+\left[\overline T_s(a,b,n)-T_{\mathrm{in}}\right]
+}
+\end{bmatrix}.
+\end{aligned}}
+\label{eq:closed-final}
+\end{equation}
+
+式 \eqref{eq:closed-final} 是问题一的主模型。它明确给出了三个结构参数到三项性能指标的闭合关系；式 \eqref{eq:geometry-submodel}、\eqref{eq:hydraulic-submodel}、\eqref{eq:thermal-submodel} 及 \eqref{eq:thermal-indicator}--\eqref{eq:uniformity-indicator} 均为主模型内部子模型。模型求解顺序为：先由 $(a,b,n)$ 生成等效几何量，再求解液阻网络获得 $\bm q$ 和 $\Dp$，随后求解热阻网络获得 $\bm T_s$，最后计算三项指标。
+
+其中，$\pi_q$ 和 $\pi_p$ 分别表示从流动网络解中提取支路流量向量和系统压降。由此，每一个中间变量均由前一子模型唯一确定，不存在未闭合的自由状态量。
+
+\subsection{闭合性与物理一致性检验}
+
+主模型满足以下基本检验：
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{质量守恒：}式 \eqref{eq:flow-conservation} 保证所有支路流量之和等于入口总流量。
+  \item \textbf{能量守恒：}式 \eqref{eq:mean-fluid-temperature} 将分区热负荷与支路流体温升直接关联。
+  \item \textbf{无针肋极限：}当 $n=0$ 时，针肋附加换热面积和针肋局部损失同时消失，模型退化为无针肋微通道基线。
+  \item \textbf{歧管加深极限：}在其他参数不变时，增大 $b$ 会增大 $A_m$ 和 $D_{h,m}$，从而降低歧管流速及其沿程损失。
+\end{enumerate}
+
+\section{结构参数影响规律分析}
+
+\subsection{针肋宽度比的影响}
+
+由式 \eqref{eq:heat-area}、\eqref{eq:porosity} 和 \eqref{eq:pin-hydraulic-diameter} 可得
+\[
+\frac{\partial A_{\mathrm{ht}}}{\partial a}>0,\qquad
+\frac{\partial \varepsilon}{\partial a}<0,\qquad
+\frac{\partial D_{h,p}}{\partial a}<0.
+\]
+因此，增大 $a$ 会增加针肋换热面积并强化流体扰动，有利于提高 $h_iA_{\mathrm{ht},i}$；同时会减小流通面积和水力直径、增大针肋局部损失，使支路压降上升。在固定总流量下，$\Dp^*$ 对 $a$ 总体呈上升趋势，而 $R^*$ 与 $U^*$ 由换热强化和流量分配恶化两种机制共同决定，可能出现非单调变化。
+
+\subsection{歧管深高比的影响}
+
+由式 \eqref{eq:manifold-geometry} 有
+\[
+\frac{\partial A_m}{\partial b}>0,\qquad
+\frac{\partial D_{h,m}}{\partial b}>0.
+\]
+在入口总流量固定时，增大 $b$ 降低歧管流速和沿程压降，并减小不同位置支路入口压力的差异。因此，$b$ 首先通过流动网络子模型降低歧管压降并改善支路流量均匀性，再通过 $\bm q$ 间接影响 $R^*$ 和 $U^*$。当歧管损失已经远小于支路损失时，继续增大 $b$ 的边际收益会减弱，故不能脱离给定设计域外推为“越大越好”。
+
+\subsection{整数针肋排数的影响}
+
+由于 $n$ 为整数，其影响应采用相邻整数差分：
+\[
+\Delta_nY(a,b,n)
+=Y(a,b,n+1)-Y(a,b,n).
+\]
+增加一排针肋会增加总换热面积和边界层重复扰动，但也增加累计局部阻力并降低孔隙率。因此，$\Dp^*$ 通常随 $n$ 增大而上升，而 $R^*$ 与 $U^*$ 可能存在最佳整数排数。该结论说明后续优化必须在整数域内搜索 $n$，不能先连续化再简单取整。
+
+\section{参数标定、求解与模型边界}
+
+\subsection{参数标定与数值求解}
+
+固定几何尺寸和材料物性由附件~1 给定或量取；$f_m,f_p,K_p$ 和 $Nu$ 关联式系数可由题包参考文献、独立 CFD 或实验数据标定。对于任意给定的 $(a,b,n)$，首先联立非线性液阻网络方程求解 $\bm q$ 与 $\Dp$，再逐分区计算 $h_i,R_i,T_{s,i}$，最后由式 \eqref{eq:closed-final} 输出三项性能指标。
+
+\subsection{适用边界}
+
+本模型保留了结构参数影响性能指标的主要物理通道，但没有重建三维局部涡流、流固界面细节和芯片内部复杂热扩散。因此，其作用是解释结构--性能关系、约束后续代理模型并提供可计算的物理基线，而不是替代高保真 CFD。问题二可以利用附件数据估计 $\mathcal F$ 的数值响应并检验物理一致性，但问题二的拟合结果不反向定义问题一的模型结构。
+
+\section{本问结论}
+
+本文以式 \eqref{eq:closed-final} 为唯一主模型，建立了针肋宽度比、歧管深高比和整数针肋排数到无量纲热阻、无量纲压降和无量纲温度非均匀性的闭合数学关系。等效几何、液阻网络、分区热阻网络和性能指标计算仅作为主模型的内部子模型。该模型能够统一解释：针肋宽度比和排数引起的换热强化--流动阻力竞争，以及歧管深高比通过支路流量分配对压降和温度均匀性的耦合作用。
+
+\end{document}

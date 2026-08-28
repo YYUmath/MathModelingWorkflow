@@ -1,0 +1,4 @@
+﻿TaskType,TaskCount,MeanWaitingHour,P95WaitingHour,MeanNormalizedWaiting,MeanNormalizedNetworkLatency,MeanServiceDelayRisk,MaxServiceDelayRisk,MigrationRate,TerminalTaskCount
+AITraining,16559,0.05918231777281237,0.0,0.004327909864475934,0.18463151961672405,0.18895942948119998,1.52,0.591702397487771,83
+BatchInference,16717,0.0,0.0,0.0,0.20115301788598433,0.20115301788598433,0.9875,0.25495005084644373,24
+RealTimeInference,16724,0.0,0.0,0.0,0.25,0.25,0.25,0.0,18

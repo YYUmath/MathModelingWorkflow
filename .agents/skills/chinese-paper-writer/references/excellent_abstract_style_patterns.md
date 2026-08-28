@@ -8,7 +8,7 @@ Observed from local official excellent-paper OCR samples including CUMCM 2022 A/
 
 ## Dominant Paragraph Pattern
 
-For this workflow, always use:
+For this workflow, use the following default reading surface when the contest is question-based:
 
 ```text
 short overall opening
@@ -17,11 +17,11 @@ short overall opening
 -> keywords
 ```
 
-The top-level question paragraphs are the main body of the abstract. The opening should not become a long route diagram.
+The top-level question paragraphs are the main body of the abstract. The opening should not become a long route diagram. Do not infer that official excellent-paper status makes every sentence or every paragraph length a positive template.
 
 ## Excellent-Paper Sentence Rhythm
 
-Each question paragraph usually follows this rhythm:
+Each question paragraph usually covers this progression, but the order and sentence count should follow the question's evidence:
 
 ```text
 针对/对于问题 i，[本问目标或场景]。
@@ -31,7 +31,7 @@ Each question paragraph usually follows this rhythm:
 最后/结果表明，[核心数值、方案、表格去向或结论]。
 ```
 
-Not every connector must appear, but the paragraph should have visible progression. Avoid a flat list of methods.
+Not every connector must appear. Connector count is not evidence of quality; the paragraph should instead have visible task-to-result progression and avoid a flat list of methods.
 
 For a substantial modeling question, do not compress the paragraph to only `model name + result`. Preserve enough of the reasoning route to answer four questions:
 

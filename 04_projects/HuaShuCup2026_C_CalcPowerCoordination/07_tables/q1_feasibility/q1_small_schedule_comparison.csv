@@ -1,0 +1,3 @@
+﻿Method,WeightedWaitingGPUh,PeakGPUUtilization,TotalLatency_ms,Runtime_s,SearchNodes
+ExactBranchAndBound,0.0,0.12055335968379446,56.0,0.05484009999781847,631.0
+RollingGreedy,0.0,0.12055335968379446,72.0,0.007922400000097696,

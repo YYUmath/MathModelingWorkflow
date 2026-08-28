@@ -12,14 +12,17 @@ Use this template after the main body, results, figures, tables, and audit notes
 - Sensitivity/robustness/validation evidence:
 - Practical or policy implications:
 - Unsupported claims to avoid:
+- Active style profile: general / team-progressive / project-specific
+- Paragraph-opening rule: task/basis/object first; no bare conclusion-first opening when `team-progressive` is active
+- Preferred connector progression and the actual reasoning job of each connector:
 
 Before drafting, complete one row for each top-level question:
 
-| Top-level question | Concrete target | Modeling basis / previous output | Constructed mathematical object | Solving action | Principal result | Interpretation / condition | Downstream use |
-|---|---|---|---|---|---|---|---|
-| Problem 1 |  |  |  |  |  |  |  |
-| Problem 2 |  |  |  |  |  |  |  |
-| Problem N |  |  |  |  |  |  |  |
+| Top-level question | Concrete target | Data/condition that changes the route | Modeling basis / previous output | Constructed mathematical object | Validation/comparison contract | Principal result and uncertainty | Interpretation / condition | Downstream use |
+|---|---|---|---|---|---|---|---|---|
+| Problem 1 |  |  |  |  |  |  |  |  |
+| Problem 2 |  |  |  |  |  |  |  |  |
+| Problem N |  |  |  |  |  |  |  |  |
 
 Do not start drafting when a substantive question has only a model name and result. Return to the main body and evidence package to recover the missing reasoning.
 
@@ -31,7 +34,11 @@ Do not start drafting when a substantive question has only a model name and resu
 
 ### Paragraph 2: Question One
 
-针对问题一，为解决【本问目标】，本文首先基于【输入数据、机理关系或推导依据】进行【分析/分解/预处理】；随后以【关键变量/状态/指标】为对象，构造【目标函数、约束、方程、评价体系或关系模型】；接着采用【算法/计算/仿真/检验方法】完成【搜索、估计、迭代、比较或验证动作】，得到【核心数值/规律/方案】；最后通过【比较对象、图表或验证证据】说明【结果含义与适用条件】，并为问题二的【参数/约束/数据/评价指标】提供依据。
+针对问题一，为解决【本问目标】，基于【输入数据、机理关系或推导依据】构造【关键数学对象】；考虑【真正影响有效性的分组/时序/缺失/样本/约束条件】，采用【求解或验证动作】得到【核心数值/规律/方案及不确定性】。【比较或验证证据】表明【结果含义与适用条件】，并为问题二的【参数/约束/数据/评价指标】提供依据。
+
+The sentence above is a field guide, not mandatory wording. Reorder or combine
+its roles to fit the active question; do not mechanically reproduce every
+connector.
 
 ### Paragraph 3: Question Two
 
@@ -50,6 +57,20 @@ If a top-level question contains several subquestions, parallel branches, or sce
 最后概括本顶层问题的结论及其后续作用。
 ```
 
+When `team-progressive` is active, a question paragraph may use:
+
+```text
+针对问题 i，先交代本问目标及建模依据；
+首先，说明改变模型选择的数据结构或继承关系；
+其次，建立核心数学对象并说明估计或求解方法；
+再次/在此基础上，给出比较、验证或误差分析；
+最后，报告主要结果及其含义、边界或后续用途。
+```
+
+This is a team-style option, not a mandatory official sentence template. Omit
+any stage that does not exist and never use the connectors to decorate a model
+list.
+
 ### Final Paragraph: Validation And Conclusion
 
 为检验结论的稳定性，本文进一步开展【敏感性/鲁棒性/误差/对比】分析。结果显示，【验证结果】，说明【可支持的稳定性结论】。结合上述结果，本文认为【最终结论或建议】，但该结论适用于【条件或边界】，不应外推为【不支持的过强结论】。
@@ -64,7 +85,11 @@ If a top-level question contains several subquestions, parallel branches, or sce
 - Each competition question has its own paragraph.
 - Paragraph count follows top-level questions; subquestions do not create additional paragraphs.
 - Each question paragraph contains target, model, solution, and principal result.
+- Under the team-progressive profile, each question paragraph starts from the task, basis, inherited result, or mathematical object rather than a bare conclusion or headline number.
+- Under the team-progressive profile, preferred connectors appear in logical order only when their corresponding reasoning jobs exist.
 - Each substantive question was first converted into a complete question-level content packet.
+- Paragraph length and sentence order follow evidence importance; questions are not forced into equal-length or connector-count symmetry.
+- For data-type questions, the data condition, validation unit/split, metric or uncertainty, and decision use are visible whenever applicable.
 - Algorithm names are followed by concrete solving actions.
 - Numerical results are followed by interpretation, comparison, condition, or decision meaning.
 - Cross-question links are stated inside the relevant question paragraphs.

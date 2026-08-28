@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "PROJECT_NAME",
+  "question": "Q1",
+  "version": "v1",
+  "baseline_status": "paper_ready",
+  "current_best_model": "REPLACE_WITH_MODEL_AND_ALGORITHM",
+  "supersedes": null,
+  "downstream_contract": {
+    "consumers": [],
+    "inputs": [],
+    "outputs": [],
+    "reopen_trigger": "REPLACE_WITH_TRIGGER"
+  },
+  "artifacts": [
+    {"role": "docx", "path": "02_paper/q1_final.docx", "canonical_source": "", "sha256": ""},
+    {"role": "tex", "path": "02_paper/q1_final.tex", "canonical_source": "", "sha256": ""},
+    {"role": "pdf", "path": "02_paper/q1_final.pdf", "canonical_source": "", "sha256": ""},
+    {"role": "figures", "path": "03_figures", "canonical_source": "", "sha256": ""},
+    {"role": "tables", "path": "04_tables", "canonical_source": "", "sha256": ""},
+    {"role": "core_code", "path": "05_core_code", "canonical_source": "", "sha256": ""},
+    {"role": "key_results", "path": "06_key_results", "canonical_source": "", "sha256": ""},
+    {"role": "audit", "path": "07_audit", "canonical_source": "", "sha256": ""},
+    {"role": "parity_record", "path": "07_audit/semantic_parity.md", "canonical_source": "", "sha256": ""},
+    {"role": "human_acceptance", "path": "00_manifest/human_acceptance.md", "canonical_source": "", "sha256": ""}
+  ]
+}

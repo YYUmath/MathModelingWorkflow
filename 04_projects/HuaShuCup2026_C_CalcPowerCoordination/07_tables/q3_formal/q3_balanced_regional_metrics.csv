@@ -1,0 +1,7 @@
+﻿Cost_CNY,Carbon_tCO2,SumRegionalPeak_MW,SumRegionalVariation_MWh,RegionalPositivePeak_MW,Region,TerminalSOC_MWh
+0.0,0.0,0.0,0.0,0.0,RegionA,157.5
+0.0,0.0,0.0,0.0,0.0,RegionB,144.0
+0.0,0.0,0.0,0.0,0.0,RegionC,135.0
+-142783242.20996553,0.0,0.0,0.0,0.0,RegionD,405.0
+-154138252.2655907,0.0,0.0,57.601089408142826,0.0,RegionE,370.0
+-161645254.68953723,0.0,0.0,54.045455335062826,0.0,RegionF,382.5

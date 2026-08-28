@@ -1,0 +1,5 @@
+﻿Figure,File,Purpose,SupportedConclusion,PaperLocation,EvidenceRole,Risk
+图6-1,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q4_formal\q4_carbon_epsilon_frontier_corrected.png,展示受压新能源下碳预算的成本代价与不可行边界,碳预算收紧存在连续成本代价，50%预算越过当前可行域,6.4.1碳预算前沿,权衡与可行域,仅适用于1.5倍新能源波动受压情景
+图6-2,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q4_formal\q4_price_renewable_scenario_response_corrected.png,比较价格与新能源时序变化的系统响应,高新能源波动显著抬升碳排、峰值和净购电波动,6.4.2情景分析,稳健性,不同电价机制的绝对成本不可直接横向比较
+图6-3,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q4_formal\q4_typical_region_compute_storage_power_window_corrected.png,展示典型区域受压窗口的算—储—电协同,新能源不足窗口由储能与购电共同补足负荷,6.4.2机制解释,机理,典型窗口不能替代全周期指标
+图6-4,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q4_formal\q4_task_strategy_adjustments_corrected.png,展示敏感情景下被实际重排的任务类型,仅部分弹性任务发生区域/时段调整，实时任务不移时,6.4.2策略变化,策略,限于小批次精确复核的近似算法

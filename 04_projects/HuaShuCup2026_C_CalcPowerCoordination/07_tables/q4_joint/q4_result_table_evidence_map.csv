@@ -1,0 +1,4 @@
+﻿PaperTable,File,Purpose,SupportedConclusion
+表6-1,07_tables/q4_joint/q4_attachment_baseline_vs_joint.csv,按附件统一口径比较原始运行状态与联合方案,联合方案降低购电依赖并满足终端SOC回补；附件基准仅作不可行原始状态对照
+表6-3,07_tables/q4_joint/q4_regional_results_comparison.csv,展示六区域峰值净购电、波动、新能源利用和终端SOC,逐区结果完整回答区域削峰与储能回补要求
+表6-4,07_tables/q4_joint/q4_final_dispatch_strategy_summary.csv,汇总三类任务的实际调度规则与服务表现,实时任务到达即开工，弹性任务在合法时窗内连续执行

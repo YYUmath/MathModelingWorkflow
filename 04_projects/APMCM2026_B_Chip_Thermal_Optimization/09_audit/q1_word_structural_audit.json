@@ -1,0 +1,119 @@
+{
+  "docx_path": "D:\\MathModelingWorkflow\\04_projects\\APMCM2026_B_Chip_Thermal_Optimization\\08_paper\\问题一_机理数学模型与参数影响规律.docx",
+  "size_bytes": 190696,
+  "paragraph_count": 96,
+  "heading_count": 19,
+  "headings": [
+    {
+      "style": "Heading 1",
+      "text": "1 问题分析"
+    },
+    {
+      "style": "Heading 1",
+      "text": "2 模型假设与符号说明"
+    },
+    {
+      "style": "Heading 2",
+      "text": "2.1 模型假设"
+    },
+    {
+      "style": "Heading 2",
+      "text": "2.2 主要符号"
+    },
+    {
+      "style": "Heading 1",
+      "text": "3 流固共轭传热母模型"
+    },
+    {
+      "style": "Heading 1",
+      "text": "4 第一层：结构参数到等效几何量"
+    },
+    {
+      "style": "Heading 1",
+      "text": "5 第二层：等效几何量到流动与换热状态量"
+    },
+    {
+      "style": "Heading 2",
+      "text": "5.1 流速、Reynolds 数与分段压降"
+    },
+    {
+      "style": "Heading 2",
+      "text": "5.2 流量分配与有效换热"
+    },
+    {
+      "style": "Heading 1",
+      "text": "6 第三层：状态量到三项性能指标"
+    },
+    {
+      "style": "Heading 2",
+      "text": "6.1 无量纲热阻与压降"
+    },
+    {
+      "style": "Heading 2",
+      "text": "6.2 无量纲温度非均匀性"
+    },
+    {
+      "style": "Heading 2",
+      "text": "6.3 最终闭合模型"
+    },
+    {
+      "style": "Heading 3",
+      "text": "6.3.1 结构参数—等效几何函数"
+    },
+    {
+      "style": "Heading 3",
+      "text": "6.3.2 等效几何—流动换热状态函数"
+    },
+    {
+      "style": "Heading 3",
+      "text": "6.3.3 结构参数—性能指标最终函数"
+    },
+    {
+      "style": "Heading 1",
+      "text": "7 三个结构参数的影响规律"
+    },
+    {
+      "style": "Heading 1",
+      "text": "8 三项指标作为综合评价依据的合理性"
+    },
+    {
+      "style": "Heading 1",
+      "text": "9 本问结论与适用边界"
+    }
+  ],
+  "table_count": 5,
+  "table_dimensions": [
+    {
+      "rows": 1,
+      "columns": 1
+    },
+    {
+      "rows": 6,
+      "columns": 3
+    },
+    {
+      "rows": 7,
+      "columns": 3
+    },
+    {
+      "rows": 4,
+      "columns": 5
+    },
+    {
+      "rows": 4,
+      "columns": 3
+    }
+  ],
+  "inline_shape_count": 1,
+  "embedded_media": [
+    "word/media/image1.png"
+  ],
+  "has_document_xml": true,
+  "has_styles_xml": true,
+  "contains_placeholder_tokens": false,
+  "q1_q2_boundary_statement_present": true,
+  "closed_model_statement_present": true,
+  "native_word_equation_count": 26,
+  "native_fraction_count": 23,
+  "visual_render_status": "not_completed_soffice_missing"
+}

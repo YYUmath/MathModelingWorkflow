@@ -1,0 +1,3 @@
+﻿Method,ArrivalHour,TaskCount,Runtime_s,AllHardConstraintsPassed,F_H_network,F_M_waiting,F_L_waiting,rho_peak_resource,z_peak_gpu_display,M_migration
+ChronologicalRolling,2399,19,2.718811900002038,True,1.5,0.0,2.5649868618618616,0.13043478260869565,0.13043478260869565,9.0
+ExactSmallMILP,2399,19,0.14959470000030706,True,1.5,0.0,0.2222222222222222,0.11758893280632411,0.11758893280632411,6.0

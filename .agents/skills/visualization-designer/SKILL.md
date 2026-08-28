@@ -28,6 +28,7 @@ Figures and tables should also support route comparison, model-choice advantage,
 9. File path.
 10. Review risk.
 11. Narrative explanation: the key observation, cause, supported conclusion, and validity boundary.
+12. Canonical final-design status and required export formats.
 
 ## Style rules
 
@@ -38,6 +39,10 @@ Figures and tables should also support route comparison, model-choice advantage,
 - Use restrained colors for Chinese paper style.
 - If the task belongs to `04_projects/<project_name>/`, save figures to `04_projects/<project_name>/06_figures/` and tables to `04_projects/<project_name>/07_tables/`.
 - Use root-level `06_outputs/figures/` and `06_outputs/tables/` only for global outputs, template tests, cross-project summaries, or non-project tasks.
+- Maintain one canonical final design for each included figure. Export the same design to PDF/SVG/PNG or other required formats without changing its analytical content, panel structure, labels, or emphasis.
+- Design the canonical final figure to remain readable at its actual paper width and when transferred to a teammate. If it is too dense, redesign the final figure itself rather than creating a separate messaging version.
+- Prefer vector output for line art, diagrams, axes, and text-heavy plots when the target workflow supports it; provide a publication-quality raster copy for Word when needed.
+- Control the complete paper and support-package size by removing redundant outputs, using vector graphics where efficient, and compressing raster files only after readability passes.
 
 ## Rules
 
@@ -49,9 +54,14 @@ Figures and tables should also support route comparison, model-choice advantage,
 - Do not generate figures that cannot be reproduced.
 - Do not imitate Nature-style aesthetics at the cost of problem interpretability, Chinese mathematical modeling paper conventions, output-path discipline, or reproducibility.
 - Do not use a figure as decoration when it does not support a route choice, result interpretation, robustness check, or conclusion.
+- Do not create a separate WeChat, teammate, presentation, or preview layout for a figure that is supposed to be final paper evidence.
+- Do not treat high DPI as sufficient quality when labels, panel density, line weight, or evidence hierarchy remain unreadable.
 
 ## Supporting files
 
 - `references/nature_figure_localization.md`
+- `references/nature_figure_2026_08_28_localization.md`
+- `references/derived_presentation_localization.md`
+- `references/final_figure_export_standard.md`
 - `templates/figure_table_claim_evidence_map.md`
 - `checklists/figure_table_evidence_audit_checklist.md`

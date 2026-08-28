@@ -1,0 +1,4 @@
+﻿TaskType,DelaySensitivity,TaskCount,MigratedTaskCount,MeanWait_hour,MaxWait_hour,MeanLatency_ms,MaxLatency_ms,MeanSLAUtilization,MigrationRate
+AITraining,Low,16559,10171,0.0,0.0,34.290718038528894,82.0,0.22860478692352598,0.6142279123135455
+BatchInference,Medium,16717,8765,0.00023927738230543758,1.0,28.3641203565233,79.0,0.35455150445654127,0.52431656397679
+RealTimeInference,High,16724,0,0.0,0.0,5.0,5.0,0.25,0.0

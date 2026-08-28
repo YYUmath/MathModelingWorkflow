@@ -1,0 +1,4 @@
+parameter,heat_transfer_path,flow_path,pressure_drop_mechanism,thermal_resistance_mechanism,nonuniformity_mechanism
+pin width ratio a,wet area and solid conduction section increase,flow area decreases and local obstruction increases,usually increases,not strictly monotonic,not strictly monotonic
+manifold depth ratio b,mainly changes heat transfer indirectly through flow distribution,manifold velocity decreases and hydraulic diameter increases,manifold-section loss tends to decrease; total direction conditional,direction conditional,may improve if branch flow distribution improves
+integer pin rows n,total wet area and repeated boundary-layer disturbance increase,accumulated local resistance increases,usually increases,may decrease but can have an optimum,may have an optimum

@@ -1,0 +1,25 @@
+{
+  "regions": [
+    "RegionD",
+    "RegionE"
+  ],
+  "hours": [
+    1344,
+    1391
+  ],
+  "task_count": 43,
+  "candidate_count": 1075,
+  "runtime_s": 0.06158390000928193,
+  "objective_net_cost_CNY": -5901180.6,
+  "mip_gap": 0.0,
+  "all_tasks_selected": true,
+  "max_latency_violation_ms": -15.0,
+  "max_finish_minus_validation_deadline_h": 0.0,
+  "max_abs_load_balance_residual_MW": 5.684341886080802e-14,
+  "max_abs_renewable_balance_residual_MW": 5.684341886080802e-14,
+  "max_simultaneous_charge_discharge_MW": 0.0,
+  "terminal_soc": {
+    "RegionD": 405.0,
+    "RegionE": 370.0
+  }
+}

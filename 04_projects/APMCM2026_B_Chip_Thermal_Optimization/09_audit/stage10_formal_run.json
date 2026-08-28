@@ -1,0 +1,39 @@
+{
+  "seed": 20260613,
+  "source_rows": 84,
+  "modeled_rows": 80,
+  "selected_models": {
+    "thermal_resistance": "poly3_ridge",
+    "pressure_drop": "poly3_ridge",
+    "temperature_nonuniformity": "poly3_ridge"
+  },
+  "leave_layer_nrmse": {
+    "thermal_resistance": 6.6078781907721186e-06,
+    "pressure_drop": 0.005796604845376208,
+    "temperature_nonuniformity": 0.004844043751616816
+  },
+  "final_candidate_count": 12177,
+  "final_pareto_count": 471,
+  "final_odd_pareto_count": 131,
+  "balanced_design": {
+    "pin_width_ratio": 0.21999999999999997,
+    "manifold_depth_ratio": 4.5,
+    "pin_rows": 5.0,
+    "thermal_resistance": 0.7367208735244393,
+    "pressure_drop": 0.09068437824198773,
+    "temperature_nonuniformity": 0.7792527889269453,
+    "risk_score": 0.1404422479153845,
+    "max_regret": 0.43576813180383484
+  },
+  "preference_robust_design": {
+    "pin_width_ratio": 0.235,
+    "manifold_depth_ratio": 4.5,
+    "pin_rows": 6.0,
+    "thermal_resistance": 0.7339680099390375,
+    "pressure_drop": 0.10036403093547007,
+    "temperature_nonuniformity": 0.7906080188033232,
+    "risk_score": 0.11808575998887137,
+    "max_regret": 0.3678651417726662
+  },
+  "runtime_seconds": 7.330988700006856
+}

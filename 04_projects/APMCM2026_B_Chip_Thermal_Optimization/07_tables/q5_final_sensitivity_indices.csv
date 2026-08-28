@@ -1,0 +1,19 @@
+design,design_label,parameter,parameter_label,target,target_label,normalized_sensitivity,available_directions
+q3_balanced,Q3 综合最优,pin_width_ratio,针肋宽度比 $a$,thermal_resistance,热阻 $R^*$,0.017074398569403907,2
+q3_balanced,Q3 综合最优,pin_width_ratio,针肋宽度比 $a$,pressure_drop,压降 $\Delta p^*$,0.3588730475225991,2
+q3_balanced,Q3 综合最优,pin_width_ratio,针肋宽度比 $a$,temperature_nonuniformity,温度非均匀性 $U^*$,0.01868513359231454,2
+q3_balanced,Q3 综合最优,manifold_depth_ratio,歧管深高比 $b$,thermal_resistance,热阻 $R^*$,0.14700323894572123,1
+q3_balanced,Q3 综合最优,manifold_depth_ratio,歧管深高比 $b$,pressure_drop,压降 $\Delta p^*$,0.9335989712404509,1
+q3_balanced,Q3 综合最优,manifold_depth_ratio,歧管深高比 $b$,temperature_nonuniformity,温度非均匀性 $U^*$,0.14474618647191279,1
+q3_balanced,Q3 综合最优,pin_rows,针肋排数 $n$,thermal_resistance,热阻 $R^*$,0.029873947838285057,2
+q3_balanced,Q3 综合最优,pin_rows,针肋排数 $n$,pressure_drop,压降 $\Delta p^*$,0.3407177487693863,2
+q3_balanced,Q3 综合最优,pin_rows,针肋排数 $n$,temperature_nonuniformity,温度非均匀性 $U^*$,0.0707267232467002,2
+q4_preference_robust,Q4 偏好鲁棒,pin_width_ratio,针肋宽度比 $a$,thermal_resistance,热阻 $R^*$,0.0174692909121691,2
+q4_preference_robust,Q4 偏好鲁棒,pin_width_ratio,针肋宽度比 $a$,pressure_drop,压降 $\Delta p^*$,0.509465769647326,2
+q4_preference_robust,Q4 偏好鲁棒,pin_width_ratio,针肋宽度比 $a$,temperature_nonuniformity,温度非均匀性 $U^*$,0.002687429530615929,2
+q4_preference_robust,Q4 偏好鲁棒,manifold_depth_ratio,歧管深高比 $b$,thermal_resistance,热阻 $R^*$,0.14302378042854436,1
+q4_preference_robust,Q4 偏好鲁棒,manifold_depth_ratio,歧管深高比 $b$,pressure_drop,压降 $\Delta p^*$,0.8643262371695773,1
+q4_preference_robust,Q4 偏好鲁棒,manifold_depth_ratio,歧管深高比 $b$,temperature_nonuniformity,温度非均匀性 $U^*$,0.12801993153993577,1
+q4_preference_robust,Q4 偏好鲁棒,pin_rows,针肋排数 $n$,thermal_resistance,热阻 $R^*$,0.017958621790029865,2
+q4_preference_robust,Q4 偏好鲁棒,pin_rows,针肋排数 $n$,pressure_drop,压降 $\Delta p^*$,0.3995124407480791,2
+q4_preference_robust,Q4 偏好鲁棒,pin_rows,针肋排数 $n$,temperature_nonuniformity,温度非均匀性 $U^*$,0.09100769825008845,2

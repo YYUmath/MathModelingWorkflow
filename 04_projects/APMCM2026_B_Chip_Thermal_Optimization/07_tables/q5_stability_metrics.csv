@@ -1,0 +1,13 @@
+tolerance,tolerance_pct,design,design_label,role,max_tail_deterioration_95_pct,governing_tail_target,governing_tail_target_label,max_conditional_cv_pct,governing_cv_target,domain_escape_pct
+0.01,1.0,interior_b_reference,内部深高比参考,boundary_reference,1.0629570717629069,pressure_drop,压降 $\Delta p^*$,0.6738457381883483,pressure_drop,0.0
+0.01,1.0,q3_balanced,Q3综合最优,main_design,1.0355326436853787,pressure_drop,压降 $\Delta p^*$,0.3355363217967831,pressure_drop,49.15833333333333
+0.01,1.0,q3_observed_backup,Q3已观测层备选,main_design,1.0077576805089001,pressure_drop,压降 $\Delta p^*$,0.3153160628742617,pressure_drop,49.38333333333333
+0.01,1.0,q4_preference_robust,Q4偏好鲁棒,main_design,1.0756487604621299,pressure_drop,压降 $\Delta p^*$,0.3806957829289249,pressure_drop,50.366666666666674
+0.03,3.0,interior_b_reference,内部深高比参考,boundary_reference,3.3171294767379735,pressure_drop,压降 $\Delta p^*$,2.051503375363758,pressure_drop,0.0
+0.03,3.0,q3_balanced,Q3综合最优,main_design,3.1364241360778076,pressure_drop,压降 $\Delta p^*$,1.0024980973270772,pressure_drop,50.083333333333336
+0.03,3.0,q3_observed_backup,Q3已观测层备选,main_design,2.9997770251026066,pressure_drop,压降 $\Delta p^*$,0.9232328624528598,pressure_drop,49.6
+0.03,3.0,q4_preference_robust,Q4偏好鲁棒,main_design,3.2609400758778753,pressure_drop,压降 $\Delta p^*$,1.138789263320015,pressure_drop,49.725
+0.05,5.0,interior_b_reference,内部深高比参考,boundary_reference,5.681683732489662,pressure_drop,压降 $\Delta p^*$,3.3658233921992076,pressure_drop,0.0
+0.05,5.0,q3_balanced,Q3综合最优,main_design,5.205976722657905,pressure_drop,压降 $\Delta p^*$,1.650585476715798,pressure_drop,50.175000000000004
+0.05,5.0,q3_observed_backup,Q3已观测层备选,main_design,5.08307230192792,pressure_drop,压降 $\Delta p^*$,1.527675322310009,pressure_drop,49.958333333333336
+0.05,5.0,q4_preference_robust,Q4偏好鲁棒,main_design,5.421038148167045,pressure_drop,压降 $\Delta p^*$,1.8634172328235068,pressure_drop,49.80833333333333

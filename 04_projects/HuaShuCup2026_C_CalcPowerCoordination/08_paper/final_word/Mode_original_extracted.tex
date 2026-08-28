@@ -1,0 +1,3316 @@
+%! Mode:: "TeX:UTF-8"
+%! TEX program = xelatex
+\PassOptionsToPackage{quiet}{xeCJK}
+\documentclass[withoutpreface,bwprint]{cumcmthesis}
+\usepackage{graphicx}  % 插入图片需要的宏包
+\usepackage{pdfpages}
+\usepackage{caption}   % 自定义图表标题格式的宏包
+% 使用ctex宏包支持中文
+\usepackage{ctex}
+\usepackage{fontspec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{newtxmath}  %两种使用Times New Roman 字体的方法
+%\usepackage{newtxmath}  %使用Times New Roman 字体的方法
+%\usepackage{mathptmx}%使用Times New Roman 字体的方法
+%\usepackage{txfonts}%使用Times New Roman 字体的方法,全部注释掉也行。
+\setlength{\heavyrulewidth}{1.5pt} % 设置顶部和底部线条的粗细
+\setlength{\lightrulewidth}{1pt} % 设置中间线条的粗细
+\usepackage{multirow}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{threeparttable}
+\usepackage[numbers,sort&compress]{natbib}  % 文献管理宏包
+\usepackage[framemethod=TikZ]{mdframed}  % 框架宏包
+\usepackage{url}  % 网页链接宏包
+\usepackage{listings}
+\usepackage{array}
+\usepackage{subcaption}  % 子图宏包
+\usepackage{multirow}    % 必加，支持 \multirow
+\usepackage{makecell}    % 必加，支持 \makecell
+\usepackage{booktabs}    % 可选，美化三线表（如果用了 \toprule 等）
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 代码格式设置,代码的设置与具体的编程语言有关，比赛时上网搜素即可
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{lightred}{RGB}{255, 182, 193}
+\definecolor{editorOcher}{RGB}{255, 165, 0}
+
+% Matlab代码样式，和Python保持一致并使用标准颜色
+\lstdefinestyle{matlabstyle} {%
+    language=Matlab,
+    literate=%
+    *{0}{{{\color{lightred}0}}}1
+    {1}{{{\color{lightred}1}}}1
+    {2}{{{\color{lightred}2}}}1
+    {3}{{{\color{lightred}3}}}1
+    {4}{{{\color{lightred}4}}}1
+    {5}{{{\color{lightred}5}}}1
+    {6}{{{\color{lightred}6}}}1
+    {7}{{{\color{lightred}7}}}1
+    {8}{{{\color{lightred}8}}}1
+    {9}{{{\color{lightred}9}}}1,
+    basicstyle=\footnotesize, %改代码字体大小
+    numbers=left,               % Ort der Zeilennummern
+    numbersep=5pt,              % Abstand der Nummern zum Text
+    tabsize=4,                  % Groesse von Tabs
+    extendedchars=true,         %
+    breaklines=true,            % Zeilen werden Umgebrochen
+    keywordstyle=\color{blue}\bfseries,
+    frame=b,
+    commentstyle=\color{dkgreen}\itshape,
+    stringstyle=\color{mauve}, % Farbe der String
+    showspaces=false,           % Leerzeichen anzeigen ?
+    showtabs=false,             % Tabs anzeigen ?
+    xleftmargin=17pt,
+    framexleftmargin=17pt,
+    framexrightmargin=5pt,
+    framexbottommargin=4pt,
+    showstringspaces=false,      % Leerzeichen in Strings anzeigen ?
+}%
+
+\lstdefinestyle{pythonstyle} {%
+    language=python,
+    literate=%
+    *{0}{{{\color{lightred}0}}}1
+    {1}{{{\color{lightred}1}}}1
+    {2}{{{\color{lightred}2}}}1
+    {3}{{{\color{lightred}3}}}1
+    {4}{{{\color{lightred}4}}}1
+    {5}{{{\color{lightred}5}}}1
+    {6}{{{\color{lightred}6}}}1
+    {7}{{{\color{lightred}7}}}1
+    {8}{{{\color{lightred}8}}}1
+    {9}{{{\color{lightred}9}}}1,
+    basicstyle=\small, %改代码字体大小
+    numbers=left,               % Ort der Zeilennummern
+    numbersep=5pt,              % Abstand der Nummern zum Text
+    tabsize=4,                  % Groesse von Tabs
+    extendedchars=true,         %
+    breaklines=true,            % Zeilen werden Umgebrochen
+    keywordstyle=\color{blue}\bfseries,
+    frame=b,
+    commentstyle=\color{brown}\itshape,
+    stringstyle=\color{editorOcher}, % Farbe der String
+    showspaces=false,           % Leerzeichen anzeigen ?
+    showtabs=false,             % Tabs anzeigen ?
+    xleftmargin=17pt,
+    framexleftmargin=17pt,
+    framexrightmargin=5pt,
+    framexbottommargin=4pt,
+    showstringspaces=false,      % Leerzeichen in Strings anzeigen ?
+}%
+\definecolor{matlabpink}{rgb}{1.0, 0.4, 0.7} % Matlab粉色
+% Lingo代码样式
+\lstdefinestyle{lingostyle} {%
+    language=Lingo,
+    morekeywords={MODEL, END, SETS, DATA, ENDDATA, MIN, MAX, SUM, FOR, TO, ENDSETS,
+                  @FOR, @SUM, @OLE, @IF, @BIN, @GIN, @qrand}, % 添加新的关键字
+    keywordstyle=\color{blue}\bfseries, % 关键字颜色
+    comment=[l]{!},                      % 设置注释符号
+    commentstyle=\color{dkgreen}\itshape, % 注释颜色
+    stringstyle=\color{mauve},            % 字符串颜色
+    basicstyle=\small, % %改代码字体大小
+    numbers=left,             % 行号位置
+    numbersep=5pt,            % 行号距正文距离
+    tabsize=4,                % Tab 宽度
+    frame=b,
+    breaklines=true,          % 自动换行
+    showspaces=false,         % 不显示空格
+    showstringspaces=false,   % 不显示字符串中的空格
+    showtabs=false,           % 不显示 Tab
+    xleftmargin=17pt,
+    framexleftmargin=17pt,
+    framexrightmargin=5pt,
+    framexbottommargin=4pt,
+    % 更多分隔符设置，保留单引号并高亮内容
+    morestring=[b]', % 识别单引号包围的字符串
+    moredelim=[s][\color{matlabpink}]{'}{'}, % 高亮单引号包围的内容
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 正文
+
+\begin{document}
+
+% ==================================================
+% 第一页：插入 Word 导出的摘要 PDF
+% ==================================================
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}}
+]{摘要.pdf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\tableofcontents  % 目录
+%\newpage
+
+% ==================================================
+% 正文从第 2 页开始
+% ==================================================
+
+\setcounter{page}{2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==================================================
+% 二、问题重述
+% ==================================================
+% ==================================================
+% 一、问题重述
+% ==================================================
+
+\section{问题重述}
+
+\subsection{问题背景}
+
+随着AI任务规模不断扩大，不同类型任务在GPU需求、时延要求和调度弹性方面差异明显。同时，各区域的电价、碳强度、新能源出力及储能条件存在差异，因此有必要统筹算力调度与能源运行，研究低成本、低碳的算--储--电协同优化问题。
+
+\subsection{问题要求}
+
+根据题目给定的任务数据、区域资源参数及逐时能源数据，需要解决以下问题：
+
+\noindent\textbf{问题一：}
+分析不同区域和任务类型的GPU需求特征，预测未来24小时GPU需求；在满足任务时限、网络时延及资源容量约束的条件下，完成基础算力调度。
+
+\noindent\textbf{问题二：}
+在储能运行状态保持不变的条件下，通过调整任务执行区域和开工时刻，优化算力负荷的时空分布，并分析运行成本、碳排放、网络时延及新能源利用率。
+
+\noindent\textbf{问题三：}
+在任务调度和逐时负荷已知的基础上，优化储能充放电及能源分配策略，分析其对运行成本、碳排放、区域峰值净购电功率和负荷波动的影响。
+
+\noindent\textbf{问题四：}
+综合任务调度与储能运行，建立算--储--电联合优化模型，并分析碳预算、电价机制和新能源波动等因素对系统协同运行的影响。
+
+\section{模型假设与符号说明}
+
+\subsection{模型假设}
+
+为便于模型建立与求解，并结合题目给定条件，作如下合理假设：
+
+\begin{enumerate}
+    \item \textbf{网络条件确定性假设。}
+    假设研究时域内区域间网络时延保持稳定，不考虑网络拥塞及突发通信故障。所有任务均严格满足网络SLA及最晚完成期限。
+
+    \item \textbf{能源参数确定性假设。}
+    除专门设置的敏感性情景外，各区域逐时电价、购电碳强度及可用新能源出力均视为已知确定量，不考虑其预测误差和随机扰动。
+
+    \item \textbf{储能运行假设。}
+    储能按照附件给定的容量、充放电功率、效率及SOC边界运行。问题二保持附件给定的储能轨迹不变；问题三和问题四允许优化储能运行策略，但均需满足终端SOC回补要求。
+
+\end{enumerate}
+
+\subsection{符号说明}
+
+本文涉及的主要符号及其含义如表~\ref{tab:symbols}所示
+\begin{table}[H]
+\centering
+\caption{主要符号说明}
+\label{tab:symbols}
+
+\zihao{5}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{0.96\textwidth}
+{
+>{\centering\arraybackslash}p{0.18\textwidth}
+C
+>{\centering\arraybackslash}p{0.18\textwidth}
+}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{单位} \\
+\midrule
+
+$\mathcal I$
+& AI任务集合
+& -- \\
+
+$\mathcal R$
+& 数据中心区域集合
+& -- \\
+
+$\mathcal K$
+& AI任务类型集合
+& -- \\
+
+$a_i$
+& 任务$i$的到达时刻
+& h \\
+
+$p_i$
+& 任务$i$的持续时间
+& h \\
+
+$g_i$
+& 任务$i$所需GPU数量
+& GPU \\
+
+$D_i$
+& 任务$i$的最晚完成时刻
+& h \\
+
+$L_{o_i,r}$
+& 来源区域$o_i$至执行区域$r$的网络时延
+& ms \\
+
+$x_{i,r,\tau}$
+& 任务$i$在区域$r$、时刻$\tau$开工的0--1变量
+& -- \\
+
+$G_{r,t}$
+& 区域$r$在时刻$t$的GPU占用量
+& GPU \\
+
+$P_{r,t}^{fac}$
+& 区域$r$在时刻$t$的设施侧负荷
+& MW \\
+
+$A_{r,t}$
+& 区域$r$在时刻$t$的可用新能源功率
+& MW \\
+
+$P_{r,t}^{grid}$
+& 区域$r$在时刻$t$的市电购电功率
+& MW \\
+
+$P_{r,t}^{dis}$
+& 储能放电功率
+& MW \\
+
+$S_{r,t}$
+& 区域$r$在时刻$t$的储能SOC
+& MWh \\
+
+$c_{r,t}$
+& 区域$r$在时刻$t$的购电价格
+& CNY/MWh \\
+
+$\mathrm{CI}_{r,t}$
+& 区域$r$在时刻$t$的市电碳强度
+& $\mathrm{tCO_2/MWh}$ \\
+
+$\eta$
+& 新能源利用率
+& \% \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================================================
+% 三、问题分析
+% ==================================================
+
+% ==================================================
+% 二、问题分析
+% ==================================================
+
+\section{问题分析}
+
+\subsection{问题一分析与建模思路}
+
+问题一包含GPU需求预测与基础算力调度两个相互衔接的部分。对于需求预测，首先从区域和任务类型两个维度分析GPU需求差异，并构造18条“区域--任务类型”小时级需求序列；随后通过平稳性、自相关和周期性分析识别序列特征，据此构造候选预测特征，并通过验证集比较确定适用于未来24小时需求预测的模型。对于基础算力调度，需要同时处理历史任务形成的继承资源占用和第2376--2399小时新到达任务。为此，以第2376小时为调度起点，首先重建历史任务形成的边界资源状态；随后在网络SLA、完成期限、GPU容量及功率容量等约束下，根据三类任务不同的时延敏感性实施分级调度，并对第2400--2405小时跨时任务进行末端结清。
+
+
+\subsection{问题二分析与建模思路}
+
+问题二的核心是实现算力负荷与区域能源条件的时空匹配。首先，根据任务GPU需求、单位GPU功率及区域PUE，将任务调度方案逐层映射为GPU占用、AI IT负荷和设施侧负荷。由于本问仅调整任务调度而不改变附件给定的储能运行轨迹，因此将GridCharge从基准总购电中剥离，并建立具有基准保持性的边际能源结算机制，以准确核算任务迁移和移时引起的边际能源变化。在此基础上，以任务执行区域和开工时刻为核心决策，通过跨区域迁移和跨时段调整改变设施负荷分布。考虑运行成本、购电碳排放和新能源利用率之间可能存在权衡，本文采用$\varepsilon$-约束方法，以购电碳排放最小化为主目标，并将运行成本和新能源利用率分别设置为成本上界约束和利用率下界约束，同时以平均归一化网络时延评价服务性能。针对全量任务形成的大规模组合优化问题，采用“可行初始解构造--局部搜索改进--大邻域搜索（LNS）”的分层启发式算法进行求解，并通过小规模精确枚举验证模型与算法的有效性。
+
+
+\subsection{问题三分析与建模思路}
+
+问题三中任务执行方案及设施侧负荷已经确定，因此优化重点由任务侧转向能源侧。储能当前时段的充放电行为会改变下一时段SOC，并进一步影响后续可用容量，因此各时段决策不能相互独立。若仅采用逐时贪心策略，容易忽略未来能源状态及终端SOC回补要求，甚至可能将局部净购电波动转移至其他时段。因此，本文从全周期角度联合优化新能源分配、市电购售和储能充放电。以运行净成本、购电碳排放、六区域峰值正向净购电功率之和及净购电波动最小化为目标，在设施供电平衡、新能源分配、SOC状态转移、储能运行边界及终端SOC回补等约束下，建立全周期储能协同多目标优化模型。针对不同目标量纲不一致的问题，分别求解四个单目标最优锚点并构造收益矩阵，再按照各指标的可改善跨度进行归一化，通过最小化归一化损失确定多目标平衡方案。模型整体保持连续线性结构，可采用HiGHS求解器进行全周期优化。
+
+
+\subsection{问题四分析与建模思路}
+
+问题二主要从任务侧优化算力负荷分布，问题三则在固定任务负荷下优化能源运行，二者尚未形成统一的联合决策。实际上，任务执行区域和开工时刻会改变区域逐时设施负荷，而设施负荷的变化又会重新影响储能充放电、新能源分配及购售电策略。因此，本文以设施负荷
+$P_{r,t}^{fac}(\boldsymbol{x})$
+为耦合接口，将任务调度和能源运行统一纳入算--储--电联合优化框架。联合模型同时包含任务执行区域、开工时刻等0--1变量，以及储能、新能源和购售电等连续变量。若将全量任务和全时域能源变量一次性纳入完整MILP，模型规模较大。考虑到任务调度方案给定后，能源侧可转化为连续线性规划，本文采用“任务侧有限候选搜索--能源侧LP精确复核”的分解协调算法。任务侧生成弹性任务的迁移与移时候选，能源侧针对调整后的设施负荷重新求解全周期能源运行方案，并依据完整能源账本评价任务调整效果。进一步通过碳预算、电价机制和新能源时序波动等情景，分析不同能源环境下算力柔性与储能柔性的协同调节规律。
+
+全文的流程图如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{绘图10总.pdf}
+    \caption{流程图}
+    \label{流程图}
+\end{figure}
+
+\section{问题一模型建立与求解}
+以下是问题一的完整思维框架：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{绘图1(2)(1).pdf}
+   \caption{问题一思维框架}
+    \label{问题一思维框架}
+\end{figure}
+
+
+
+\subsection{GPU需求特征分析}
+
+为全面刻画AI工作负载的算力需求特征，本文对第0--2399小时的全部任务进行描述性统计，分别从任务类型、区域分布两个维度分析GPU需求的结构特征。该部分全样本数据仅用于总体特征分析，不参与后续预测模型的训练与参数选择。
+
+\subsubsection{不同任务类型的GPU需求特征}
+
+首先对三类AI任务的GPU需求进行描述性统计，结果如表~\ref{tab:gpu_type_stat}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同任务类型GPU描述性统计特征}
+\label{tab:gpu_type_stat}
+
+\renewcommand{\arraystretch}{0.88} % 缩小行间距
+
+\begin{tabular*}{0.92\textwidth}{@{\extracolsep{\fill}}cccccc}
+\toprule
+任务类型 & 任务数量 & 数量占比 & 均值 & 标准差 & 最大值 \\
+\midrule
+AI训练   & 16559 & 33.12\% & 71.28 & 32.60 & 127 \\
+批量推理 & 16717 & 33.43\% & 13.52 & 5.75  & 23  \\
+实时推理 & 16724 & 33.45\% & 4.02  & 2.00  & 7   \\
+\bottomrule
+\end{tabular*}
+\end{table}
+由表~2可知，三类任务在数量上基本均衡，均约占总任务数的33\%，但GPU需求规模差异显著。AI训练任务平均GPU需求为71.28，约为实时推理任务的17.7倍，表明其是系统算力负荷的主要来源；实时推理任务虽然单任务GPU需求较小，但任务数量较多，因此需要在调度过程中优先保障其时延约束。由此可见，不同任务类型具有明显的算力需求异质性。
+\subsubsection{不同区域的GPU需求特征}
+
+进一步按照来源区域和任务类型对历史任务进行交叉统计，结果如图~\ref{fig:region_type_gpu}所示。
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{2a6372f5ec725dc5a5d2938ce4edc686.png}
+    \caption{不同区域与任务类型的GPU需求分布}
+    \label{fig:region_type_gpu}
+\end{figure}
+由图~\ref{fig:region_type_gpu}可以看出，RegionD–F 的 AI 训练任务需求明显高于 RegionA–C，而实时推理任务则主要集中在 RegionA–C，批量推理任务的区域差异相对较小。同时，AI 训练任务的单任务 GPU 需求显著高于两类推理任务。总体而言，系统 GPU 需求呈现出明显的区域差异和任务类型差异。
+
+
+\subsection{短期GPU需求预测模型}
+\subsubsection{预测对象与数据划分}
+记$\mathcal I$为全部AI任务集合。设区域集合为 $\mathcal{R}$，任务类型集合为 $\mathcal{K}$。定义区域 $r$、任务类型 $k$ 在第 $t$ 小时新到达任务产生的GPU需求为
+\begin{equation}
+y_{r,k}(t)
+=
+\sum_{\substack{
+i\in\mathcal{I}:\\
+o_i=r,\;k_i=k,\;a_i=t
+}}
+g_i ,
+\label{eq:gpu_demand_series}
+\end{equation}
+其中，$g_i$ 为任务 $i$ 的GPU需求，$o_i$、$k_i$ 和 $a_i$ 分别表示任务来源区域、任务类型和到达时刻。由此形成的 18 条序列覆盖第 0 至 2375 小时，长度约为 2376 个时间点。
+
+为避免未来信息泄漏，按照时间顺序划分训练、验证和测试数据，具体如表~\ref{tab:data_split}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{预测模型数据集划分}
+\label{tab:data_split}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{0.85\textwidth}{@{\extracolsep{\fill}}ccc}
+\toprule
+阶段 & 时间范围 & 用途 \\
+\midrule
+初始训练 & 0--2351 & 候选模型拟合 \\
+调参验证 & 2352--2375 & 模型选择与参数确定 \\
+最终测试 & 2376--2399 & 未来24小时预测评价 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+模型确定后，选择训练集与验证集合并重新训练。
+
+
+\subsubsection{GPU需求序列特征诊断}
+
+在建立预测模型前，为避免验证集和测试集信息提前参与模型设计，本文仅利用第0–2351小时的训练集数据，对GPU需求序列的平稳性、滞后相关性及周期特征进行分析，以确定是否需要差分处理，并为后续特征构造提供依据。
+
+\textbf{（1）平稳性检验}
+
+为判断GPU需求序列是否需要差分处理，本文对18条“区域--任务类型”分层序列进行ADF单位根检验。其检验方程为
+\begin{equation}
+\Delta y_{r,k}(t)
+=
+\alpha+\rho y_{r,k}(t-1)
++\sum_{j=1}^{p}\phi_j\Delta y_{r,k}(t-j)
++\varepsilon_t .
+\label{eq:adf}
+\end{equation}
+
+检验结果表明，18条序列均在1\%显著性水平下拒绝单位根原假设，正文选取4条代表性序列列于表~\ref{tab:adf_result}。
+
+\begin{table}[H]
+\centering
+\caption{代表性GPU需求序列ADF检验结果}
+\label{tab:adf_result}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{0.92\textwidth}
+{@{\extracolsep{\fill}}cccccc}
+\toprule
+区域 & 任务类型 & ADF统计量 & P-value & 1\%临界值 & 结论 \\
+\midrule
+RegionA & 实时推理 & -46.8315 & $<0.0001$ & -3.4331 & 平稳 \\
+RegionB & 批量推理 & -36.1538 & $<0.0001$ & -3.4331 & 平稳 \\
+RegionD & AI训练   & -46.8525 & $<0.0001$ & -3.4331 & 平稳 \\
+RegionE & 实时推理 & -25.9026 & $<0.0001$ & -3.4331 & 平稳 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{（2）自相关与周期性分析}
+
+在此基础上，对三类任务的区域汇总序列进行自相关分析，如图\ref{3}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{fig4_2_timeseries_acf_by_type.png}
+    \caption{三类任务GPU需求的时序与自相关特征}
+    \label{3}
+\end{figure}
+由图\ref{3}可知，三类任务需求均围绕相对稳定水平波动，除少数短期滞后外，大部分ACF系数接近零；24、48和168小时处未出现一致且突出的自相关峰值，说明数据中\textbf{不存在十分稳定的固定日周期或周周期结构}。
+
+为进一步考察不同时间位置是否存在稳定的需求水平差异，本文分别计算三类任务在一天24个小时位置和一周168个小时位置上的平均GPU需求，并进行归一化处理，如图\ref{1}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{dca1c89721111dd1d40fd0ab6e9d3eb1.png}
+    \caption{按小时相位均值/全周期均值 + 周相位均值图}
+    \label{1}
+\end{figure}
+由图\ref{1}可见，三类任务在不同小时及周内位置上的相对需求总体围绕1上下波动，未形成持续稳定的高需求或低需求时段。其中，AI Training在部分时间位置上的波动相对较大，而两类推理任务整体较为平稳。
+
+\subsubsection{预测特征构造}
+基于上述时序诊断结果，本文不对GPU需求预设强趋势或固定周期结构，而从历史状态、局部统计、时间位置及分层属性四个方面构造候选预测特征。对于预测时刻$t$，所有特征均仅利用该时刻之前可以获得的信息，具体包括：
+\begin{enumerate}
+    \item \textbf{滞后项：}
+    $y_{r,k}(t-1)$、$y_{r,k}(t-2)$、$y_{r,k}(t-3)$、$y_{r,k}(t-6)$、
+    $y_{r,k}(t-12)$、$y_{r,k}(t-24)$、$y_{r,k}(t-48)$和
+    $y_{r,k}(t-168)$；
+
+    \item \textbf{滚动统计：}
+    过去$6$、$12$、$24$和$168$小时需求的均值、标准差及最大值；
+
+    \item \textbf{时间编码：}
+    小时位置的正余弦编码
+    $\sin(2\pi h_t/24)$、$\cos(2\pi h_t/24)$，
+    以及星期位置对应的周期编码；
+
+    \item \textbf{分层标识：}
+    区域与任务类型的独热编码。
+\end{enumerate}
+其中，24、48和168小时滞后项仅作为候选特征，其实际预测贡献由验证集结果进一步确定。
+
+\subsubsection{预测模型比较与选择}
+
+前述时序诊断表明，GPU需求序列整体平稳，但线性自相关较弱，且未表现出稳定的日周期或周周期，因此，本文不再将ARIMA/SARIMA和Prophet作为主要候选模型。
+本文设置历史均值模型和24小时季节朴素模型作为基准模型，
+并选取Ridge回归、随机森林（RF）、LightGBM和XGBoost作为候选预测模型，分别考察水平基准、线性关系及非线性特征交互的预测能力。
+
+考虑AI训练任务的GPU需求规模明显高于两类推理任务，为避免单一任务类型主导总体误差，定义任务类型$k$在时刻$t$的全网GPU需求及其预测值为
+\begin{equation}
+Y_k(t)
+&=\sum_{r\in\mathcal R}y_{r,k}(t),\hat Y_k(t)
+&=\sum_{r\in\mathcal R}\hat y_{r,k}(t).
+
+\end{equation}
+
+以三类任务等权的MWAPE作为模型选型主指标：
+\begin{equation}
+\left\{
+\begin{aligned}
+\mathrm{WAPE}_k
+&=
+\frac{
+\sum_{t\in\mathcal T_v}
+\left|Y_k(t)-\hat Y_k(t)\right|
+}{
+\sum_{t\in\mathcal T_v}Y_k(t)
+},\\
+\mathrm{MWAPE}
+&=
+\frac{1}{3}
+\sum_{k\in\mathcal K}\mathrm{WAPE}_k,
+\end{aligned}
+\right.
+\label{eq:forecast_metric}
+\end{equation}
+其中，$\mathcal T_v=\{2352,\ldots,2375\}$为验证集。同时计算区域--任务类型细粒度WAPE、MAE和RMSE。各候选模型在验证集上的预测结果如表~\ref{tab:model_compare}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同预测方法在验证集上的性能比较（2352--2375小时）}
+\label{tab:model_compare}
+
+\renewcommand{\arraystretch}{1.08}
+
+\begin{tabular*}{0.96\textwidth}
+{@{\extracolsep{\fill}}ccccc}
+\toprule
+模型
+& 任务类型总量MWAPE
+& 细粒度WAPE
+& MAE
+& RMSE \\
+\midrule
+
+XGBoost
+& \textbf{32.57\%}
+& \textbf{72.72\%}
+& \textbf{23.793}
+& 45.513 \\
+
+随机森林（RF）
+& 33.66\%
+& 73.11\%
+& 23.921
+& 46.012 \\
+
+历史均值
+& 33.68\%
+& 72.78\%
+& 23.811
+& 45.852 \\
+
+LightGBM
+& 34.70\%
+& 72.93\%
+& 23.861
+& \textbf{45.391} \\
+
+Ridge回归
+& 34.94\%
+& 73.14\%
+& 23.931
+& 45.626 \\
+
+24小时季节朴素
+& 48.27\%
+& 109.57\%
+& 35.850
+& 69.925 \\
+
+\bottomrule
+\end{tabular*}
+\end{table}
+
+由表~\ref{tab:model_compare}可知，XGBoost在任务类型总量MWAPE、细粒度WAPE和MAE三项指标上均取得最优结果；其RMSE为45.513，仅略高于LightGBM回归的45.391。综合来看，XGBoost在总体需求预测和18条区域--任务类型分层序列上的表现均较为稳定，因此最终选取\textbf{XGBoost}作为短期GPU需求预测模型。
+
+此外，随机森林和历史均值的MWAPE分别为33.66\%和33.68\%，与XGBoost差距较小，说明该数据中可稳定提取的短期规律相对有限。24小时季节朴素模型的MWAPE和细粒度WAPE分别达到48.27\%和109.57\%，显著高于其他模型，与前述GPU需求缺乏稳定日周期的时序诊断结果相一致。
+
+
+\subsubsection{未来24小时GPU需求预测结果}
+
+模型确定后，利用第0--2375小时数据重新训练XGBoost，并对第2376--2399小时进行24小时递推预测。测试集任务类型总量MWAPE为31.69\%，区域--任务类型细粒度WAPE为65.02\%，MAE为26.262。测试集仅用于评价模型的泛化性能，不再参与模型选型。
+
+为反映预测结果的波动范围，本文根据验证集预测残差的经验分位数构造75\%和90\%误差带。该区间用于描述有限样本下预测误差的经验范围，不作严格概率置信区间解释。三类任务的实际需求、预测结果及经验误差带如图~\ref{fig:xgb_forecast}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{figF_XGB_type_total_forecast.png}
+   \caption{XGBoost未来24小时GPU需求预测及经验误差区间}
+    \label{fig:xgb_forecast}
+\end{figure}
+
+由图~\ref{fig:xgb_forecast}可知，AI训练、批量推理和实时推理的WAPE分别为31.2\%、24.7\%和39.1\%。其中，批量推理预测误差最低，而实时推理由于需求规模较小且小时级随机波动更明显，预测误差相对较高。总体来看，XGBoost能够较好刻画三类任务的需求中心水平，但对个别突发尖峰的跟踪仍存在一定偏差。
+
+上述结果与前述自相关和周期性分析相一致：GPU任务到达具有较强的短期随机波动，而稳定周期性信息相对有限。因此，预测结果更适合用于刻画未来24小时总体算力需求水平及波动范围，为后续基础算力调度提供需求侧参考。
+
+\subsection{基础算力调度模型}
+
+针对不同AI任务在网络时延、开工时间及资源占用上的差异，本文建立任务级基础算力调度模型。首先构造满足任务到达、网络SLA及完成期限的可行方案，随后在GPU容量和数据中心功率约束下，采用两阶段确定性列表调度算法完成任务安排。
+\subsubsection{任务集合与时间参数}
+
+\noindent\textbf{（1）任务集合}
+
+记实时推理、批量推理和AI训练任务集合分别为
+$\mathcal I_{\mathrm{RT}}$、$\mathcal I_{\mathrm{BI}}$和
+$\mathcal I_{\mathrm{AT}}$。其中，批量推理和AI训练允许延迟开工，
+统称为弹性任务：
+\begin{equation}
+\mathcal I_{\mathrm{flex}}
+=
+\mathcal I_{\mathrm{BI}}
+\cup
+\mathcal I_{\mathrm{AT}}.
+\end{equation}
+
+按照任务到达时刻，将历史任务和正式阶段待调度任务分别定义为
+\begin{equation}
+\left\{
+\begin{aligned}
+\mathcal I_{\mathrm{his}}
+&=\{i:a_i<2376\},\\
+\mathcal I_{\mathrm{dec}}
+&=\{i:2376\le a_i\le2399\}.
+\end{aligned}
+\right.
+\label{eq:task_set}
+\end{equation}
+
+其中，$\mathcal I_{\mathrm{his}}$用于第一阶段边界状态重建，
+$\mathcal I_{\mathrm{dec}}$为第二阶段实际进行调度决策的任务集合。
+
+
+\noindent\textbf{（2）任务时间参数}
+
+记$a_i$、$o_i$、$k_i$和$g_i$分别为任务$i$的到达时刻、
+来源区域、任务类型和等效GPU需求。将任务持续时间$d_i$换算为小时，
+并定义有效最晚完成时刻：
+\begin{equation}
+\left\{
+\begin{aligned}
+p_i&=\frac{d_i}{60},\\
+D_i&=\min\{\ell_i,2406\},
+\end{aligned}
+\right.
+\label{eq:task_time}
+\end{equation}
+其中，$\ell_i$为任务原始最晚完成时刻。
+
+
+\noindent\textbf{（3）调度与收尾时域}
+
+问题一仅对第2376--2399小时实际到达的任务进行正式调度。
+考虑部分任务可能跨越第2399小时继续运行，定义任务到达时域和资源核算时域为
+\begin{equation}
+\left\{
+\begin{aligned}
+\mathcal T_a&=\{2376,\ldots,2399\},\\
+\mathcal H&=\{2376,\ldots,2405\},\\
+\mathcal H_{\mathrm{his}}&=\{0,1,\ldots,2405\}.
+\end{aligned}
+\right.
+\label{eq:time_horizon}
+\end{equation}
+
+其中，$\mathcal H$用于正式调度及末端结清阶段的资源核算，
+$\mathcal H_{\mathrm{his}}$用于第一阶段历史任务的边界状态重建。
+所有任务均须在第2406小时边界前完成。
+
+\subsubsection{跨小时资源占用建模}
+
+考虑任务持续时间可能为非整数小时，定义任务$i$在时刻$\tau$开工后
+与第$t$小时区间$[t,t+1)$的实际重叠比例为
+\begin{equation}
+\omega_{i,t}(\tau)
+=
+\max\left\{
+0,\,
+\min(t+1,\tau+p_i)-\max(t,\tau)
+\right\},
+\qquad
+0\le\omega_{i,t}(\tau)\le1.
+\label{eq:overlap}
+\end{equation}
+
+该系数用于计算任务在各小时内产生的等效GPU占用及功率负荷，
+并作为后续资源容量约束的基础。
+
+
+\subsubsection{可行调度方案集合}
+
+记$L_{o_i,r}$为任务由来源区域$o_i$调度至区域$r$时的网络时延，
+$L_i^{\max}$为任务$i$允许的最大网络时延。
+综合任务到达时间、网络SLA和完成期限，
+定义任务$i$的可行“执行区域--开工时刻”集合为
+\begin{equation}
+\mathcal F_i=
+\begin{cases}
+\left\{
+(r,\tau)\in\mathcal R\times\mathcal H:
+\tau=a_i,\;
+L_{o_i,r}\le L_i^{\max},\;
+\tau+p_i\le D_i
+\right\},
+& i\in\mathcal I_{\mathrm{RT}},
+\\[2mm]
+\left\{
+(r,\tau)\in\mathcal R\times\mathcal H:
+\tau\ge a_i,\;
+L_{o_i,r}\le L_i^{\max},\;
+\tau+p_i\le D_i
+\right\},
+& i\in\mathcal I_{\mathrm{flex}}.
+\end{cases}
+\label{eq:feasible_set}
+\end{equation}
+
+其中，实时推理任务必须到达即开工；
+批量推理和AI训练任务允许在完成期限内延迟执行。
+集合$\mathcal F_i$预先剔除了违反网络SLA、到达时间或完成期限的候选方案。
+
+\subsubsection{决策变量}
+
+对于待调度任务$i\in\mathcal I_{\mathrm{dec}}$，
+其调度决策包括执行区域$r$与开工时刻$\tau$。
+定义二元决策变量
+\begin{equation}
+x_{i,r,\tau}
+=
+\begin{cases}
+1, & \text{任务$i$在区域$r$、时刻$\tau$开工},\\
+0, & \text{其他}.
+\end{cases}
+\label{eq:decision_variable}
+\end{equation}
+
+其中，$r\in\mathcal R$，$\mathcal R$表示全部计算区域构成的集合。
+
+\subsubsection{约束条件}
+
+两个调度阶段均满足相同的任务可行性、GPU容量及功率约束。以下以正式调度阶段表示；第一阶段令背景占用为零，
+将$\mathcal I_{\mathrm{dec}}$替换为$\mathcal I_{\mathrm{his}}$，并将候选开工与资源核算时域$\mathcal H$替换为$\mathcal H_{\mathrm{his}}$；
+仅将历史任务在正式核算时域$\mathcal H$内形成的剩余占用记为继承负荷。
+
+\noindent\textbf{1. 任务唯一分配约束}
+
+每个待决策任务只能选择一个可行方案：
+\begin{equation}
+\sum_{(r,\tau)\in\mathcal F_i}x_{i,r,\tau}=1,
+\qquad i\in\mathcal I_{\mathrm{dec}}.
+\label{eq:unique_assignment}
+\end{equation}
+
+\noindent\textbf{2. GPU容量约束}
+
+记$B_{r,t}^{GPU}$为第一阶段历史任务形成的固定GPU继承占用，
+$G_r^{\max}$为区域$r$的GPU容量，则
+\begin{equation}
+\left\{
+\begin{aligned}
+G_{r,t}
+&=
+B_{r,t}^{GPU}
++
+\sum_{i\in\mathcal I_{\mathrm{dec}}}
+\sum_{\tau:(r,\tau)\in\mathcal F_i}
+g_i\omega_{i,t}(\tau)x_{i,r,\tau},\\
+G_{r,t}
+&\le G_r^{\max}.
+\end{aligned}
+\right.
+\qquad
+r\in\mathcal R,\ t\in\mathcal H.
+\label{eq:gpu_constraint}
+\end{equation}
+
+\noindent\textbf{3. IT与设施功率约束}
+
+记$q_{k_i}$为任务类型$k_i$对应的单位等效GPU功率，
+$B_{r,t}^{AI}$为历史任务形成的AI IT功率继承占用，
+$P_{r,t}^{N}$为固定Non-AI IT负荷，则
+\begin{equation}
+\left\{
+\begin{aligned}
+P_{r,t}^{AI}
+&=
+B_{r,t}^{AI}
++
+\sum_{i\in\mathcal I_{\mathrm{dec}}}
+\sum_{\tau:(r,\tau)\in\mathcal F_i}
+g_iq_{k_i}\omega_{i,t}(\tau)x_{i,r,\tau},\\
+P_{r,t}^{IT}
+&=P_{r,t}^{N}+P_{r,t}^{AI},\\
+P_{r,t}^{fac}
+&=\mathrm{PUE}_r P_{r,t}^{IT},\\
+P_{r,t}^{IT}
+&\le P_r^{IT,\max},\\
+P_{r,t}^{fac}
+&\le P_r^{fac,\max}.
+\end{aligned}
+\right.
+\qquad
+r\in\mathcal R,\ t\in\mathcal H.
+\label{eq:power_constraint}
+\end{equation}
+
+其中，$\mathrm{PUE}_r$为区域$r$的电能使用效率，
+$P_r^{IT,\max}$和$P_r^{fac,\max}$分别为IT功率和设施侧功率上限。
+
+\subsubsection{两阶段确定性列表调度算法}
+
+在上述硬约束下，采用两阶段确定性列表调度算法构造可行解。
+
+\noindent\textbf{（1）第一阶段：边界状态重建}
+
+历史任务$\mathcal I_{\mathrm{his}}$按照到达顺序进行确定性调度，以重建第2376小时的系统状态。其在正式调度时域内产生的继承负荷记为
+\[
+B_{r,t}^{GPU},\qquad B_{r,t}^{AI},
+\]
+并在第二阶段保持固定。
+
+\noindent\textbf{（2）第二阶段：分级任务调度}
+
+对$\mathcal I_{\mathrm{dec}}$按照延迟敏感程度依次调度：
+\begin{equation}
+\mathrm{RealTimeInference}
+\rightarrow
+\mathrm{BatchInference}
+\rightarrow
+\mathrm{AITraining}.
+\end{equation}
+
+同类任务优先处理时间余量
+\[
+s_i=D_i-a_i-p_i
+\]
+较小者；若时间余量相同，则优先处理GPU-hour $g_ip_i$较大的任务。具体规则为：
+
+\begin{itemize}
+\item \textbf{实时推理：} $\tau=a_i$，在可行区域中优先选择网络时延较小者；
+\item \textbf{批量推理：} 从最早合法时刻开始搜索，选择最早可行方案；
+\item \textbf{AI训练：} 遍历可行时间与区域，选择加入后综合资源压力最小的方案。
+\end{itemize}
+
+对于AI训练任务$i$的候选方案$(r,\tau)$，定义加入后的综合资源压力为
+\begin{equation}
+\rho_i(r,\tau)
+=
+\max_{t:\omega_{i,t}(\tau)>0}
+\left\{
+\frac{G_{r,t}+g_i\omega_{i,t}(\tau)}{G_r^{\max}},
+\frac{P_{r,t}^{IT}+g_iq_{k_i}\omega_{i,t}(\tau)}
+{P_r^{IT,\max}},
+\frac{P_{r,t}^{fac}+\mathrm{PUE}_r g_iq_{k_i}\omega_{i,t}(\tau)}
+{P_r^{fac,\max}}
+\right\}.
+\label{eq:resource_pressure}
+\end{equation}
+
+最终选择
+\begin{equation}
+(r_i^*,\tau_i^*)
+=
+\arg\min_{(r,\tau)\in\mathcal F_i^{\mathrm{res}}}
+\rho_i(r,\tau),
+\label{eq:training_choice}
+\end{equation}
+其中，$\mathcal F_i^{\mathrm{res}}$表示满足全部资源硬约束的候选方案集合。
+
+因此，硬约束用于判断任务方案是否可行，$\rho_i(r,\tau)$仅用于AI训练任务在多个可行方案之间进行选择。该算法属于确定性启发式列表调度，用于快速构造满足全部约束的基础调度方案。
+
+
+\subsubsection{基础调度结果与分析}
+\noindent\textbf{（1）任务调度结果与可行性}
+
+基于上述两阶段确定性列表调度算法，对第2376--2399小时实际到达任务进行调度。各任务的执行区域、开工时刻及持续时间如图~\ref{fig:gantt_q1}所示，其中红色虚线表示第2400小时，即正式24小时调度窗口与末端结清时域的分界。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{a65a1eb27dda5b96084b7fe3cf10b558.png}
+   \caption{第2376--2399小时到达任务及末端结清甘特图}
+    \label{fig:gantt_q1}
+\end{figure}
+由图~\ref{fig:gantt_q1}可见，三类任务在六个区域内均形成连续且无抢占的执行区间。实时推理任务按照到达时刻立即启动，批量推理主要采用最早可行策略，而具有较高时间弹性的AI训练任务被分散至不同区域和时段，以缓解局部资源压力。
+
+\noindent\textbf{（2）区域GPU利用率分析}
+
+为考察基础调度方案的资源占用情况，计算第2376--2399小时各区域GPU利用率，结果如图~\ref{fig:gpu_utilization}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{0b47a5e45e9d9ab87557a7bc5a564d2b.png}
+    \caption{第2376--2399小时各区域GPU利用率}
+    \label{fig:gpu_utilization}
+\end{figure}
+由图~\ref{fig:gpu_utilization}可见，各区域GPU利用率在整个调度时段内均未超过容量上限，最高利用率约为51\%，表明所得方案满足GPU容量约束，并保留了一定资源余量。
+
+从区域分布看，RegionD--RegionF的GPU利用率整体较为稳定，多数时段维持在40\%--50\%附近；RegionA--RegionC在调度初期负载相对较低，随后随着任务持续到达逐步上升至约40\%--50\%。该结果说明分级调度策略能够在满足实时任务时延要求的同时，将部分具有时间弹性的任务分配至具有剩余容量的区域和时段。
+
+\noindent\textbf{（3）末端任务结清分析}
+
+对于跨越第2399小时的任务，进一步考察第2400--2405小时的区域GPU占用变化，结果如图~\ref{fig:tail_clearance}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{ffaf5898d4bb583d07ff0f9069c27af9.png}
+    \caption{第2400--2405小时末端任务结清过程}
+    \label{fig:tail_clearance}
+\end{figure}
+由图~\ref{fig:tail_clearance}可见，第2400小时以后各区域仍存在不同程度的GPU占用，说明部分在正式调度窗口内到达的任务继续跨时执行。其中，RegionD--RegionF在收尾阶段承担的继承负荷相对较高，而RegionA--RegionC的剩余占用较低。此外，各区域在第2406小时边界处GPU占用均降为0，满足题目对末端任务结清的要求。
+
+\section{问题二模型建立与求解}
+以下是问题二的完整思维框架：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{绘图4.pdf}
+    \caption{问题二思维框架}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{碳感知任务调度模型}
+
+\subsubsection{任务范围与调度时域}
+
+问题二以第0--2399小时实际到达的全部任务为优化对象，
+并考虑跨时任务的末端结清，定义
+\begin{equation}
+\mathcal I^{(2)}
+=
+\left\{
+i:0\le a_i\le2399
+\right\},
+\qquad
+\mathcal H^{(2)}
+=
+\{0,1,\ldots,2405\}.
+\label{eq:q2_scope}
+\end{equation}
+其中，第2400--2405小时不再产生新任务，
+所有任务均须在第2406小时边界前完成，各时段长度为$\Delta t=1~\mathrm{h}$。
+
+
+\subsubsection{算力--电力负荷映射}
+
+任务跨小时运行时的资源占用比例仍采用
+式~\eqref{eq:overlap}中的$\omega_{i,t}(\tau)$计算。
+由于问题二从第0小时起对全部任务统一调度，
+因此不再包含问题一中的历史继承负荷项。
+
+调度方案确定后，
+区域逐时GPU占用、AI负荷（IT侧）、总IT负荷及设施侧负荷依次为
+\begin{equation}
+\begin{aligned}
+G_{r,t}
+&=
+\sum_{i\in\mathcal I^{(2)}}
+\sum_{\tau:(r,\tau)\in\mathcal F_i}
+g_i\omega_{i,t}(\tau)x_{i,r,\tau},
+\\
+P_{r,t}^{AI}
+&=
+\sum_{i\in\mathcal I^{(2)}}
+\sum_{\tau:(r,\tau)\in\mathcal F_i}
+g_i q_{k_i}\omega_{i,t}(\tau)x_{i,r,\tau},
+\\
+P_{r,t}^{IT}
+&=
+P_{r,t}^{N}+P_{r,t}^{AI},
+\\
+P_{r,t}^{fac}
+&=
+\mathrm{PUE}_{r}P_{r,t}^{IT}.
+\end{aligned}
+\label{eq:q2_power_mapping}
+\end{equation}
+
+其中，$P_{r,t}^{N}$为附件给定的不可迁移Non-AI IT负荷。
+由此形成如下算力--电力负荷映射关系：
+\[\text{任务调度}
+\longrightarrow
+\text{GPU占用}
+\longrightarrow
+\text{AI负荷（IT侧）}
+\longrightarrow
+\text{设施侧负荷}\]
+
+因此，任务迁移与开工时刻调整首先改变算力负荷的时空分布，
+进而改变各区域逐时设施侧负荷$P_{r,t}^{fac}$，
+为后续市电购电与新能源消纳的边际结算提供输入。
+
+\subsubsection{固定储能下的边际能源结算}
+
+任务重新调度后，各区域逐时设施负荷相对于附件基准状态发生变化，
+进而改变市电购电和新能源消纳水平。
+由于问题二仅优化任务的执行区域和开工时刻，
+并不重新优化储能运行策略，
+因此需要在保持既定储能轨迹不变的前提下，
+重新核算任务调度所引起的边际能源变化。
+
+记$\bar P_{r,t}^{R,ch}$、$\bar P_{r,t}^{G,ch}$、$\bar P_{r,t}^{dis}$和
+$\bar P_{r,t}^{sell}$分别为附件基准状态下的新能源储能充电功率、
+市电储能充电功率、储能放电功率和新能源外送功率，并记
+\begin{equation}
+\bar P_{r,t}^{ch}
+=
+\bar P_{r,t}^{R,ch}
++
+\bar P_{r,t}^{G,ch}.
+\label{eq:q2_fixed_charge}
+\end{equation}
+
+\textbf{（1）设施负荷变化刻画}
+
+记附件基准运行状态下区域$r$在第$t$小时的设施侧负荷为
+$\bar P_{r,t}^{fac}$，
+重新调度后的设施侧负荷为$P_{r,t}^{fac}$，
+则任务迁移与移时引起的负荷变化定义为
+\begin{equation}
+\Delta_{r,t}
+=
+P_{r,t}^{fac}
+-
+\bar P_{r,t}^{fac}.
+\label{eq:q2_load_delta}
+\end{equation}
+
+其中，
+$\Delta_{r,t}>0$表示调度后该区域该时段承接了更多算力任务，
+设施负荷增加；
+$\Delta_{r,t}<0$则表示部分任务被迁出或移至其他时段，
+设施负荷减少。
+因此，后续能源结算的核心在于确定
+$\Delta_{r,t}$应由市电购电和新能源消纳中的哪一部分承担。
+
+
+\textbf{（2）固定储能下的市电购电剥离}
+
+附件 \texttt{region\_time\_data} 中的 GridPurchase 为总市电购电，
+其中包含用于储能充电的 GridCharge。
+问题二保持附件给定的储能运行状态不变，
+若直接以总市电购电结算任务调度引起的负荷变化，
+则可能错误削减固定的储能充电购电量，从而改变既定储能状态。
+因此，将 GridCharge 从基准总购电中剥离，定义实际供给设施负荷的基准市电购电为
+\begin{equation}
+\bar P_{r,t}^{L}
+=
+\bar P_{r,t}^{grid}
+-
+\bar P_{r,t}^{G,ch},
+\label{eq:q2_grid_load}
+\end{equation}
+其中，$\bar P_{r,t}^{grid}$和$\bar P_{r,t}^{G,ch}$分别表示基准状态下的
+GridPurchase和GridCharge。
+
+\textbf{（3）负荷增减的边际能源结算}
+
+在完成GridCharge剥离后，
+进一步根据设施负荷增减方向确定市电购电与新能源消纳的调整顺序。
+定义正部函数
+\[
+[z]^+=\max\{z,0\}.
+\]
+
+记$\bar U_{r,t}$和$\bar K_{r,t}$分别为附件基准状态下的
+直接新能源消纳量和弃电量。
+
+当$\Delta_{r,t}>0$时，
+说明区域设施负荷增加。
+由于基准状态下仍存在未被利用的新能源弃电，
+新增负荷应优先利用该部分新能源，
+只有超过可利用弃电的部分才需要增加市电购电。
+因此定义
+\begin{equation}
+\alpha_{r,t}
+=
+\min
+\left\{
+[\Delta_{r,t}]^+,\,
+\bar K_{r,t}
+\right\},
+\label{eq:q2_alpha}
+\end{equation}
+其中$\alpha_{r,t}$表示新增负荷中由原基准弃电转化得到的新能源消纳量。
+
+当$\Delta_{r,t}<0$时，
+说明区域设施负荷减少。
+此时应首先减少原本直接用于供给设施负荷的市电购电，
+其最大削减量不得超过$\bar P_{r,t}^{L}$，故
+\begin{equation}
+\beta_{r,t}
+=
+\min
+\left\{
+[-\Delta_{r,t}]^+,\,
+\bar P_{r,t}^{L}
+\right\}.
+\label{eq:q2_beta}
+\end{equation}
+
+若负荷下降幅度超过原供负荷市电购电量，
+则剩余削减部分只能进一步减少直接新能源消纳，
+定义
+\begin{equation}
+\gamma_{r,t}
+=
+[-\Delta_{r,t}]^+
+-
+\beta_{r,t}.
+\label{eq:q2_gamma}
+\end{equation}
+
+据此，重新调度后的直接新能源消纳量、弃电量及总市电购电功率为
+\begin{equation}
+\begin{aligned}
+U_{r,t}
+&=
+\bar U_{r,t}
++
+\alpha_{r,t}
+-
+\gamma_{r,t},
+\\
+K_{r,t}
+&=
+\bar K_{r,t}
+-
+\alpha_{r,t}
++
+\gamma_{r,t},
+\\
+P_{r,t}^{grid}
+&=
+\bar P_{r,t}^{grid}
++
+[\Delta_{r,t}]^+
+-
+\alpha_{r,t}
+-
+\beta_{r,t}.
+\end{aligned}
+\label{eq:q2_energy_settlement}
+\end{equation}
+
+当$\Delta_{r,t}=0$时，
+$\alpha_{r,t}=\beta_{r,t}=\gamma_{r,t}=0$，
+调度后的各能源变量均恢复附件基准运行状态，
+说明该结算机制具有基准保持性。
+
+储能能量流向示意图如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{绘图6问题三储能能量流向图.jpg}
+    \caption{储能能量流向图}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsubsection{可行方案与决策变量}
+
+问题二仍以任务的执行区域$r$和开工时刻$\tau$为核心决策变量。
+任务可行方案集合$\mathcal F_i$及二元决策变量$x_{i,r,\tau}$
+分别沿用式~\eqref{eq:feasible_set}和式~\eqref{eq:decision_variable}，
+仅将任务集合与资源核算时域替换为
+$\mathcal I^{(2)}$和$\mathcal H^{(2)}$。
+
+其中，$x_{i,r,\tau}=1$表示任务$i$选择在区域$r$、时刻$\tau$开始执行，
+否则$x_{i,r,\tau}=0$。
+任务调度方案确定后，可依据前述算力--电力映射关系及边际能源结算机制，
+得到各区域逐时设施负荷、市电购电量及新能源消纳状态。
+
+
+\subsubsection{评价指标及多目标处理}
+
+根据题意，本文从运行成本、碳排放、新能源利用率和网络时延四个方面
+评价任务调度方案。考虑各指标量纲及优化方向不同，
+首先分别定义其评价函数。
+
+\textbf{（1）运行成本}
+
+系统总运行成本由市电购电支出与新能源外送收益共同构成：
+
+\begin{equation}
+C=
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal H^{(2)}}
+\left(
+c_{r,t}P_{r,t}^{grid}
+-
+c_{r,t}^{sell}\bar P_{r,t}^{sell}
+\right)\Delta t,
+\label{eq:q2_cost}
+\end{equation}
+
+其中，$c_{r,t}$为区域$r$在时刻$t$的购电价格，
+$c_{r,t}^{sell}$为新能源外送价格。
+
+
+\textbf{（2）碳排放}
+
+根据区域逐时市电碳强度$\mathrm{CI}_{r,t}$，
+系统购电产生的总碳排放为
+
+\begin{equation}
+E=
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal H^{(2)}}
+P_{r,t}^{grid}\mathrm{CI}_{r,t}\Delta t.
+\label{eq:q2_carbon}
+\end{equation}
+
+
+\textbf{（3）新能源利用率}
+
+新能源利用率定义为新能源直接消纳、用于储能充电及新能源外送的总量
+占可用新能源总量的比例，即
+
+\begin{equation}
+\eta=
+\frac{
+\displaystyle
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal H^{(2)}}
+\left(
+U_{r,t}
++
+\bar P_{r,t}^{R,ch}
++
+\bar P_{r,t}^{sell}
+\right)\Delta t
+}{
+\displaystyle
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal H^{(2)}}
+A_{r,t}\Delta t
+}.
+\label{eq:q2_renewable}
+\end{equation}
+
+其中，$U_{r,t}$为调度后的新能源直接消纳功率，
+$\bar P_{r,t}^{R,ch}$和$\bar P_{r,t}^{sell}$
+分别为基准状态下的新能源储能充电功率和新能源外送功率。
+
+
+\textbf{（4）网络时延}
+
+任务级网络SLA已通过可行方案集合$\mathcal F_i$作为硬约束保证。
+为进一步衡量调度方案的业务服务质量，
+定义类型$k$任务的平均归一化网络时延为
+
+\begin{equation}
+D_k=
+\frac{1}{\left|\mathcal I_k^{(2)}\right|}
+\sum_{i\in\mathcal I_k^{(2)}}
+\sum_{(r,\tau)\in\mathcal F_i}
+\frac{L_{o_i,r}}{L_i^{\max}}
+x_{i,r,\tau},
+\label{eq:q2_latency}
+\end{equation}
+
+其中，$\mathcal I_k^{(2)}$表示问题二中类型为$k$的任务集合。
+指标$D_k$不直接参与优化求解，
+仅用于评价所得调度方案的网络服务性能。
+
+
+\subsubsection{多目标处理}
+
+运行成本、碳排放和新能源利用率具有不同量纲及优化方向，
+若直接采用固定权重进行线性加权，
+模型结果容易受到人为权重设置的影响。
+因此，本文采用$\varepsilon$-约束方法处理多目标关系：
+以碳排放最小为主优化目标，
+将运行成本和新能源利用率分别转化为成本上界约束和利用率下界约束。
+
+以附件基准运行状态为参照，记其运行成本和新能源利用率分别为
+$C^0$和$\eta^0$，则设置
+
+\begin{equation}
+C\le(1+\varepsilon_C)C^0,
+\qquad
+\eta\ge\eta^0-\varepsilon_\eta,
+\label{eq:q2_epsilon_constraint}
+\end{equation}
+
+其中，$\varepsilon_C\ge0$和$\varepsilon_\eta\ge0$
+分别表示允许的成本放宽幅度和新能源利用率放宽幅度。
+
+主调度方案取
+
+\begin{equation}
+\varepsilon_C=\varepsilon_\eta=0,
+\end{equation}
+
+即要求调度后运行成本不高于附件基准水平，
+新能源利用率不低于附件基准水平，
+并在此可行域内尽可能降低系统碳排放。
+
+进一步改变$\varepsilon_C$和$\varepsilon_\eta$，
+可获得不同约束强度下的完整可行调度方案，
+从而分析运行成本、碳排放和新能源利用率之间的权衡关系。
+
+
+\subsubsection{约束条件}
+
+\textbf{（1）任务与算力约束}
+
+问题二沿用问题一建立的任务可行性、唯一分配、GPU容量及功率容量约束，
+分别见式~\eqref{eq:feasible_set}、式~\eqref{eq:unique_assignment}、
+式~\eqref{eq:gpu_constraint}和式~\eqref{eq:power_constraint}，
+仅将任务集合和资源核算时域替换为
+$\mathcal I^{(2)}$和$\mathcal H^{(2)}$。
+
+
+\textbf{（2）能源运行约束}
+
+在保持基准储能运行状态不变的条件下，
+任务重新调度仅改变设施负荷及其对应的边际能源分配。
+因此，各区域逐时满足能量平衡关系
+
+\begin{equation}
+P_{r,t}^{grid}
++
+A_{r,t}
++
+\bar P_{r,t}^{dis}
+=
+P_{r,t}^{fac}
++
+\bar P_{r,t}^{ch}
++
+\bar P_{r,t}^{sell}
++
+K_{r,t},
+\qquad
+\forall r\in\mathcal R,\;
+t\in\mathcal H^{(2)},
+\label{eq:q2_energy_balance}
+\end{equation}
+
+并满足
+
+\begin{equation}
+P_{r,t}^{grid}\ge0,
+\qquad
+U_{r,t}\ge0,
+\qquad
+K_{r,t}\ge0.
+\label{eq:q2_energy_nonnegative}
+\end{equation}
+
+其中，$K_{r,t}$表示调度后的新能源弃电功率。
+设施负荷变化、市电购电调整及新能源消纳变化
+均由前述边际能源结算关系确定。
+
+
+\subsubsection{碳感知任务调度模型}
+
+综上，问题二以任务执行区域和开工时刻为决策变量，
+在满足任务服务、算力容量及能源运行约束的条件下，
+建立以碳排放最小为主目标的$\varepsilon$-约束优化模型：
+
+\begin{equation}
+\begin{aligned}
+\min_{\boldsymbol{x}}\quad
+&E=
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal H^{(2)}}
+P_{r,t}^{grid}\mathrm{CI}_{r,t}\Delta t,\\
+\text{s.t.}\quad
+&\sum_{(r,\tau)\in\mathcal F_i}x_{i,r,\tau}=1,
+\qquad \forall i\in\mathcal I^{(2)},\\
+&x_{i,r,\tau}\in\{0,1\},
+\qquad (r,\tau)\in\mathcal F_i,\\
+&G_{r,t}\le G_r^{\max},
+\qquad \forall r,t,\\
+&P_{r,t}^{IT}\le P_r^{IT,\max},
+\qquad \forall r,t,\\
+&P_{r,t}^{fac}\le P_r^{fac,\max},
+\qquad \forall r,t,\\
+&P_{r,t}^{grid}
++A_{r,t}
++\bar P_{r,t}^{dis}
+=
+P_{r,t}^{fac}
++\bar P_{r,t}^{ch}
++\bar P_{r,t}^{sell}
++K_{r,t},
+\qquad \forall r,t,\\
+&P_{r,t}^{grid}\ge0,\quad
+U_{r,t}\ge0,\quad
+K_{r,t}\ge0,
+\qquad \forall r,t,\\
+&C\le(1+\varepsilon_C)C^0,\\
+&\eta\ge\eta^0-\varepsilon_\eta,\\
+&\varepsilon_C\ge0,\qquad
+\varepsilon_\eta\ge0.
+\end{aligned}
+\label{eq:q2_main_model}
+\end{equation}
+
+其中，
+$i\in\mathcal I^{(2)}$，
+$r\in\mathcal R$，
+$t\in\mathcal H^{(2)}$。
+网络SLA、任务到达时刻及最晚完成时间等约束
+已包含于可行方案集合$\mathcal F_i$中，
+故不再在式~\eqref{eq:q2_main_model}中重复列出。
+
+由此，问题二的优化逻辑可概括为：
+在保证任务服务质量和资源可行性的前提下，
+利用弹性任务的跨区域迁移与跨时段移时改变设施负荷分布，
+并通过边际能源结算评估其对市电购电及新能源消纳的影响；
+随后在成本不恶化、新能源利用率不下降的条件下，
+优先寻找碳排放更低的任务调度方案。
+\subsection{模型求解与$\varepsilon$-情景设置}
+
+全量问题包含$50000$项任务，任务候选区域、开工时刻、
+逐时容量及边际能源结算相互耦合，
+直接枚举全部调度组合计算量较大。
+因此，本文采用“可行初始解构造--局部改进--LNS情景搜索”的分层求解方法。
+
+算法的流程图如下：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{绘图3.pdf}
+    \caption{碳知任务调度LNS求解算法}
+    \label{fig:placeholder}
+\end{figure}
+
+\textbf{Step 1：构造初始可行方案。}
+按照任务到达时间依次处理全部任务，
+在满足网络SLA、完成期限及GPU、IT和设施功率约束的条件下，
+构造容量可行的初始调度方案。
+实时推理任务保持到达即开工。
+
+\textbf{Step 2：筛选弹性任务候选方案。}
+针对批量推理和AI训练任务，
+在其可行区域和开工时间窗口内生成候选安排，
+并综合碳强度、电价、新能源状态及开工时间进行排序，
+每项任务至多保留8个候选方案。
+
+\textbf{Step 3：局部改进主调度方案。}
+以初始方案为起点，对弹性任务进行正向和反向局部搜索，
+最多迭代10轮。
+每次任务移动后重新计算容量占用和边际能源结算结果，
+仅接受满足能源非负、成本守护和新能源利用率守护约束的改进方案，
+最终得到严格主调度方案。
+
+\textbf{Step 4：小规模精确枚举验证。}
+选取第0--23小时内6项具有迁移与移时空间的真实任务，
+每项保留3个候选方案，共枚举$3^6=729$种组合。
+其中566种满足容量及能源约束，
+最优组合相较窗口基准减少$47.75\,\mathrm{tCO_2}$碳排，
+并降低运行成本约$4.53$万元。
+同时，依据全部任务重构基准AI IT负荷，
+与附件\texttt{Baseline\_AI\_IT\_Load\_MW}的最大绝对误差为
+$3.33\times10^{-7}$ MW，
+验证了任务--负荷映射及能源结算过程的正确性。
+
+\textbf{Step 5：$\varepsilon$情景下的LNS搜索。}
+以严格主方案$(C^*,\eta^*)$为比较锚点，
+采用随机化大邻域搜索（LNS）对弹性任务进行成组破坏与重构。
+每轮随机移除部分批量推理和AI训练任务，
+再从兼顾低碳、低成本、高新能源利用和较早开工的候选集合中重新安排，
+仅保留满足当前情景全部约束的完整可行方案。
+
+成本--碳情景设置为
+\(C\le(1+\varepsilon_C)C^*,
+\qquad
+\eta\ge\eta^0,\)其中\(
+\varepsilon_C=0,\ 3\%,\ 8\%,\ 12\%.
+\)
+
+新能源--碳情景设置为
+\(
+C\le C^0,
+\qquad
+\eta\ge\eta^*-\varepsilon_\eta,
+\)其中
+\(
+\varepsilon_\eta
+=0,\ 1.0,\ 2.5,\ 3.8
+\text{个百分点}.
+\)
+
+最终记录各情景下的完整可行方案，
+用于分析成本、碳排放和新能源利用率之间的多目标权衡。
+
+\subsection{碳感知调度结果与分析}
+
+\subsubsection{综合优化效果}
+
+为评价碳感知调度的整体效果，将附件基准运行状态、
+容量可行初始方案与最终碳感知调度方案进行比较，结果见表~\ref{tab:q2_overall}。
+
+\begin{table}[H]
+\centering
+\small
+\caption{不同调度方案的综合指标比较}
+\label{tab:q2_overall}
+\begin{tabular}{lccccc}
+\toprule
+方案
+& 运行成本/亿元
+& 碳排放/万$\mathrm{tCO_2}$
+& 新能源利用率
+& 成本变化
+& 碳排变化 \\
+\midrule
+附件基准运行状态
+& 18.0179
+& 204.5367
+& 32.8464\%
+& --
+& -- \\
+
+容量可行初始方案
+& 17.4347
+& 199.5286
+& 33.9299\%
+& $-0.5831$亿元
+& $-5.0081$万$\mathrm{tCO_2}$ \\
+
+碳感知调度方案
+& 16.0403
+& 186.3002
+& 36.6743\%
+& $-1.9776$亿元
+& $-18.2365$万$\mathrm{tCO_2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表~\ref{tab:q2_overall}可知，最终方案运行成本较附件基准下降10.98\%；碳排放下降8.92\%；新能源利用率提高3.828个百分点。说明在成本和新能源利用率守护约束下，碳感知调度不仅实现了减排，同时改善了系统运行经济性和新能源消纳水平。
+
+进一步将三项指标的变化绘于图~\ref{fig:q2_overall_compare}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\linewidth]{821eaa7bd8b4ded667229a6e742850ec.png}
+    \caption{附件基准状态与碳感知调度方案综合指标比较}
+    \label{fig:q2_overall_compare}
+\end{figure}
+
+\subsubsection{任务迁移与服务表现}
+
+最终方案共迁移23838项任务，占全部任务的47.676\%。
+不同任务类型的调度结果见表~\ref{tab:q2_task_result}。
+\begin{table}[H]
+\centering
+\small
+\caption{不同任务类型的调度结果}
+\label{tab:q2_task_result}
+\begin{tabular}{lrrrrrrr}
+\toprule
+任务类型
+& 任务数
+& 迁移数
+& 迁移率
+& 平均等待/h
+& 最大等待/h
+& 平均时延/ms
+& 时延/SLA \\
+\midrule
+实时推理
+& 16724
+& 0
+& 0.00\%
+& 0
+& 0
+& 5.000
+& 0.2500 \\
+
+批量推理
+& 16717
+& 10817
+& 64.71\%
+& 22.566
+& 300
+& 32.792
+& 0.4099 \\
+
+AI训练
+& 16559
+& 13021
+& 78.63\%
+& 23.621
+& 300
+& 37.536
+& 0.2502 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+如表~\ref{tab:q2_task_result}所示，实时推理任务均保持到达即开工，不发生跨区域迁移，
+保证了其时延敏感性要求；
+批量推理和AI训练任务迁移率分别达到64.71\%和78.63\%，
+表明系统主要利用弹性任务完成算力负荷的跨区域重构。
+三类任务的平均归一化时延均小于1；同时，任务级网络SLA与最迟完成时限已通过可行方案集合$\mathcal F_i$作为硬约束满足。
+
+跨区域任务流向如图~\ref{fig:q2_migration}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.73\linewidth]{ed6048d1c995b18b1f119e285b3fd67e.png}
+    \caption{碳感知调度下的跨区域任务迁移矩阵}
+    \label{fig:q2_migration}
+\end{figure}
+
+\subsubsection{设施负荷时空重构}
+
+各区域负荷变化的时空分布如图~\ref{fig:q2_load_heatmap}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{5abd0d307d9f0b57f9a82672b48993e1.png}
+   \caption{碳感知调度下区域设施负荷的时空重分布}
+    \label{fig:q2_load_heatmap}
+\end{figure}
+图中红色表示调度后设施负荷增加，蓝色表示负荷下降。
+各区域负荷调整呈现明显的时空差异，其中RegionD调整幅度最大，
+RegionE等区域在部分时段承担更多任务。
+说明模型同时利用了跨区域迁移与跨时段移时，
+实现设施负荷的时空重构。
+
+
+\subsubsection{典型区域调度机制}
+
+为进一步分析碳感知调度的作用机制，
+选取减排贡献最大的RegionD进行典型时段分析，
+将调度前后设施负荷与新能源出力、区域碳强度进行对照，
+结果如图~\ref{fig:q2_regiond_mechanism}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{d90481b59b3a830fecebf3efd36276c3.png}
+    \caption{RegionD典型时段设施负荷与低碳能源条件协同变化}
+    \label{fig:q2_regiond_mechanism}
+\end{figure}
+
+调度后RegionD在多数时段释放部分负荷，
+而在约第$396$--$399$小时出现明显的任务承接。
+该时段新能源出力较高、碳强度处于相对低位，
+说明模型倾向于将弹性任务转移至能源条件更有利的时段。
+
+因此，问题二的减碳机理可概括为
+\[
+\text{任务时空迁移}
+\longrightarrow
+\text{设施负荷重构}
+\longrightarrow
+\text{低碳能源匹配改善}
+\longrightarrow
+\text{市电购电及碳排放下降}.
+\]
+
+
+
+\subsubsection{区域碳减排贡献}
+
+六个区域的碳减排量如图~\ref{fig:q2_region_carbon}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{65ba877a9e43e91e6e4176ce0c96c544.png}
+    \caption{各区域碳减排贡献}
+    \label{fig:q2_region_carbon}
+\end{figure}
+
+从图~\ref{fig:q2_region_carbon}可以得出，六个区域均实现碳减排，但减排贡献呈现明显的空间异质性。
+其中，RegionD减排量为$76556.06~\mathrm{tCO_2}$，
+约占系统总减排量的$42\%$，成为最主要的减排贡献区域；
+其余区域减排贡献相对分散。
+
+结合任务迁移与设施负荷重构结果可知，
+区域减排幅度并非简单由任务迁移数量决定，
+而取决于调度后算力负荷与逐时碳强度及新能源出力的匹配程度。
+因此，模型实质上通过识别具有较高边际减排潜力的“区域--时段”组合，
+对弹性任务进行跨区域、跨时段重配置，
+从而形成以RegionD为主要贡献区域、其他区域协同参与的整体减排格局。
+
+\subsubsection{LNS搜索与多目标权衡}
+
+为考察成本、碳排放和新能源利用率之间的潜在权衡，
+在不同$\varepsilon$情景下进一步采用LNS搜索完整可行方案，如图~\ref{fig:q2_lns_cloud}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{c2167911beafceabf0b6855adf78acad.png}
+    \caption{LNS搜索所得可行方案的多目标分布}
+    \label{fig:q2_lns_cloud}
+\end{figure}
+
+在扩展$\varepsilon$范围内，
+6个非零情景共得到26条完整可行重建方案。
+从成本--碳排放与新能源利用率--碳排放关系可以看出，
+当前搜索得到的其他可行方案相较严格主方案，
+均表现为成本增加而碳排放同时增加，
+或新能源利用率下降而碳排放增加，
+因而未形成优于严格主方案的替代方案。
+
+这表明在当前候选集合和有限搜索预算下，
+成本降低、碳排放下降和新能源利用率提高呈现较强的同向变化，
+三者之间没有形成明显的冲突关系。
+
+因此，严格主方案可视为当前搜索范围内综合表现较优的可行方案。
+
+
+\section{问题三模型建立与求解}
+
+\subsection{总体建模思路}
+与问题二在固定储能轨迹下优化任务调度不同，
+问题三中计算任务及设施侧负荷均已确定，
+优化对象转为储能及能源供给路径。
+本文在固定设施负荷条件下，
+对新能源分配、市电购售和储能充放电进行联合优化，
+并从运行成本、购电碳排放、峰值净购电和净购电波动
+四个方面评价储能调度方案。
+
+储能各时段的运行决策并非相互独立。
+当前时段的充放电会改变下一时段SOC，
+进而影响后续可用储能容量，
+且第2406小时还需满足终端SOC回补要求。
+\textbf{若仅采用逐时贪心策略，}
+例如新能源富余时立即充电、当前供能不足时立即放电，
+虽然能够改善局部时段的能源利用，
+但\textbf{难以兼顾后续SOC状态和终端能量约束，
+也可能将净购电波动转移至其他时段}。
+因此，本文在第0--2406小时范围内建立\textbf{全周期储能协同优化模型}。
+
+各区域的PUE与关键储能参数如表~\ref{tab:q3_storage_params}所示。
+
+\begin{table}[H]
+\centering
+\small
+\caption{区域PUE与储能运行边界}
+\label{tab:q3_storage_params}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{0.98\textwidth}
+{@{\extracolsep{\fill}}lcccccc}
+\toprule
+区域
+& PUE
+& \shortstack{储能容量\\ /MWh}
+& \shortstack{最低SOC\\ /MWh}
+& \shortstack{初始SOC\\ /MWh}
+& \shortstack{最大充/放电\\ 功率/MW}
+& \shortstack{新能源外送\\ 上限/MW} \\
+\midrule
+RegionA & 1.35 & 350 & 35 & 157.5 & 100 & 0   \\
+RegionB & 1.35 & 320 & 32 & 144.0 & 90  & 0   \\
+RegionC & 1.38 & 300 & 30 & 135.0 & 85  & 0   \\
+RegionD & 1.28 & 900 & 90 & 405.0 & 260 & 180 \\
+RegionE & 1.25 & 820 & 82 & 370.0 & 240 & 220 \\
+RegionF & 1.27 & 850 & 85 & 382.5 & 250 & 220 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+由表~\ref{tab:q3_storage_params}可知，
+RegionD--F的储能容量（820--900 MWh）和最大充放电功率总体高于RegionA--C，且仅这三个区域具备新能源外送能力（180--220 MW），因此具有更大的能源调节空间。
+
+
+\subsection{储能协同优化模型}
+
+\subsubsection{决策变量}
+
+设$r\in\mathcal R$表示区域，
+$t\in\mathcal T^{(3)}=\{0,1,\ldots,2406\}$表示逐小时运行时段，
+且$\Delta t=1~\mathrm{h}$。
+
+核心决策变量包括：
+$P_{r,t}^{grid}$（市电购电功率）、
+$P_{r,t}^{R,L}$（新能源直供负荷功率）、
+$P_{r,t}^{R,ch}$（新能源储能充电功率）、
+$P_{r,t}^{G,ch}$（市电储能充电功率）、
+$P_{r,t}^{dis}$（储能放电功率）、
+$P_{r,t}^{sell}$（新能源外送功率）、
+$K_{r,t}$（弃电功率）以及
+$S_{r,t}$（时段末储能SOC）。
+
+其中，$A_{r,t}$、$c_{r,t}$、$c_{r,t}^{sell}$和
+$\mathrm{CI}_{r,t}$分别表示可用新能源出力、
+逐时购电价格、新能源外送价格和市电碳强度，
+均由附件数据给定。
+
+
+\subsubsection{约束条件}
+
+\textbf{（1）固定负荷与供电平衡约束}
+
+问题三中任务执行方案已确定，
+区域设施侧负荷作为储能优化的已知输入。
+根据前两问建立的算力--电力映射关系，有
+\begin{equation}
+\bar P_{r,t}^{fac}
+=
+\mathrm{PUE}_r
+\left(
+\bar P_{r,t}^{AI}
++
+P_{r,t}^{N}
+\right),
+\label{eq:q3_fixed_load}
+\end{equation}
+其中，$\bar P_{r,t}^{AI}$和$P_{r,t}^{N}$
+分别对应附件中的
+\texttt{Baseline\_AI\_IT\_Load\_MW}
+和\texttt{NonAI\_IT\_Load\_MW}。
+
+按式~\eqref{eq:q3_fixed_load}重构的设施侧负荷
+与附件\texttt{Total\_Load\_MW}的最大绝对误差为
+$5.1\times10^{-5}$ MW，
+说明负荷映射与附件数据保持一致。
+
+各区域逐时满足设施负荷供电平衡：
+\begin{equation}
+P_{r,t}^{grid}
++
+P_{r,t}^{R,L}
++
+P_{r,t}^{dis}
+=
+\bar P_{r,t}^{fac}
++
+P_{r,t}^{G,ch}.
+\label{eq:q3_load_balance}
+\end{equation}
+
+其中，$P_{r,t}^{G,ch}$为市电购入后用于储能充电的部分。
+为避免模型在没有真实购电的情况下产生“虚拟市电充电”，
+进一步要求
+\begin{equation}
+0\le
+P_{r,t}^{G,ch}
+\le
+P_{r,t}^{grid}.
+\label{eq:q3_grid_charge}
+\end{equation}
+
+
+\textbf{（2）新能源分配约束}
+
+区域可用新能源在设施直接消纳、储能充电、
+新能源外送和弃电之间进行分配，因此满足
+\begin{equation}
+P_{r,t}^{R,L}
++
+P_{r,t}^{R,ch}
++
+P_{r,t}^{sell}
++
+K_{r,t}
+=
+A_{r,t}.
+\label{eq:q3_renewable_balance}
+\end{equation}
+
+该约束保证新能源出力具有明确去向，
+避免同一部分新能源被重复计量。
+
+
+\textbf{（3）储能运行约束}
+
+储能当前时段的充放电会改变后续SOC状态。
+将初始SOC视为第0小时开始前的状态，则
+\begin{equation}
+S_{r,t}
+=
+S_{r,t-1}
++
+\left[
+\eta_r^{c}
+\left(
+P_{r,t}^{R,ch}
++
+P_{r,t}^{G,ch}
+\right)
+-
+\frac{P_{r,t}^{dis}}{\eta_r^{d}}
+\right]\Delta t,
+\qquad
+S_{r,-1}=S_r^0.
+\label{eq:q3_soc}
+\end{equation}
+其中，$\eta_r^{c}$和$\eta_r^{d}$分别为区域$r$储能的充电效率和放电效率。
+
+同时，储能容量和充放电功率满足
+\begin{equation}
+\left\{
+\begin{aligned}
+&S_r^{\min}\le S_{r,t}\le S_r^{\max},\\
+&0\le
+P_{r,t}^{R,ch}+P_{r,t}^{G,ch}
+\le P_r^{ch,\max},\\
+&0\le
+P_{r,t}^{dis}
+\le P_r^{dis,\max}.
+\end{aligned}
+\right.
+\label{eq:q3_storage_bounds}
+\end{equation}
+其中，$S_r^{\min}$、$S_r^{\max}$、$S_r^0$、$P_r^{ch,\max}$和$P_r^{dis,\max}$均由附件给定。
+
+为避免模型通过在调度期末放空储能获得短期收益，
+设置终端SOC回补约束
+\begin{equation}
+S_{r,2406}\ge S_r^0.
+\label{eq:q3_terminal_soc}
+\end{equation}
+
+
+\textbf{（4）区域购售电边界及非负约束}
+
+区域市电购入和新能源外送均受到功率边界限制：
+\begin{equation}
+0\le
+P_{r,t}^{grid}
+\le P_r^{grid,\max},
+\qquad
+0\le
+P_{r,t}^{sell}
+\le P_r^{sell,\max}.
+\label{eq:q3_grid_bounds}
+\end{equation}
+
+其中，
+\begin{equation}
+P_r^{grid,\max}
+=
+\mathrm{MaxGridImport}_r,
+\qquad
+P_r^{sell,\max}
+=
+\min
+\left\{
+\mathrm{SellLimit}_r,
+\mathrm{MaxGridExport}_r
+\right\}.
+\label{eq:q3_grid_limit}
+\end{equation}
+
+其余能源变量满足
+\begin{equation}
+P_{r,t}^{R,L}\ge0,\qquad
+P_{r,t}^{R,ch}\ge0,\qquad
+K_{r,t}\ge0.
+\label{eq:q3_nonnegative}
+\end{equation}
+
+以上约束对
+$r\in\mathcal R$、
+$t\in\mathcal T^{(3)}$
+均成立。
+
+
+\subsubsection{目标函数与评价指标}
+
+定义区域净购电功率为
+\begin{equation}
+P_{r,t}^{net}
+=
+P_{r,t}^{grid}
+-
+P_{r,t}^{sell}.
+\label{eq:q3_net_grid}
+\end{equation}
+
+本文从运行净成本、购电碳排放、
+区域峰值正向净购电功率和净购电功率波动
+四个方面评价储能运行方案，
+分别记为$J_1$、$J_2$、$J_3$和$J_4$。
+
+\textbf{（1）运行净成本}
+
+沿用问题二“购电支出减去新能源外送收益”的核算口径。
+由于问题三中新能源外送功率已成为决策变量，
+运行净成本写为
+\begin{equation}
+J_1
+=
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal T^{(3)}}
+\left(
+c_{r,t}P_{r,t}^{grid}
+-
+c_{r,t}^{sell}P_{r,t}^{sell}
+\right)\Delta t.
+\label{eq:q3_cost}
+\end{equation}
+
+
+\textbf{（2）购电碳排放}
+
+碳排放仍按问题二中的市电购电口径计算，
+根据优化后的逐时购电功率得到
+\begin{equation}
+J_2
+=
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal T^{(3)}}
+P_{r,t}^{grid}\mathrm{CI}_{r,t}\Delta t.
+\label{eq:q3_carbon}
+\end{equation}
+
+
+\textbf{（3）六区域峰值正向净购电功率之和}
+考虑题目关注各区域自身的峰值净购电水平，本文分别计算各区域全周期内的最大正向净购电功率，并以六区域峰值之和作为系统区域削峰性能的综合评价指标。
+
+为衡量各区域的削峰效果，
+引入辅助变量$P_r^{peak}$，满足
+\begin{equation}
+P_r^{peak}\ge P_{r,t}^{net},
+\qquad
+P_r^{peak}\ge0.
+\label{eq:q3_peak_aux}
+\end{equation}
+
+于是六区域峰值正向净购电功率之和为
+\begin{equation}
+J_3
+=
+\sum_{r\in\mathcal R}
+P_r^{peak}.
+\label{eq:q3_peak}
+\end{equation}
+
+因此，$J_3$表示六个区域各自正向峰值净购电功率之和，
+而非六区域在同一时刻的系统总峰值。
+
+
+\textbf{（4）净购电功率总变差}
+
+为刻画区域净购电功率的逐时波动，
+引入辅助变量$\xi_{r,t}\ge0$，并满足
+\begin{equation}
+\left\{
+\begin{aligned}
+\xi_{r,t}
+&\ge
+P_{r,t}^{net}
+-
+P_{r,t-1}^{net},\\
+\xi_{r,t}
+&\ge
+-\left(
+P_{r,t}^{net}
+-
+P_{r,t-1}^{net}
+\right).
+\end{aligned}
+\right.
+\qquad
+t=1,\ldots,2406.
+\label{eq:q3_variation_linear}
+\end{equation}
+
+由此定义六区域净购电功率总变差为
+\begin{equation}
+J_4
+=
+\sum_{r\in\mathcal R}
+\sum_{t=1}^{2406}
+\xi_{r,t}\Delta t.
+\label{eq:q3_variation}
+\end{equation}
+
+此外，为评价储能优化后的新能源消纳水平，
+沿用问题二的核算口径，定义新能源利用率为
+\begin{equation}
+\eta^{(3)}
+=
+\frac{
+\displaystyle
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal T^{(3)}}
+\left(
+P_{r,t}^{R,L}
++
+P_{r,t}^{R,ch}
++
+P_{r,t}^{sell}
+\right)\Delta t
+}{
+\displaystyle
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal T^{(3)}}
+A_{r,t}\Delta t
+}.
+\label{eq:q3_renewable_utilization}
+\end{equation}
+该指标仅用于评价储能优化后的新能源利用水平，不再作为第五个优化目标。
+
+\subsubsection{多目标归一化与平衡方案确定}
+
+$J_1$--$J_4$分别从经济性、低碳性、削峰能力和运行平稳性刻画储能调度效果。由于四项指标量纲不同，直接线性加权易受指标尺度影响。为从多目标可行解中确定具有综合代表性的平衡方案，本文首先分别求解四个单目标最优锚点，并据此构造收益矩阵，对各目标进行归一化处理。
+因此，分别以四项指标为独立目标求得单目标锚点。
+记第$m$个锚点下第$j$项指标的取值为$J_j^{(m)}$，
+则其在收益矩阵中的变化跨度为
+\begin{equation}
+\Delta_j
+=
+\max_{m=1,\ldots,4}J_j^{(m)}
+-
+\min_{m=1,\ldots,4}J_j^{(m)}.
+\label{eq:q3_payoff_range}
+\end{equation}
+
+对于$\Delta_j>0$的指标，
+以其可改善跨度进行无量纲化，
+建立相对单目标最优值的归一化损失函数：
+\begin{equation}
+F
+=
+\sum_{j:\Delta_j>0}
+\frac{J_j-J_j^\ast}{\Delta_j},
+\label{eq:q3_balanced_objective}
+\end{equation}
+其中，$J_j^\ast$为第$j$项目标的单目标最优值。
+
+若$\Delta_j=0$，
+说明该指标在各单目标锚点中取值一致，
+则保留为评价指标而不重复纳入平衡目标。
+最终通过最小化$F$获得多目标平衡方案。
+该方法不预设不同目标之间必然存在冲突，
+而由收益矩阵反映实际数据条件下的协同与权衡关系。
+
+
+\subsection{模型求解与去退化处理}
+
+上述模型的决策变量均为连续变量，
+设施负荷平衡、新能源分配、SOC状态转移及购售电边界均为线性约束，
+净购电波动也已通过辅助变量完成线性化。
+因此，问题三属于连续线性规划问题，
+本文采用HiGHS求解器进行全周期优化。
+
+算法流程图如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{绘图5.pdf}
+    \caption{问题三算法流程图}
+    \label{问题三算法流程图}
+\end{figure}
+
+
+\textbf{Step 1：求取单目标锚点。}
+
+分别以$J_1$、$J_2$、$J_3$和$J_4$为目标，
+在统一约束下求得四个单目标最优值$J_j^\ast$。
+
+\textbf{Step 2：统一处理单目标同优解。}
+
+考虑线性规划可能存在多个同优解，
+在获得主目标最优值后，
+加入
+$J_j\le J_j^\ast+\varepsilon_{\mathrm{tol}}$
+锁定主目标。
+随后按照“运行成本--碳排放--峰值净购电--净购电波动”的固定顺序
+依次优化其余指标，并跳过已经锁定的目标；每完成一项次级目标优化后，
+即在数值容差内锁定其最优值。各性能指标锁定后，再最小化储能总吞吐量：
+\begin{equation}
+\min
+\sum_{r\in\mathcal R}
+\sum_{t\in\mathcal T^{(3)}}
+\left(
+P_{r,t}^{R,ch}
++
+P_{r,t}^{G,ch}
++
+P_{r,t}^{dis}
+\right)\Delta t.
+\label{eq:q3_throughput_min}
+\end{equation}
+由此得到具有统一选解规则的四个单目标锚点。
+
+\textbf{Step 3：构造收益矩阵并求解平衡方案。}
+
+记录上述四个锚点下各指标的取值，
+计算$\Delta_j$并构造式~\eqref{eq:q3_balanced_objective}。
+随后求解\(\min F,\)得到多目标平衡方案。
+
+\textbf{Step 4：平衡方案去退化处理。}
+
+锁定平衡目标最优值后，
+再次最小化式~\eqref{eq:q3_throughput_min}所示的储能总吞吐量，
+以减少不影响主要目标值的重复充放电，并得到物理意义更明确的代表解。
+
+\textbf{Step 5：进行逐时约束审计。}
+
+对最终方案逐时核验设施负荷平衡、
+新能源分配平衡、SOC上下限、
+终端SOC回补和购售电边界，
+并检查
+\[
+\min
+\left\{
+P_{r,t}^{R,ch}+P_{r,t}^{G,ch},
+P_{r,t}^{dis}
+\right\}=0.
+\]
+
+由于未额外引入充放电互斥二进制变量，
+模型始终保持连续线性结构。
+
+
+\subsection{储能优化结果与分析}
+
+\subsubsection{单目标锚点与平衡方案比较}
+
+采用HiGHS求解四个单目标锚点及最终平衡方案，
+结果如表~\ref{tab:q3_payoff}所示。
+
+\begin{table}[H]
+\centering
+\small
+\caption{五类储能策略的收益矩阵}
+\label{tab:q3_payoff}
+\begin{tabular}{lcccc}
+\toprule
+策略
+& 净运行成本/$10^8$ CNY
+& 购电碳排/$\mathrm{tCO_2}$
+& 峰值正向净购电之和/MW
+& 净购电总波动/MWh \\
+\midrule
+成本最优
+& -4.592178 & 0.00 & 0.00 & 822.86 \\
+碳排最优
+& -4.592178 & 0.00 & 0.00 & 822.86 \\
+削峰最优
+& -4.592178 & 0.00 & 0.00 & 822.86 \\
+平滑最优
+& -4.222278 & 0.00 & 0.00 & 0.00 \\
+\textbf{平衡方案}
+& \textbf{-4.585667}
+& \textbf{0.00}
+& \textbf{0.00}
+& \textbf{111.65} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+注：成本为负表示新能源外送收益超过购电支出；
+零峰值正向净购电为模型优化结果，并非额外设置的硬约束。
+\end{table}
+
+由表~\ref{tab:q3_payoff}可知，
+统一去退化后，
+成本最优、碳排最优和削峰最优三个锚点收敛至同一方案。
+说明在当前新能源出力、储能配置和外送边界下，
+经济性、低碳性和削峰目标具有较强的一致性。
+
+主要权衡出现在运行收益与净购电平滑性之间。
+相较共同锚点，
+平衡方案仅减少约65.1万元净收益，
+约占共同锚点净收益的0.142\%，
+而净购电总波动降低86.43\%。
+同时，购电碳排和峰值正向净购电功率之和仍保持为0。
+因此，平衡方案以较小的运行收益变化换取了更平稳的净购电过程。
+
+各方案的归一化目标损失如图~\ref{fig:q3_policy_tradeoff}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\linewidth]{84779645815f70f4109360711ff0505e.jpg}
+    \caption{五类储能策略的归一化目标损失}
+    \label{fig:q3_policy_tradeoff}
+\end{figure}
+
+
+图~\ref{fig:q3_policy_tradeoff}与表~\ref{tab:q3_payoff}的结果一致：
+平衡方案在成本维度仅产生较小损失，
+同时明显降低净购电波动。
+购电碳排为0是当前能源供给条件下优化所得结果，
+并非额外设置零碳约束。
+
+
+\subsubsection{区域储能运行特征}
+
+平衡方案中，
+RegionA--C全周期未发生实际充放电，
+储能调节主要集中于RegionD--F。
+这与表~\ref{tab:q3_storage_params}中的区域储能容量、
+充放电功率及新能源外送条件相一致。
+
+为观察储能的时序调节方式，
+选取总储能吞吐量最大的72小时窗口
+$t=1431$--$1502$进行分析，
+结果如图~\ref{fig:q3_typical_window}所示。由图~\ref{fig:q3_typical_window}可见，RegionD--F的充电主要出现在新能源相对富余时段。
+满足本地负荷后的剩余新能源可进入储能，
+或在外送边界允许时进行外送。
+当新能源出力回落时，
+储能释放前期存储的能量。
+因此，储能主要通过跨时段能量转移
+调整固定设施负荷下的能源供给路径。
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{d6c74e25afe4c08fc0cb46ba6336f479.jpg}
+    \caption{典型窗口的储能充放电与新能源外送协同}
+    \label{fig:q3_typical_window}
+\end{figure}
+
+
+\subsubsection{SOC演化与终端状态}
+
+平衡方案下各区域的储能运行情况
+如表~\ref{tab:q3_storage_audit}所示。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{平衡方案的SOC、功率与外送约束核验}
+\label{tab:q3_storage_audit}
+\begin{tabular}{lcccccc}
+\toprule
+区域
+& 最低SOC/MWh
+& 终端SOC/MWh
+& 初始SOC/MWh
+& 最大充电/MW
+& 最大放电/MW
+& 最大外送/MW \\
+\midrule
+RegionA & 157.5 & 157.5 & 157.5 & 0.0   & 0.0    & 0.0   \\
+RegionB & 144.0 & 144.0 & 144.0 & 0.0   & 0.0    & 0.0   \\
+RegionC & 135.0 & 135.0 & 135.0 & 0.0   & 0.0    & 0.0   \\
+RegionD & 90.0  & 405.0 & 405.0 & 260.0 & 127.11 & 180.0 \\
+RegionE & 82.0  & 370.0 & 370.0 & 240.0 & 185.60 & 220.0 \\
+RegionF & 85.0  & 382.5 & 382.5 & 250.0 & 250.00 & 220.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RegionD--F在运行过程中均触及各自SOC下限，
+但未发生越界；
+第2406小时末SOC均恢复至初始水平。
+说明所得方案满足储能容量边界和终端回补要求。
+
+RegionD--F的全周期SOC轨迹如图~\ref{fig:q3_soc}所示。
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.83\linewidth]{e928dc800479a5e5e0f4a341aa248fc5.jpg}
+    \caption{RegionD--F的全周期SOC轨迹}
+    \label{fig:q3_soc}
+\end{figure}
+
+由图~\ref{fig:q3_soc}可见，
+三个区域在运行过程中进行周期性充放电，
+但最终均完成SOC回补。
+因此，优化收益来自全周期内的能源时移，
+而非通过降低终端储能状态获得短期收益。
+
+此外，
+六区域能量平衡和新能源分配平衡的最大残差
+均不超过$1.14\times10^{-13}$ MW，
+逐时审计未发现同时充放电现象，
+说明最终方案满足模型设定的物理约束。
+
+
+\subsubsection{与附件基准运行状态的比较}
+
+为评价储能优化的整体效果，
+将附件原始运行状态与平衡方案按照统一口径进行比较，
+结果见表~\ref{tab:q3_baseline_compare}。
+
+\begin{table}[H]
+\centering
+\small
+\caption{附件原始运行状态与平衡方案的统一口径比较}
+\label{tab:q3_baseline_compare}
+\begin{tabular}{lrrr}
+\toprule
+指标
+& 附件原始运行
+& 平衡方案
+& 绝对变化 \\
+\midrule
+净运行成本/CNY
+& 1,801,660,137.89
+& -458,566,749.17
+& -2,260,226,887.06 \\
+
+购电碳排/$\mathrm{tCO_2}$
+& 2,045,367.48
+& 0.00
+& -2,045,367.48 \\
+
+峰值正向净购电之和/MW
+& 2,021.26
+& 0.00
+& -2,021.26 \\
+
+净购电总波动/MWh
+& 406,169.77
+& 111.65
+& -406,058.12 \\
+
+新能源利用率
+& 32.86\%
+& 69.50\%
+& +36.63个百分点 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+注：附件原始运行状态仅作为题目给定的运行状态对照，
+其终端SOC未满足本问的回补约束；
+不同优化策略均在统一终端SOC约束下进行比较。
+\end{table}
+
+由表~\ref{tab:q3_baseline_compare}可知，
+储能协同优化减少了系统对市电购电的依赖，
+同时降低峰值正向净购电和净购电波动，
+新能源利用率由32.86\%提高至69.50\%。
+平衡方案的净运行成本为负，
+表明当前数据条件下新能源外送收益超过市电购电支出。
+
+
+\section{问题四模型建立与求解}
+
+\subsection{问题分析与建模思路}
+以下是问题四的完整思维框架：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{绘图7问题四建模流程图.jpg}
+    \caption{问题四思维框架}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{算--储--电联合优化模型}
+
+任务可行方案集合、唯一分配、网络SLA、任务完成期限以及GPU和功率容量约束均沿用问题二；
+储能SOC转移、新能源分配、充放电功率及区域购售电边界沿用问题三。
+
+与问题三不同的是，本问中的设施负荷不再作为固定输入，而由任务调度方案
+$\boldsymbol{x}$决定。记相应的区域逐时设施负荷为
+$P_{r,t}^{fac}(\boldsymbol{x})$，则能源侧供电平衡改写为
+\begin{equation}
+P_{r,t}^{grid}
++
+P_{r,t}^{R,L}
++
+P_{r,t}^{dis}
+=
+P_{r,t}^{fac}(\boldsymbol{x})
++
+P_{r,t}^{G,ch}.
+\label{eq:q4_coupling}
+\end{equation}
+
+式~\eqref{eq:q4_coupling}构成问题四的核心耦合关系。
+当任务执行区域或开工时刻发生变化时，
+$P_{r,t}^{fac}(\boldsymbol{x})$随之改变，
+储能充放电、新能源分配及购售电策略均需重新调整，
+从而实现任务侧与能源侧的联合决策。
+
+
+\noindent\textbf{（1）基准优化模型}
+
+运行成本和购电碳排仍沿用问题三中的核算方式。
+在满足任务服务、区域容量及能源运行约束的条件下，
+基准模型以系统净运行成本最小为目标，即
+\begin{equation}
+\min C.
+\label{eq:q4_base_obj}
+\end{equation}
+
+该模型用于获得当前任务和能源条件下的经济最优联合调度方案，
+并作为后续碳约束及敏感性分析的基准。
+
+
+\noindent\textbf{（2）碳约束优化模型}
+
+为考察购电碳排约束对系统经济运行的影响，
+在基准模型的基础上引入碳预算$B_{\rho}$，
+构建$\varepsilon$-约束模型：
+\begin{equation}
+\begin{aligned}
+\min \quad & C,\\
+\mathrm{s.t.}\quad
+& E\leq B_{\rho},\\
+& \text{满足问题二与问题三中的全部可行性约束}.
+\end{aligned}
+\label{eq:q4_epsilon}
+\end{equation}
+
+其中，$B_{\rho}$表示给定碳预算。
+通过改变$B_{\rho}$，
+可考察不同减排要求下系统运行成本的变化。
+
+
+\noindent\textbf{（3）运行评价指标}
+
+除运行成本和购电碳排外，
+区域峰值净购电、净购电波动和新能源利用率仍沿用问题三中的定义。
+为进一步反映六个区域在同一时刻对外部电网形成的最大购电压力，
+定义系统同步净购电峰值为
+\begin{equation}
+P_{\mathrm{sys}}^{peak}
+=
+\max_{t}
+\left[
+\sum_{r\in\mathcal R}
+P_{r,t}^{net}
+\right]^+.
+\label{eq:q4_system_peak}
+\end{equation}
+
+上述指标不直接参与基准模型的目标函数构造，
+主要用于评价不同联合调度方案在新能源消纳、
+电网负荷及运行平稳性方面的表现。
+
+
+\subsection{基于有限候选搜索与能源LP精确复核的分解协调算法}
+
+联合模型同时包含任务执行区域、开工时刻等0--1决策变量，
+以及储能充放电、新能源分配和购售电等连续变量。
+若将50000项任务的全部候选方案与全时域能源变量一次性纳入完整MILP，
+模型规模较大，直接求解的计算代价较高。
+
+另一方面，任务侧与能源侧主要通过设施负荷
+$P_{r,t}^{fac}(\boldsymbol{x})$相互耦合。
+当任务调度方案$\boldsymbol{x}$给定后，
+各区域逐时设施负荷随之确定，
+能源运行部分即可转化为连续线性规划，
+从而得到该任务方案下的最优储能、购售电和新能源分配策略。
+基于上述结构，本文采用任务侧候选搜索与能源侧精确优化相结合的分解协调算法：
+任务侧负责生成和调整弹性任务方案，
+能源侧针对每次更新后的设施负荷重新求解最优能源运行策略，
+并以完整能源账本下的实际目标值作为任务调整的接受依据。
+算法流程图如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{绘图8问题四算法流程.pdf}
+    \caption{问题四算法流程图}
+    \label{fig:placeholder}
+\end{figure}
+
+具体求解步骤如下。
+
+\textbf{Step 1：构造初始可行任务方案。}
+
+按照问题二建立的任务可行域，
+构造全量任务的初始调度方案。
+
+
+\textbf{Step 2：求解能源LP子问题。}
+
+根据当前任务方案计算六个区域的逐时设施负荷，
+并将其代入问题三建立的能源运行模型。
+在任务方案固定后，能源侧仅包含连续变量，
+通过线性规划求得当前负荷下的最优储能充放电、
+新能源分配及购售电策略。
+
+对于成本同优解，
+继续沿用问题三中的储能吞吐量最小化处理，
+以减少无实际作用的充放电循环。
+
+\textbf{Step 3：生成弹性任务候选。}
+
+针对具有迁移或移时空间的批量推理和AI训练任务，
+在满足网络SLA、完成期限和区域容量约束的合法候选集合中，
+生成有限数量的区域迁移或开工时刻调整方案。
+实时推理任务保持原有服务策略不变。
+
+\textbf{Step 4：能源LP精确复核与任务更新。}
+
+对候选任务进行小批次调整，
+并重新计算调整后的全时域设施负荷。
+随后再次求解能源LP，
+得到新任务方案对应的完整能源运行结果。
+
+若调整后的方案满足全部任务服务、资源容量和能源运行约束，
+并在相应碳预算要求下使净运行成本降低，
+则接受该次任务调整；
+否则恢复原任务方案。
+
+\textbf{Step 5：迭代停止与可行性复核。}
+
+重复Step 3--Step 4，
+直至当前候选集合中不再存在能够降低净运行成本的可接受调整。
+最终对任务唯一分配、网络SLA、完成期限、区域容量、
+能源平衡、SOC边界及终端状态进行逐时复核，
+并输出最终联合调度方案。
+
+该算法的关键在于，
+任务调整的优劣并非依据单一时刻的电价或新能源出力直接判断，
+而是由调整后重新求解的全周期能源运行结果确定。
+因此，储能跨时段状态变化及新能源时序特征
+能够真实反映到任务迁移和移时的收益评价中。
+
+
+\subsubsection{小规模完整MILP验证}
+
+为验证上述分解框架中任务侧与能源侧耦合关系的正确性，
+进一步选取RegionD和RegionE第1344--1391小时内的43项实际任务，
+保留1075个合法候选，
+将任务调度变量与能源运行变量同时纳入完整MILP进行精确求解。
+
+计算结果表明，
+模型在0.062~s内达到零MIP间隙，
+全部任务均得到可行安排，
+最大网络时延裕度为15~ms，
+能源平衡和新能源平衡的最大数值残差均为
+$5.68\times10^{-14}$~MW，
+且未出现同时充放电现象。
+结果说明，任务调度、设施负荷映射与能源运行之间的耦合关系
+能够在完整MILP中得到一致满足。
+
+
+\subsection{联合优化结果分析}
+
+\subsubsection{联合方案综合运行效果}
+
+按照统一口径比较附件原始运行状态与最终算--储--电联合方案，结果如表~\ref{tab:q4_joint_result}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{附件原始运行状态与算--储--电联合方案比较}
+\label{tab:q4_joint_result}
+\small
+\begin{tabular}{lrrr}
+\toprule
+指标 & 附件原始状态 & 联合方案 & 变化 \\
+\midrule
+净运行成本/CNY
+& 1,801,660,137.89
+& -458,348,717.34
+& -2,260,008,855.23 \\
+
+购电碳排/$\mathrm{tCO_2}$
+& 2,045,367.48
+& $\approx 0$
+& -2,045,367.48 \\
+
+六区域峰值净购电功率之和/MW
+& 2,021.26
+& $\approx 0$
+& -2,021.26 \\
+
+系统同步净购电峰值/MW
+& 1,907.64
+& 0
+& -1,907.64 \\
+
+区域净购电总波动/MWh
+& 406,169.77
+& 7,361.50
+& -398,808.27 \\
+
+新能源利用率
+& 32.8623\%
+& 69.4821\%
+& +36.6198个百分点 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表~\ref{tab:q4_joint_result}可知，联合方案下购电碳排和正向净购电峰值均接近0，新能源利用率由32.8623\%提高至69.4821\%，区域净购电总波动由406169.77~MWh降至7361.50~MWh。净运行成本为负，表明在附件给定的新能源供给和购售电价格条件下，新能源外送收益超过市电购电支出。
+
+由于附件原始状态中RegionD--F的终端SOC分别低于初始SOC
+179.02、152.75和193.32~MWh，
+未满足本问设置的终端SOC回补约束。
+因此，该状态主要作为原始运行方式的对照，用于反映联合优化带来的整体改善。
+
+
+\subsubsection{任务侧联合协调的边际作用}
+为进一步识别任务侧联合协调的实际作用，下面将容量可行初排与最终联合方案进行比较，如表~\ref{tab:q4_marginal}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{容量可行初排与联合协调方案比较}
+\label{tab:q4_marginal}
+\small
+\begin{tabular}{lrrr}
+\toprule
+指标 & 容量可行初排 & 联合协调方案 & 变化 \\
+\midrule
+净运行成本/CNY
+& -458,292,343.53
+& -458,348,717.34
+& -56,373.81 \\
+
+新能源利用率
+& 69.4775\%
+& 69.4821\%
+& +0.0046个百分点 \\
+
+区域净购电总波动/MWh
+& 7,662.50
+& 7,361.50
+& -301.01 \\
+
+迁移任务数
+& 14,004
+& 13,965
+& -39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+相较容量可行初排，联合协调进一步降低净运行成本56373.81~CNY，新能源利用率提高0.0046个百分点，区域净购电总波动减少301.01~MWh；与此同时，迁移任务数量由14004项下降至13965项。
+
+可以看出，在附件给定的新能源供给条件下，
+储能、新能源分配和购售电优化已吸收大部分能源侧调节需求，
+因此任务迁移和移时带来的边际经济收益相对有限。
+联合协调并未依赖扩大迁移规模，
+而是通过调整少量弹性任务的执行区域和时序，
+改善设施负荷与能源供给之间的匹配关系。
+这表明，基准条件下任务柔性主要发挥辅助调节作用。
+
+
+\subsubsection{任务调度与服务表现}
+
+最终联合方案下不同任务类型的调度结果见表~\ref{tab:q4_task_result}。
+
+\begin{table}[htbp]
+\centering
+\caption{联合方案下不同任务类型的服务结果}
+\label{tab:q4_task_result}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+任务类型
+& 任务数
+& 迁移数
+& 平均等待/h
+& 最大等待/h
+& 平均时延比
+& 最大时延比 \\
+\midrule
+实时推理
+& 16,724
+& 0
+& 0
+& 0
+& 0.2500
+& 0.2500 \\
+
+批量推理
+& 16,717
+& 4,218
+& 0
+& 0
+& 0.1990
+& 0.9875 \\
+
+AI训练
+& 16,559
+& 9,747
+& 0.0008
+& 9.0
+& 0.1839
+& 0.5467 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表~\ref{tab:q4_task_result}可见，实时推理任务全部保持到达即开工，不发生跨区域迁移；批量推理和AI训练任务均保持连续、不可拆分，其中AI训练承担了主要的跨区域协调功能。
+
+三类任务的最大归一化网络时延均小于1，说明联合能源优化没有以牺牲网络SLA为代价。AI训练任务的平均等待时间仅为0.0008~h，虽然个别任务最大延迟达到9~h，但仍处于其允许的完成期限内。
+
+
+\subsection{不同情景下的协同策略分析}
+
+\subsubsection{碳预算--成本权衡}
+
+基准联合方案下购电碳排已经接近0，直接按照该方案继续收紧碳预算难以形成明显的成本--碳排权衡。因此，在保持各区域新能源累计总量不变的条件下，
+将新能源相对均值的时序偏离放大1.5倍，
+构造新能源时序更加尖峰化的受压情景。
+
+在该情景下，以
+\[
+E^{ref}=8875.58~\mathrm{tCO_2}
+\]
+作为参考碳排，分别设置100\%、80\%、60\%和50\%的碳预算。任务方案保持为联合参考方案，仅重新优化能源变量，
+所得结果见表~\ref{tab:q4_carbon_budget}。
+\begin{table}[htbp]
+\centering
+\caption{受压新能源情景下的碳预算--成本结果}
+\label{tab:q4_carbon_budget}
+\small
+\begin{tabular}{ccrrl}
+\toprule
+碳预算比例
+& 碳预算/$\mathrm{tCO_2}$
+& 实际碳排/$\mathrm{tCO_2}$
+& 净运行成本/CNY
+& 状态 \\
+\midrule
+100\%
+& 8,875.58
+& 8,875.58
+& -408,615,901.96
+& 可行 \\
+
+80\%
+& 7,100.46
+& 7,100.46
+& -408,529,212.30
+& 可行 \\
+
+60\%
+& 5,325.35
+& 5,325.35
+& -408,404,379.53
+& 可行 \\
+
+50\%
+& 4,437.79
+& --
+& --
+& 不可行 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{7602499f2f9a0b966b9f65e046ae9a6b.jpg}
+     \caption{受压新能源情景下的碳预算--成本前沿}
+    \label{fig:q4_carbon_frontier}
+\end{figure}
+
+由表~\ref{tab:q4_carbon_budget}和图~\ref{fig:q4_carbon_frontier}可知，当碳预算由100\%收紧至80\%和60\%时，系统能够通过重新配置储能和能源流进一步降低购电碳排，但相对于100\%预算方案，净运行成本分别增加约8.67万元和21.15万元。当碳预算进一步降低至50\%时，在当前任务负荷、储能容量及购售电边界下模型已无可行解，说明系统进一步减碳存在明确的可行边界。然而，图~\ref{fig:q4_carbon_frontier}是在固定已验证任务方案的条件下，对能源变量进行$\varepsilon$-LP精确求解得到的条件前沿，并不表示全量任务--能源联合问题的全局Pareto前沿。
+
+
+\subsubsection{电价机制与新能源波动}
+
+随后，为了以考察外部能源环境变化对系统协同策略的影响，改变区域电价机制和新能源时序波动。电价机制包括附件原始价格、区域均价以及在区域均价保持不变的条件下将峰谷价差扩大至1.5倍的情景；新能源波动因子分别取
+\[
+0.5,\qquad 1.0,\qquad 1.5,
+\]
+并保持各区域新能源累计总量不变。
+主要电价情景结果如表~\ref{tab:q4_price}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同电价机制下的联合运行结果}
+\label{tab:q4_price}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+电价机制
+& 净运行成本/CNY
+& 购电碳排/$\mathrm{tCO_2}$
+& 任务调整数
+& 主要特征 \\
+\midrule
+附件原始价格
+& -458,348,717.34
+& $\approx0$
+& 0
+& 新能源总体充裕 \\
+
+区域均价
+& -457,843,298.38
+& $\approx0$
+& 0
+& 外送时序价值降低 \\
+
+峰谷价差扩大1.5倍
+& -458,605,243.43
+& $\approx0$
+& 20
+& 少量训练任务调整 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{fcf64f8e0d4d956319097313c02b3d19.jpg}
+    \caption{不同电价与新能源时序下的系统响应}
+    \label{fig:q4_scenario}
+\end{figure}
+
+
+由表~\ref{tab:q4_price}和图~\ref{fig:q4_scenario}可知，在附件原始价格、区域均价以及峰谷价差扩大情景下，系统购电碳排均接近0，说明当新能源总体充裕时，电价变化主要改变新能源外送和储能运行的时序收益，而不会显著改变购电碳排及净购电峰值。相比之下，新能源时序波动对系统运行具有更加明显的影响。当新能源总量保持不变而波动因子提高至1.5时，购电碳排上升至
+$8915.95~\mathrm{tCO_2}$，
+系统同步净购电峰值达到258.92~MW，区域净购电总波动上升至162981.57~MWh。
+
+由此可见，新能源累计供给量相同并不意味着运行状态相同，
+其与设施负荷之间的时序匹配程度直接影响系统的购电压力和削峰难度。
+
+
+\subsubsection{敏感情景下的任务侧响应}
+
+为进一步分析能源环境变化对任务调度的影响，统计峰谷价差扩大和新能源高波动两个敏感情景中通过能源侧精确复核的任务调整情况，结果如图~\ref{fig:q4_task_adjust}所示。
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{f2eb5bd24697a53a4017f25e3db49613.jpg}
+    \caption{敏感情景下通过能源复核的任务侧调整}
+    \label{fig:q4_task_adjust}
+\end{figure}
+
+峰谷价差扩大情景下，共有20项AI训练任务改变执行区域，其中1项同时调整开工时刻；新能源高波动情景下，共有17项AI训练任务改变执行区域，13项调整开工时刻。实时推理和批量推理任务均未发生进一步调整。
+
+与基准情景相比，能源环境变化并未引起大规模任务重构，而主要通过少量具有较大调度弹性的AI训练任务提供边际柔性。尤其在新能源高波动情景下，开工时刻调整数量明显增加，表明当新能源与负荷之间的时间错配增强时，任务移时的辅助调节作用开始显现。
+
+
+\subsubsection{典型区域算--储--电协同机理}
+
+为解释新能源高波动条件下的协同过程，选取典型受压区域RegionC的48小时窗口进行分析，结果如图~\ref{fig:q4_typical_window}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.83\linewidth]{f98ea30aba99e7d71a188b6df456f64a.jpg}
+     \caption{高新能源波动情景下RegionC典型算--储--电协同窗口}
+    \label{fig:q4_typical_window}
+\end{figure}
+
+由图~\ref{fig:q4_typical_window}可知，当可用新能源高于设施侧负荷时，系统优先利用富余新能源为储能充电，SOC随之上升；当新能源出力下降后，储能转入放电状态以补充设施负荷，SOC逐步下降；当新能源与储能放电仍不足以覆盖设施负荷时，系统通过电网购电补足剩余缺口。
+
+结合任务侧调整结果可以看出，储能承担了主要的跨时段能源缓冲功能，而任务侧柔性主要在新能源时序错配加剧、储能调节空间受到限制时参与辅助协调。因此，算力柔性与储能柔性并非相互替代，而是分别从需求侧和能源侧提供调节能力，
+形成互补的协同机制。
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ==================================================
+% 八、模型的分析与检验
+% ==================================================
+
+\section{模型的分析与检验}
+
+为验证本文所建立模型的有效性和稳定性，本文从调度策略适应性和联合优化模型鲁棒性等方面进行分析。针对问题二任务调度模型，通过关键参数扰动实验分析模型对能源环境变化的响应能力；针对问题四联合优化模型，通过多因素扰动条件下的策略响应分析模型的稳定性，并进一步比较各阶段模型对外部参数变化的敏感程度。
+
+
+% ==================================================
+% 8.1 问题二任务调度模型敏感性分析
+% ==================================================
+
+\subsection{问题二任务调度模型敏感性分析}
+
+问题二主要研究不同能源环境下的任务调度策略。为验证模型对外部条件变化的适应能力，分别对电价、碳强度、新能源出力等关键参数进行扰动实验，并观察优化指标与调度策略的变化。
+
+设置关键参数在基准值附近产生$\pm 10\%$扰动，所得结果如图~\ref{fig:q2_sensitivity}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{9a4deea24f9978195aad83ee1ed5837a.png}
+    \caption{问题二关键参数扰动下策略响应分析}
+    \label{fig:q2_sensitivity}
+\end{figure}
+
+
+由图~\ref{fig:q2_sensitivity}可知，随着关键参数发生扰动，任务调度模型能够根据能源环境变化主动调整优化策略，表现出较好的适应能力。
+
+当可用新能源出力增加时，系统运行成本和碳排放总体呈下降趋势，说明模型能够优先利用低碳能源完成任务调度，提高新能源消纳水平；当电价发生变化时，模型通过调整任务执行区域和时段降低高价电力使用；当碳强度发生变化时，系统能够减少高碳能源使用比例，实现低碳调度。
+
+总体来看，问题二模型对电价、新能源出力及碳强度变化均具有一定响应能力，能够根据能源环境变化动态调整任务调度策略。
+
+
+% ==================================================
+% 8.2 问题四联合优化模型鲁棒性分析
+% ==================================================
+
+\subsection{问题四联合优化模型鲁棒性分析}
+
+问题四进一步考虑算力任务、储能系统与电力供应之间的协同关系。为验证联合优化模型在复杂运行环境下的稳定性，本文对电价、碳强度、新能源出力及任务到达量等关键参数进行扰动分析，结果如图~\ref{fig:q4_robustness}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{51bac4705c77927f3e80e13518362058.png}
+     \caption{问题四关键参数扰动下联合优化响应}
+    \label{fig:q4_robustness}
+\end{figure}
+
+
+由图~\ref{fig:q4_robustness}可知，联合优化模型能够根据外部能源环境变化调整运行策略，具有较好的稳定性。
+
+当电价变化时，模型通过协调任务执行时段和能源分配方式降低运行成本；当新能源出力增加时，系统能够提高新能源利用水平并降低购电碳排；当新能源供应减少时，则通过储能充放电及任务调节共同维持系统运行。
+
+总体来看，问题四模型能够综合协调任务调度、储能运行和电力供应，在不同参数扰动条件下保持较稳定的优化效果，具有较好的鲁棒性。
+
+
+% ==================================================
+% 8.3 综合评价与模型可靠性分析
+% ==================================================
+
+\subsection{综合评价与模型可靠性分析}
+
+为进一步评价整体模型的稳定性，本文对问题二至问题四中关键参数变化下的运行成本响应进行综合比较，结果如图~\ref{fig:overall_sensitivity}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{17b58c10d6757224238ace51603a454d.png}
+    \caption{问题二至问题四成本敏感性综合分析}
+    \label{fig:overall_sensitivity}
+\end{figure}
+
+
+
+由图~\ref{fig:overall_sensitivity}可知，不同模型对外部参数变化的响应程度存在差异。问题二任务调度模型对新能源出力和电价变化相对敏感；问题三储能优化模型的变化幅度较小，体现出储能的缓冲调节作用；问题四算--储--电联合优化模型整体波动较小，表现出更好的稳定性。
+
+综合来看，联合优化模型能够同时发挥任务调度柔性与储能跨时段调节能力，降低外部环境变化对系统运行的影响。上述结果表明，本文建立的模型体系具有较好的优化能力、适应性和鲁棒性，可为算力中心绿色低碳运行提供决策支持。
+
+
+
+\section{模型的优缺点}
+
+\subsection{模型优点}
+
+\textbf{（1）层次清晰。}
+模型按照“需求预测--任务调度--储能优化--算储电协同”逐步展开，能够较好刻画算力与能源之间的耦合关系。
+
+\textbf{（2）多目标处理较合理。}
+采用$\varepsilon$-约束、单目标锚点和归一化方法协调不同指标，减少固定权重带来的主观性。
+
+\textbf{（3）兼顾精度与效率。}
+针对大规模任务，采用启发式搜索与能源侧LP精确优化相结合的方法，在降低计算复杂度的同时保证方案可行性。
+
+\subsection{模型缺点}
+
+\textbf{（1）不确定性考虑不足。}
+模型主要采用确定性参数，尚未充分考虑任务需求、新能源出力等预测误差。
+
+\textbf{（2）全局最优性有限。}
+大规模联合调度采用启发式与分解算法求解，难以严格保证全局最优。
+
+\textbf{（3）部分工程因素有所简化。}
+尚未考虑储能寿命衰减、设备故障及动态网络拥塞等实际因素。
+
+\section*{AI工具使用声明}
+
+本参赛队在竞赛过程中使用了AI工具，主要用于语言润色、代码调试及排版辅助。论文核心建模、结果分析与结论均由参赛队独立完成，详细使用情况见附录。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 参考文献
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 参考文献
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{chen2016xgboost}
+Chen T, Guestrin C.
+XGBoost: A scalable tree boosting system[C]//
+Proceedings of the 22nd ACM SIGKDD International Conference on
+Knowledge Discovery and Data Mining.
+New York: ACM, 2016: 785--794.
+
+\bibitem{ropke2006alns}
+Ropke S, Pisinger D.
+An adaptive large neighborhood search heuristic for the pickup
+and delivery problem with time windows[J].
+Transportation Science, 2006, 40(4): 455--472.
+
+\bibitem{huangfu2018highs}
+Huangfu Q, Hall J A J.
+Parallelizing the dual revised simplex method[J].
+Mathematical Programming Computation,
+2018, 10(1): 119--142.
+
+\bibitem{radovanovic2022carbon}
+Radovanovic A, Koningstein R, Schneider I, et al.
+Carbon-aware computing for datacenters[J].
+IEEE Transactions on Power Systems, 2022.
+
+\bibitem{venkataswamy2023rare}
+Venkataswamy V, Grigsby J, Grimshaw A, Qi Y.
+RARE: Renewable energy aware resource management in datacenters[C]//
+Job Scheduling Strategies for Parallel Processing.
+Cham: Springer, 2023: 108--130.
+
+\bibitem{acun2022carbon}
+Acun B, Lee B, Kazhamiaka F, et al.
+Carbon Explorer: A holistic approach for designing
+carbon-aware datacenters[EB/OL].
+arXiv:2201.10036, 2022.
+
+\end{thebibliography}
+
+\newpage
+\begin{appendices}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}}
+]{AI.pdf}
+
+\section{问题一18条"区域—任务类型"分层需求序列图}
+\label{A}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{appendix_18series_acf_grid_0_2375.png}
+    \caption{18条"区域—任务类型"分层需求序列图}
+    \label{ACF}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 附录：程序代码
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\section{代码}
+
+本文程序以赛题附件数据为原始输入。完整源程序置于
+\texttt{05\_code/} 文件夹中。受论文篇幅限制，正文附录重点列示
+总运行入口及问题一至问题四的主要建模、求解与验证程序。
+数据读取、结果导出和绘图程序一并保存在代码文件夹中。
+
+% =========================================================
+% 总运行入口
+% =========================================================
+
+\subsection{总运行入口}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一至问题四总运行入口},
+    captionpos=t
+]{05_code/run_all.py}
+
+
+% =========================================================
+% 问题一
+% =========================================================
+
+\subsection{问题一关键程序}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：GPU需求特征分析与预测数据处理},
+    captionpos=t
+]{05_code/run_q1_forecast_eda.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：GPU需求周期性与自相关分析},
+    captionpos=t
+]{05_code/run_q1_periodicity_analysis.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：候选预测模型比较与XGBoost模型选择},
+    captionpos=t
+]{05_code/run_q1_prescreened_model_selection.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：两阶段延迟敏感基础算力调度},
+    captionpos=t
+]{05_code/q1_delay_sensitive_dispatch.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：基础算力调度与结果生成},
+    captionpos=t
+]{05_code/run_q1_formal.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：调度方案可行性检验},
+    captionpos=t
+]{05_code/run_q1_dispatch_validation.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题一：预测模型稳定性分析},
+    captionpos=t
+]{05_code/run_q1_stability_analysis.py}
+
+
+% =========================================================
+% 问题二
+% =========================================================
+
+\subsection{问题二关键程序}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：碳感知调度边际能源结算},
+    captionpos=t
+]{05_code/q2_carbon_scheduler.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：附件数据与能源账本一致性审计},
+    captionpos=t
+]{05_code/run_q2_data_audit.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：容量可行初始调度方案构造},
+    captionpos=t
+]{05_code/run_q2_capacity_feasible_baseline.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：全量任务碳感知启发式优化},
+    captionpos=t
+]{05_code/run_q2_full_carbon_heuristic.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：$\varepsilon$约束与大邻域搜索（LNS）},
+    captionpos=t
+]{05_code/run_q2_epsilon_alns_frontier.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：小规模精确枚举验证},
+    captionpos=t
+]{05_code/run_q2_small_exact_validation.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二：调度结果及评价指标输出},
+    captionpos=t
+]{05_code/run_q2_output_report.py}
+
+
+% =========================================================
+% 问题三
+% =========================================================
+
+\subsection{问题三关键程序}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题三：储能优化输入数据审计},
+    captionpos=t
+]{05_code/run_q3_data_audit.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题三：全周期储能协同多目标优化},
+    captionpos=t
+]{05_code/run_q3_storage_optimization.py}
+
+
+% =========================================================
+% 问题四
+% =========================================================
+
+\subsection{问题四关键程序}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题四：算--储--电联合优化数据审计},
+    captionpos=t
+]{05_code/run_q4_data_audit.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题四：任务侧候选搜索与能源侧LP精确复核},
+    captionpos=t
+]{05_code/run_q4_joint_coordinator.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题四：小规模完整MILP精确验证},
+    captionpos=t
+]{05_code/run_q4_small_exact_validation.py}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题四：碳预算、电价及新能源波动情景分析},
+    captionpos=t
+]{05_code/run_q4_scenarios.py}
+
+
+% =========================================================
+% 模型敏感性与稳定性分析
+% =========================================================
+
+\subsection{模型敏感性与稳定性检验}
+
+\lstinputlisting[
+    style=pythonstyle,
+    caption={问题二至问题四优化模型敏感性与稳定性分析},
+    captionpos=t
+]{05_code/run_optimization_stability_analysis.py}
+\end{appendices}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 附录
+
+\end{document}

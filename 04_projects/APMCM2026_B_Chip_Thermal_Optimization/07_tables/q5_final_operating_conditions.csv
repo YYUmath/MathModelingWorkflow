@@ -1,0 +1,4 @@
+operating_parameter,conditional_relation,effect,boundary
+入口流量 $Q_v$,$\partial\ln R_{th}/\partial\ln Q_v=-m\phi$；$\partial\ln\Delta p/\partial\ln Q_v=r_p>0$,流量增大通常降低热阻、提高压降；均温性取决于流量分配,附件无多流量数据，不能给出精确变化幅度
+入口温度 $T_{in}$,$\partial T_{max}/\partial T_{in}=1$（物性不变）,入口温度升高近似等量抬升绝对最高温度,无量纲指标变化方向取决于定义与物性
+热源功率 $P$,$T_{max}-T_{in}=P R_{th}$,热源增强近似同比例放大温升与热点风险,仅在线性传热、物性不变近似下成立

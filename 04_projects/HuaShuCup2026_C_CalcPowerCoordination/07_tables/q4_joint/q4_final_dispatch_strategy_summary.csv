@@ -1,0 +1,4 @@
+﻿TaskType,TaskCount,MigrationCount,MigrationRate,MeanWait_h,MaxWait_h,MeanLatencyRatio,MaxLatencyRatio,Policy,ServiceCheck
+AITraining,16559,9747,0.5886225013587777,0.000785071562292409,9.0,0.18386899369929746,0.5466666666666666,在合法时窗内连续执行；优先调整低敏感训练任务的区域或开工时段,通过
+BatchInference,16717,4218,0.2523179996410839,0.0,0.0,0.19900176467069447,0.9875,在合法时窗内连续执行；以区域—时段能源边际价值筛选候选,通过
+RealTimeInference,16724,0,0.0,0.0,0.0,0.25,0.25,到达即开工；仅在单向时延达标区域中选择执行区,通过

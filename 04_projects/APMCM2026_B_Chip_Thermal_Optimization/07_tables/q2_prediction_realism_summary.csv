@@ -1,0 +1,7 @@
+target,holdout_type,mean,max
+pressure_drop,boundary_extrapolation,0.25888162243944984,0.5623533333214487
+pressure_drop,internal_layer_interpolation,0.02639789529478615,0.06611654464427733
+temperature_nonuniformity,boundary_extrapolation,0.5699035467263088,2.6630066402366155
+temperature_nonuniformity,internal_layer_interpolation,0.050422334095338146,0.12005522043610005
+thermal_resistance,boundary_extrapolation,0.62116604140611,2.71502925846755
+thermal_resistance,internal_layer_interpolation,0.04803036594636341,0.09918916693967057

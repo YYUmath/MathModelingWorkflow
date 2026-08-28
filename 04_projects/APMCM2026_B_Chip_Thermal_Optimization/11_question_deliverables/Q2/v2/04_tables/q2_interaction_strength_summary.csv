@@ -1,0 +1,10 @@
+target,first_feature,second_feature,slice_fixed_feature,slice_fixed_value,normalized_interaction_strength
+thermal_resistance,pin_width_ratio,manifold_depth_ratio,pin_rows,6.0,0.010516879811868813
+thermal_resistance,pin_width_ratio,pin_rows,manifold_depth_ratio,3.75,0.0347343669638613
+thermal_resistance,manifold_depth_ratio,pin_rows,pin_width_ratio,0.2,0.030790410541492938
+pressure_drop,pin_width_ratio,manifold_depth_ratio,pin_rows,6.0,0.0005549495379997882
+pressure_drop,pin_width_ratio,pin_rows,manifold_depth_ratio,3.75,0.04739536845825837
+pressure_drop,manifold_depth_ratio,pin_rows,pin_width_ratio,0.2,0.0013092581271052228
+temperature_nonuniformity,pin_width_ratio,manifold_depth_ratio,pin_rows,6.0,0.03484305994824995
+temperature_nonuniformity,pin_width_ratio,pin_rows,manifold_depth_ratio,3.75,0.02532198343363102
+temperature_nonuniformity,manifold_depth_ratio,pin_rows,pin_width_ratio,0.2,0.02259354003814735

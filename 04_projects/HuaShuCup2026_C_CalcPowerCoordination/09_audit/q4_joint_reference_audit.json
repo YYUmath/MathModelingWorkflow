@@ -1,0 +1,63 @@
+{
+  "method": "全量任务主问题 + 每轮逐区严格能源LP的价格协调分解",
+  "task_count": 50000,
+  "rounds_requested": 3,
+  "max_options": 6,
+  "moves_per_round": 200,
+  "runtime_s": 34.554334499989636,
+  "initial_metrics": {
+    "NetCost_CNY": -458292343.53263956,
+    "Carbon_tCO2": 2.861861144767127e-08,
+    "RenewableUtilization": 0.6947747754131058,
+    "SumRegionalPositivePeak_MW": 4.607312025058266e-08,
+    "SystemSynchronousNetPurchasePeak_MW": 0.0,
+    "SumRegionalNetPurchaseVariation_MWh": 7662.5041930614625,
+    "ScheduledTaskCount": 50000.0,
+    "MigrationCount": 14004.0,
+    "MeanWait_H_hour": 0.0,
+    "MeanLatencyRatio_H": 0.25,
+    "MeanWait_M_hour": 0.0,
+    "MeanLatencyRatio_M": 0.19900176467069447,
+    "MeanWait_L_hour": 0.0,
+    "MeanLatencyRatio_L": 0.18440847877287275,
+    "MaxLatencyViolation_ms": -1.0,
+    "MaxFinishDeadlineViolation_hour": 0.0,
+    "RealTimeArrivalStartViolation_hour": 0.0
+  },
+  "final_metrics": {
+    "NetCost_CNY": -458348717.3388447,
+    "Carbon_tCO2": 3.19531357947992e-08,
+    "RenewableUtilization": 0.6948205225100852,
+    "SumRegionalPositivePeak_MW": 5.25471365816847e-08,
+    "SystemSynchronousNetPurchasePeak_MW": 0.0,
+    "SumRegionalNetPurchaseVariation_MWh": 7361.498354502165,
+    "ScheduledTaskCount": 50000.0,
+    "MigrationCount": 13965.0,
+    "MeanWait_H_hour": 0.0,
+    "MeanLatencyRatio_H": 0.25,
+    "MeanWait_M_hour": 0.0,
+    "MeanLatencyRatio_M": 0.19900176467069447,
+    "MeanWait_L_hour": 0.000785071562292409,
+    "MeanLatencyRatio_L": 0.18386899369929746,
+    "MaxLatencyViolation_ms": -1.0,
+    "MaxFinishDeadlineViolation_hour": 0.0,
+    "RealTimeArrivalStartViolation_hour": 0.0
+  },
+  "capacity_audit": {
+    "MaxGPUExcess": -0.8999999999978172,
+    "MaxITExcess_MW": -0.07999999999998408,
+    "MaxFacilityExcess_MW": -0.10799999999994725
+  },
+  "max_abs_energy_balance_residual_MW": 5.684341886080802e-14,
+  "max_abs_renewable_balance_residual_MW": 1.1368683772161603e-13,
+  "max_simultaneous_charge_discharge_MW": 0.0,
+  "terminal_soc": {
+    "RegionA": 157.5,
+    "RegionB": 144.0,
+    "RegionC": 135.0,
+    "RegionD": 405.0,
+    "RegionE": 370.0,
+    "RegionF": 382.5
+  },
+  "scope_boundary": "正式全量结果为可复现的分解近似解；小规模完整 MILP 已另行校验，不宣称全局最优。"
+}

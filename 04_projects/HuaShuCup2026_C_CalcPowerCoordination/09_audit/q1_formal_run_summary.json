@@ -1,0 +1,165 @@
+{
+  "input_audit": {
+    "task_rows": 50000,
+    "task_id_unique": true,
+    "critical_missing_values": 0,
+    "regions": [
+      "RegionA",
+      "RegionB",
+      "RegionC",
+      "RegionD",
+      "RegionE",
+      "RegionF"
+    ],
+    "arrival_min": 0,
+    "arrival_max": 2399,
+    "task_type_counts": {
+      "RealTimeInference": 16724,
+      "BatchInference": 16717,
+      "AITraining": 16559
+    },
+    "delay_sensitivity_counts": {
+      "High": 16724,
+      "Medium": 16717,
+      "Low": 16559
+    },
+    "task_type_delay_sensitivity_mapping": {
+      "RealTimeInference": "High",
+      "BatchInference": "Medium",
+      "AITraining": "Low"
+    },
+    "execution_mode": "NonPreemptive",
+    "region_time_rows": 14442
+  },
+  "scheduled_tasks": 50000,
+  "unscheduled_tasks": 0,
+  "carry_in_at_2376": 58,
+  "final24_arriving_tasks": 538,
+  "final24_active_tasks": 543,
+  "terminal_clearance_tasks": 125,
+  "latest_task_end": 2406.0,
+  "max_gpu_utilization_full": 0.8145040760869469,
+  "max_gpu_utilization_final24": 0.5123754528985541,
+  "max_resource_stress_final24": 0.5123754528985541,
+  "all_audits_passed": true,
+  "boundary_summary": {
+    "prior_task_count": 49462,
+    "fixed_prior_count": 49462,
+    "carry_in_count": 58,
+    "backlog_reoptimized_count": 0,
+    "final_dispatch_task_count": 538,
+    "candidate_evaluation_count": 259208,
+    "boundary_policy": "chronological-arrival replay",
+    "final_policy": "High immediate -> Medium earliest -> Low time-region valley filling",
+    "reported_metric_order": [
+      "F_H_network",
+      "F_M_waiting",
+      "rho_peak_resource",
+      "F_L_waiting",
+      "z_peak_gpu_display",
+      "M_migration"
+    ],
+    "dispatch_rule_order": [
+      "Historical tasks: chronological arrival replay",
+      "Final arrivals: High before Medium before Low",
+      "High: arrival-hour start and minimum SLA-feasible latency",
+      "Medium: earliest feasible start",
+      "Low: minimum projected hourly system resource stress over feasible starts",
+      "Avoid migration when preceding criteria tie",
+      "Minimum normalized latency as final flexible-task tie break"
+    ],
+    "dispatch_runtime_s": 9.74545279999802,
+    "exact_milp_role": "small-instance validation only"
+  },
+  "dispatch_metrics": [
+    {
+      "StageOrder": 1,
+      "StageName": "F_H_network",
+      "ObjectiveValue": 40.0,
+      "PreservedUpperBound": 40.0,
+      "Runtime_s": 9.74545279999802,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "实时任务到达即开工后的低时延区域择优指标；该值为滚动调度结果复算值，不作全局最优声明"
+    },
+    {
+      "StageOrder": 2,
+      "StageName": "F_M_waiting",
+      "ObjectiveValue": 0.0,
+      "PreservedUpperBound": 0.0,
+      "Runtime_s": 0.0,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "批量推理等待损失；该值为滚动调度结果复算值，不作全局最优声明"
+    },
+    {
+      "StageOrder": 3,
+      "StageName": "rho_peak_resource",
+      "ObjectiveValue": 0.5282269021739089,
+      "PreservedUpperBound": 0.5282269021739089,
+      "Runtime_s": 0.0,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "滚动区域选择使用的AI可调度剩余容量压力峰值（GPU、IT、设施三者取最大）；该值为滚动调度结果复算值，不作全局最优声明"
+    },
+    {
+      "StageOrder": 4,
+      "StageName": "F_L_waiting",
+      "ObjectiveValue": 71.665859445857,
+      "PreservedUpperBound": 71.665859445857,
+      "Runtime_s": 0.0,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "训练任务承担填谷后的等待损失；该值为滚动调度结果复算值，不作全局最优声明"
+    },
+    {
+      "StageOrder": 5,
+      "StageName": "z_peak_gpu_display",
+      "ObjectiveValue": 0.5282269021739089,
+      "PreservedUpperBound": 0.5282269021739089,
+      "Runtime_s": 0.0,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "2376–2405调度窗口（含末端结清）的峰值GPU利用率；2376–2399最后24小时展示值另行报告；该值为滚动调度结果复算值，不作全局最优声明"
+    },
+    {
+      "StageOrder": 6,
+      "StageName": "M_migration",
+      "ObjectiveValue": 223.0,
+      "PreservedUpperBound": 223.0,
+      "Runtime_s": 0.0,
+      "Status": 0,
+      "Success": true,
+      "MIPGap": NaN,
+      "MIPNodeCount": NaN,
+      "ActiveCandidateCount": 259208,
+      "Message": "最终24小时实际到达任务跨区数；该值为滚动调度结果复算值，不作全局最优声明"
+    }
+  ],
+  "runtime_s": 22.362835399999312,
+  "report_path": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\09_audit\\q1_formal_execution_report.md",
+  "evidence_map_path": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\09_audit\\q1_figure_table_claim_evidence_map.md",
+  "artifact_manifest_path": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\09_audit\\q1_formal_artifact_manifest.md",
+  "figure_paths": [
+    "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q1\\q1_input_region_tasktype_summary.png",
+    "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q1\\q1_forecast_vs_actual.png",
+    "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q1\\q1_final24_gpu_utilization_heatmap.png",
+    "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q1\\q1_final24_schedule_gantt.png",
+    "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q1\\q1_terminal_clearance_gpu_utilization.png"
+  ]
+}

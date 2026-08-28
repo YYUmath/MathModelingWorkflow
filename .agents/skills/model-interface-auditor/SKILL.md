@@ -29,6 +29,13 @@ Check whether subproblem conclusions jointly support the final answer.
 
 Check whether the paper can naturally explain why one model follows another.
 
+### 5. Baseline-version interface
+
+Check whether a downstream question uses the exact accepted version of the
+upstream question's output. If downstream evidence exposes a real upstream
+defect, identify which baseline must be reopened, what new version is needed,
+which artifacts become superseded, and which downstream results must be rerun.
+
 ## Required output
 
 1. Overall interface judgment.
@@ -41,6 +48,7 @@ Check whether the paper can naturally explain why one model follows another.
 4. Result interface issues.
 5. Conclusion interface issues.
 6. High-priority revisions.
+7. Baseline version and reopen impact assessment.
 
 ## Rules
 
@@ -49,3 +57,5 @@ Check whether the paper can naturally explain why one model follows another.
 - If a conclusion jumps beyond the evidence, say so.
 - Translate audit failures into modeling language such as weak parameter transfer, unused result, unsupported conclusion, or poor question-chain fit.
 - Do not soften serious logical problems.
+- Do not permit silent changes to a frozen upstream baseline.
+- Do not allow a downstream model to consume a provisional artifact when the workflow requires a human-accepted baseline.

@@ -33,15 +33,21 @@ candidate
 这些记录支持正文成对改写测试，但由于独立人工盲评尚未完成，正文
 策略成熟度不升级为 `stable_reference`。
 
+2026-08-28，用户已明确确认本轮“正文写作策略通过”。因此，数据类
+正文的“观测单位/任务对象—数学构造—算法细节—同口径验证—结果解释
+与边界”策略升级为 `human_accepted_team_baseline`，作为本团队默认写作
+基线。该确认不等同于独立匿名盲评，也不把策略升级为适用于所有团队、
+题型和论文的 `stable_reference`；未来每一小问仍须单独完成人工验收。
+
 ## 2. 跨案例正文策略
 
 | Strategy ID | 策略 | 层级 | 修辞任务 | 主要来源案例 | evidence_count | 当前成熟度 | 不适用或风险 |
 |---|---|---|---|---|---:|---|---|
 | WSR-001 | 先解释机理评价器，再进入参数优化 | 全文/章节 | 让优化目标和约束具有物理来源 | CUMCM 2022 A; CUMCM 2023 A | 2 | cross_case_supported | 纯数据驱动且无可信机理时不能强行套用 |
 | WSR-002 | 首次完整建立共享原语，后续只写复用、扩展和新增条件 | 全文/章节 | 避免重复推导，同时展示问题链 | CUMCM 2022 B; CUMCM 2024 A; CUMCM 2024 C | 3 | cross_case_supported | 并行问题之间不存在真实复用时不能伪造承接 |
-| WSR-003 | 数据有效性与预处理理由先于统计、分类或优化结果 | 章节 | 证明后续模型输入可信 | CUMCM 2022 C; CUMCM 2023 C; CUMCM 2024 C | 3 | cross_case_supported | 不能把常规清洗写成长篇流水账 |
+| WSR-003 | 数据有效性、观测单位与处理理由先于统计、分类或优化结果 | 章节 | 证明后续模型输入及验证口径可信 | CUMCM 2022 C; CUMCM 2023 C; CUMCM 2024 C; CUMCM 2025 C/C023/C132 + official guidance | 5 | cross_case_supported | 不能把常规清洗写成长篇流水账；重复数据不能按行随机划分 |
 | WSR-004 | 决策依据和指标定义先于策略结果表 | 章节/证据放置 | 让方案优劣可审计 | CUMCM 2023 C; CUMCM 2024 B; CUMCM 2024 C | 3 | cross_case_supported | 指标口径不一致时，表格会制造虚假比较 |
-| WSR-005 | 结果图表后紧接比较、解释和适用边界 | 段落/句群 | 将视觉结果转化为论文结论 | CUMCM 2023 A; CUMCM 2023 B; CUMCM 2024 B; CUMCM 2024 C | 4 | cross_case_supported | 不能用解释性文字弥补缺失的可行性审计 |
+| WSR-005 | 结果图表后紧接比较、解释和适用边界 | 段落/句群 | 将视觉结果转化为论文结论 | CUMCM 2023 A; CUMCM 2023 B; CUMCM 2024 B; CUMCM 2024 C; CUMCM 2025 C/C023/C132 | 6 | cross_case_supported | 不能用解释性文字弥补缺失的可行性、分组验证或决策审计 |
 | WSR-006 | 后续问题用“基础模型 + 新增变量、约束、情景或风险”组织 | 全文/章节 | 清楚表达递进建模 | CUMCM 2024 A; CUMCM 2024 B; CUMCM 2024 C | 3 | cross_case_supported | 后续问题若更换建模本质，应重新建立章节逻辑 |
 | WSR-007 | 求解算法写成“计算障碍—算法动作—可行性或停止规则—输出用途” | 段落/句群 | 避免算法名称堆叠 | CUMCM 2022 A; CUMCM 2023 A; CUMCM 2023 C; CUMCM 2024 C | 4 | candidate | 现有优秀论文中算法解释质量不稳定，需更多实写对照 |
 | WSR-008 | 方案展示与硬约束、模板或合理性审计配对 | 证据放置 | 防止只展示漂亮结果 | CUMCM 2023 A; CUMCM 2023 B; CUMCM 2024 B; CUMCM 2024 C | 4 | cross_case_supported | 审计表不能替代对结果意义的解释 |
@@ -55,6 +61,9 @@ candidate
 | WST-003 | 测线或路径规划 | 路径图必须与覆盖、重叠、漏测或长度审计共同解释 | CUMCM 2023 B | candidate | 路径图本身不能证明方案可行 |
 | WST-004 | 多阶段生产决策 | 先定义质量状态和经济指标，再展开枚举或动态规划 | CUMCM 2024 B | candidate | 状态定义必须随具体生产结构重建 |
 | WST-005 | 多期种植规划 | 用确定性模型建立约束基线，再分别解释不确定性和相关性扩展 | CUMCM 2024 C | candidate | 不能把作者具体 DEGA 或 CVaR 设置当成固定结构 |
+| WST-006 | 重复观测的数据问题 | 先定义个体/组与重复结构，再写关系模型、分组验证和结果 | CUMCM 2025 C official guidance; C023; C132; cross-year data cases; team review | human_accepted_team_baseline | 仍需按新题数据生成机制重建；不能只因有重复行就固定使用 LMM |
+| WST-007 | 数据驱动的判定问题 | 先定义风险/动作区域与错误代价，再写分类器、阈值、校准和复检规则 | CUMCM 2025 C official guidance; C023/C132 contrast; team review | human_accepted_team_baseline | 普通预测分类任务不必强行设置临床式三段判定 |
+| WST-008 | 团队渐进式数据摘要 | 每问先交代目标/依据，再按数据结构、数学对象、求解验证、结果边界推进 | C023 screened move; C132 contrast; cross-year data cases; user-approved team habit | candidate team_profile | 不是官方评分公式；不能机械凑连接词或用结论先行替代推导 |
 
 ## 4. 已有摘要专项策略
 

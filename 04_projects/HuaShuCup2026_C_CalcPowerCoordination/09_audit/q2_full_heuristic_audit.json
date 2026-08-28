@@ -1,0 +1,42 @@
+{
+  "official_q2_input_files": [
+    "GPU_information.xlsx",
+    "workload_trace.xlsx",
+    "network_latency.xlsx",
+    "region_time_data.xlsx",
+    "power_mapping.xlsx"
+  ],
+  "scheduled_tasks": 50000,
+  "candidate_options_per_flexible_task_at_most": 8,
+  "considered_moves": 2329347,
+  "accepted_carbon_improving_moves": 21266,
+  "cost_epsilon": 0.0,
+  "renewable_loss_epsilon": 0.0,
+  "cost_cap_cny": 1801786859.5290926,
+  "renewable_floor": 0.328464064481908,
+  "initial_schedule": "capacity_feasible_chronological_baseline",
+  "local_passes_requested": 10,
+  "accepted_moves_by_pass": [
+    18618,
+    1218,
+    1063,
+    178,
+    100,
+    42,
+    29,
+    7,
+    10,
+    1
+  ],
+  "cost_guard_pass": true,
+  "renewable_guard_pass": true,
+  "capacity_audit": {
+    "gpu_excess": 1.2732925824820995e-11,
+    "it_excess": -3.333332756483287e-07,
+    "facility_excess": -4.233334038872272e-07,
+    "feasible": true
+  },
+  "energy_nonnegative": true,
+  "max_energy_residual_mw": 0.00020000000006348273,
+  "scope_boundary": "全量结果为有限候选、双向局部改进的可复现近似方案；不宣称全局碳最优。"
+}

@@ -1,0 +1,21 @@
+{
+  "official_q2_input_files": [
+    "GPU_information.xlsx",
+    "workload_trace.xlsx",
+    "network_latency.xlsx",
+    "region_time_data.xlsx",
+    "power_mapping.xlsx"
+  ],
+  "scheduled_tasks": 50000,
+  "failed_tasks": 0,
+  "capacity_audit": {
+    "gpu_excess": -173.1833333333327,
+    "it_excess": -7.3250000000000455,
+    "facility_excess": -10.10850000000005,
+    "feasible": true
+  },
+  "energy_nonnegative": true,
+  "max_energy_residual_mw": 0.00020000000017716957,
+  "source_energy_reference_is_not_capacity_feasible": true,
+  "scope_boundary": "该表是满足全部硬容量约束的全量可行起点；尚未执行碳优先候选重排，不能作为问题二最终方案。"
+}

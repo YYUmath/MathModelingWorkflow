@@ -58,3 +58,18 @@ The first localization example set is recorded in:
 ```
 
 Current decision: sufficient for a support-layer reference proposal in `external-skill-integrator`; still insufficient for `SKILL.md` changes or replacement of project Skills.
+
+## 7. 2026-08-28 Latest-Upstream Localization Decision
+
+The user explicitly authorized retrieval of the latest `Yuan1z0825/nature-skills` release and workflow adaptation. The verified source snapshot and the full adopt/retain/reject decision are recorded in:
+
+```text
+02_knowledge_base/00_indices/nature_skills_latest_integration_2026-08-28.md
+```
+
+This promotes only two localized support layers into the active workflow:
+
+1. `nature-figure` principles for figure contracts, role-differentiated multi-panel evidence, and rendered final-PDF QA through `visualization-designer`;
+2. `nature-polishing` principles for diagnostic revision order, whole-paper consistency sweeps, and rendered-layout inspection through `chinese-paper-writer`.
+
+It does **not** replace either project Skill, activate the entire upstream package, import upstream visual assets as paper material, or convert Nature journal conventions into competition requirements. Missing dependencies remain a user-notification gate before installation or substitute selection.

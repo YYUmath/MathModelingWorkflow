@@ -1,0 +1,16 @@
+{
+  "scope": {
+    "Q2": "固定任务策略、固定储能状态后验再结算",
+    "Q3": "每情景重求平衡储能LP",
+    "Q4": "固定联合任务策略负荷后重求能源LP"
+  },
+  "deltas_pct": [
+    -10.0,
+    -5.0,
+    5.0,
+    10.0
+  ],
+  "scenario_count": 55,
+  "infeasible_count": 6,
+  "all_q2_energy_balances_pass": true
+}

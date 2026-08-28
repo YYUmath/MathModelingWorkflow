@@ -1,0 +1,7 @@
+﻿Method,TaskID,TaskType,SourceRegion,ExecutionRegion,ArrivalHour,StartHour,EndTime,GPU_Demand,NetworkLatency_ms,MaxLatency_ms,WaitingHour
+RollingGreedy,8745,BatchInference,RegionB,RegionB,2398,2398,2400.1,21.0,5.0,80.0,0
+RollingGreedy,9572,AITraining,RegionD,RegionD,2398,2398,2404.0666666666666,123.0,5.0,150.0,0
+RollingGreedy,17938,BatchInference,RegionE,RegionF,2398,2398,2402.266666666667,23.0,18.0,80.0,0
+RollingGreedy,30610,RealTimeInference,RegionB,RegionA,2398,2398,2400.6833333333334,7.0,12.0,20.0,0
+RollingGreedy,39788,RealTimeInference,RegionC,RegionB,2399,2399,2403.383333333333,7.0,14.0,20.0,0
+RollingGreedy,43423,AITraining,RegionF,RegionE,2398,2398,2403.5,122.0,18.0,150.0,0

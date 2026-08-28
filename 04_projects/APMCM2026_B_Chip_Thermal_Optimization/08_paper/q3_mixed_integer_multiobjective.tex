@@ -1,0 +1,260 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{titleblue}{RGB}{31,78,121}
+\hypersetup{colorlinks=true,linkcolor=titleblue,urlcolor=titleblue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.22}
+\graphicspath{{../06_figures/}{04_projects/APMCM2026_B_Chip_Thermal_Optimization/06_figures/}}
+
+\title{\textcolor{titleblue}{问题三：混合变量多目标优化与综合最优设计}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section{问题分析}
+
+问题三要求在问题二代理模型基础上，同时降低无量纲热阻、无量纲压降和无量纲温度非均匀性，并依据合理准则确定一个综合最优结构。三项指标均为越小越优，但其变化方向存在冲突：增加针肋排数通常有利于降低热阻，却会增加压降；针肋宽度比和歧管深高比还通过交互作用改变均温效果。因此，不存在能够同时取得三项单目标最小值的结构，必须先获得 Pareto 权衡解集，再从中选择综合方案。
+
+问题二给出了结构--性能主代理
+\[
+\widehat{\bm y}(\bm x)
+=
+\left(
+\widehat R^*(\bm x),
+\widehat{\Delta p}^{\,*}(\bm x),
+\widehat U^*(\bm x)
+\right)^{\mathsf T},
+\]
+其中 $\bm x=(a,b,n)^{\mathsf T}$。针肋宽度比 $a$ 与歧管深高比 $b$ 为连续变量，而针肋排数 $n$ 必须从搜索开始保持整数。由于附件只直接提供偶数排数，且严格验证表明不同代理模型在新参数层上的预测存在差异，若直接优化主代理预测值，优化器可能利用局部模型误差产生虚假优势。为此，本文在三目标搜索中同时加入模型分歧和奇数排数跨层预测风险，构建风险修正的混合变量多目标优化模型。
+
+\section{决策变量与约束}
+
+\subsection{决策变量}
+
+定义结构设计向量
+\[
+\bm x=(a,b,n)^{\mathsf T},
+\]
+其中 $a$ 为针肋宽度比，$b$ 为歧管深高比，$n$ 为单个歧管单元内沿流向的针肋排数。
+
+\subsection{约束条件}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{针肋宽度比约束：}
+  $0.10\le a\le0.30$。该区间与问题二代理模型的训练支持域一致。
+  \item \textbf{歧管深高比约束：}
+  $3.0\le b\le4.5$。超出该区间的结构不具有附件数据支持。
+  \item \textbf{针肋排数整数约束：}
+  $n\in\{2,3,\ldots,10\}$。排数是离散结构变量，不能先连续优化再简单取整。
+  \item \textbf{拓扑约束：}
+  无针肋结构 $n=0$ 与有针肋结构存在拓扑突变，不进入本问连续结构优化。
+\end{enumerate}
+
+\section{风险修正三目标优化模型}
+
+\subsection{风险修正目标}
+
+设问题二的三次岭响应面预测为 $\widehat y_k(\bm x)$。为刻画模型形式不确定性，以严格内部参数层检验中表现最有竞争力的低宽度 RBF 代理作为备选模型，记其预测为 $\widehat y_k^{\mathrm{alt}}(\bm x)$。两者差异越大，说明该位置对模型选择越敏感。
+
+另外，定义奇数层指示函数
+\[
+I_o(n)=
+\begin{cases}
+1,&n\text{ 为奇数},\\
+0,&n\text{ 为偶数},
+\end{cases}
+\]
+并以问题二留排数层验证误差 $e_k^{(n)}$ 表征奇数排数的额外跨层预测风险。于是第 $k$ 个风险修正目标为
+\begin{equation}
+\widetilde y_k(\bm x)
+=
+\widehat y_k(\bm x)
++\lambda_m
+\left|
+\widehat y_k(\bm x)-\widehat y_k^{\mathrm{alt}}(\bm x)
+\right|
++\lambda_o I_o(n)e_k^{(n)}s_k,
+\label{eq:q3-conservative-objective}
+\end{equation}
+其中 $s_k=y_{k,\max}-y_{k,\min}$ 为第 $k$ 项指标在附件样本中的极差。基准情形取 $\lambda_m=0.25,\lambda_o=1$。这两个系数是透明的风险控制参数，并非物理常数，后文通过敏感性分析检验其影响。
+
+\subsection{完整优化模型}
+
+综合以上定义，本问建立如下混合变量三目标优化模型：
+\begin{equation}
+\boxed{
+\begin{aligned}
+\min_{\bm x}\quad&
+\left(
+\widetilde R^*(\bm x),
+\widetilde{\Delta p}^{\,*}(\bm x),
+\widetilde U^*(\bm x)
+\right)\\
+\mathrm{s.t.}\quad&
+0.10\le a\le0.30,\\
+&3.0\le b\le4.5,\\
+&n\in\{2,3,\ldots,10\}.
+\end{aligned}}
+\label{eq:q3-model}
+\end{equation}
+
+该模型为含两个连续变量和一个整数变量的非凸三目标优化问题。三目标之间不存在预先给定的固定偏好，直接使用单一加权和会隐藏部分非凸权衡解，并把任意权重混入第三问。因此，本文先求取全局非支配解集，再采用归一化理想点距离选择综合方案；不同指标权重的影响留至问题四研究。
+
+\section{求解方法与综合选择准则}
+
+\subsection{整数分层 Pareto 搜索}
+
+由于变量维数较低，采用可审计的整数分层网格搜索。对每个 $n\in\{2,\ldots,10\}$，在连续域上枚举 $(a,b)$，调用问题二代理模型计算三项目标，再合并全部排数层执行全局非支配筛选。若对任意另一方案 $\bm x'$ 均不存在
+\[
+\widetilde y_k(\bm x')\le \widetilde y_k(\bm x),\quad k=1,2,3,
+\]
+且至少一项严格小于，则 $\bm x$ 为 Pareto 非支配方案。最终加密网格包含
+\[
+81\times65\times9=47385
+\]
+个候选结构。
+
+\subsection{归一化理想点距离}
+
+为从 Pareto 解集中选择一个综合最优方案，先对三项风险修正目标分别进行极差归一化：
+\begin{equation}
+z_k(\bm x)
+=
+\frac{\widetilde y_k(\bm x)-\widetilde y_k^{\min}}
+{\widetilde y_k^{\max}-\widetilde y_k^{\min}},
+\qquad \bm x\in\mathcal P,
+\label{eq:q3-normalization}
+\end{equation}
+其中 $\mathcal P$ 为风险修正 Pareto 集。定义综合距离
+\begin{equation}
+D(\bm x)=\sqrt{\sum_{k=1}^{3}z_k^2(\bm x)},
+\qquad
+\bm x_B=\arg\min_{\bm x\in\mathcal P}D(\bm x).
+\label{eq:q3-ideal-distance}
+\end{equation}
+该准则先消除三项指标的尺度差异，再以距理想点最近作为“综合最优”的判定依据，等价地给予三项指标相同的基础关注度。为提供证据等级更高的工程备选，进一步在附件直接观测的偶数排数候选中按同一距离准则选择最优方案。
+
+\section{优化结果与分析}
+
+\subsection{Pareto 权衡解集}
+
+最终网格中共有 $1103$ 个风险修正 Pareto 候选，其中 $305$ 个位于奇数排数层。图 \ref{fig:q3-pareto} 左图给出热阻--压降平面上的权衡解集，颜色表示温度非均匀性；可见降低热阻通常伴随压降上升，三项目标之间存在清晰冲突，因而不能用任一单目标极值代替综合设计。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q3_pareto_tradeoff_cn.png}
+\caption{风险修正 Pareto 解集与代表方案三目标权衡}
+\label{fig:q3-pareto}
+\end{figure}
+
+图 \ref{fig:q3-pareto} 右图显示，综合最优方案相较已观测层备选进一步降低了热阻，但需要牺牲部分压降和温度均匀性。该结果正是三目标综合距离而非单项指标决定的折中。
+
+\subsection{综合最优设计方案}
+
+\begin{table}[H]
+\centering
+\caption{问题三综合最优方案与已观测层备选}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+方案 & $a$ & $b$ & $n$ & $R^*$ & $\Delta p^*$ & $U^*$ & 风险分数 & $D$\\
+\midrule
+综合最优 & $0.2175$ & $4.5000$ & $5$ & $0.736848$ & $0.090311$ & $0.779378$ & $0.01657$ & $0.46473$\\
+已观测层备选 & $0.2150$ & $4.5000$ & $4$ & $0.741336$ & $0.084230$ & $0.772170$ & $0.01877$ & $0.52895$\\
+\bottomrule
+\end{tabular}
+\label{tab:q3-selected}
+\end{table}
+
+由表 \ref{tab:q3-selected}，综合最优设计为
+\[
+\boxed{(a,b,n)=(0.2175,\ 4.5,\ 5)}.
+\]
+相较已观测层备选，综合最优方案的热阻降低约 $0.605\%$，理想点距离降低约 $12.141\%$；代价是压降增加约 $7.219\%$、温度非均匀性增加约 $0.933\%$。因此，该方案在三项目标间取得更均衡的整体距离，但 $n=5$ 属于附件未直接观测的奇数排数，正式制造前仍需补充高保真仿真或实验验证。
+
+若优先要求结构位于附件直接观测的排数层，则推荐备选
+\[
+(a,b,n)=(0.2150,\ 4.5,\ 4).
+\]
+该方案压降和温度非均匀性更低，且排数层证据更充分，但其热阻和综合距离略差。
+
+\subsection{整数排数层贡献}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{q3_integer_layer_contribution_cn.png}
+\caption{不同整数排数层对 Pareto 权衡边界的贡献}
+\label{fig:q3-layers}
+\end{figure}
+
+图 \ref{fig:q3-layers} 表明，不同排数层分别占据权衡边界的不同区域。$n=4$ 与 $n=10$ 提供较多非支配候选，但前者更偏向低压降与低温度非均匀性，后者更偏向低热阻；$n=5$ 的最小理想点距离最低，因而成为三项指标等关注条件下的综合最优排数。该结果再次说明针肋排数必须在整数域中逐层比较，不能通过连续化后取整获得。
+
+\section{收敛性与风险参数敏感性}
+
+\subsection{网格加密检验}
+
+\begin{table}[H]
+\centering
+\caption{综合最优方案的网格加密结果}
+\begin{tabular}{ccccc}
+\toprule
+候选数量 & $a$ & $b$ & $n$ & 理想点距离 $D$\\
+\midrule
+$3213$ & $0.2200$ & $4.5000$ & $5$ & $0.46160$\\
+$6975$ & $0.2200$ & $4.5000$ & $5$ & $0.46318$\\
+$12177$ & $0.2200$ & $4.5000$ & $5$ & $0.46569$\\
+$47385$ & $0.2175$ & $4.5000$ & $5$ & $0.46473$\\
+\bottomrule
+\end{tabular}
+\label{tab:q3-convergence}
+\end{table}
+
+随着连续网格加密，综合最优排数始终为 $n=5$，歧管深高比始终位于给定设计域上界 $b=4.5$，针肋宽度比仅由 $0.2200$ 小幅移动至 $0.2175$。因此，整数层与主要结构位置具有稳定性；但 $b$ 位于边界意味着结论只能表述为“在附件允许域内取上界”，不能外推为继续增大 $b$ 仍会改善综合性能。
+
+\subsection{风险参数敏感性}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{q3_risk_sensitivity_cn.png}
+\caption{风险参数变化下综合最优排数}
+\label{fig:q3-risk}
+\end{figure}
+
+在 $\lambda_m\in[0,1]$、$\lambda_o\in[0,3]$ 的 $20$ 组组合下，综合最优排数均保持为 $n=5$，如图 \ref{fig:q3-risk} 所示；对应针肋宽度比位于 $0.2075$--$0.2250$，歧管深高比均为 $4.5$。由此可知，综合最优的整数排数对风险参数设定不敏感，但连续参数的小数位不应被解释为唯一精确真值。
+
+\section{模型评价与使用边界}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 整数分层搜索完整保留了针肋排数的离散属性，并能够展示各排数层对权衡边界的贡献。
+  \item 风险修正目标将主代理与严格验证下备选代理的分歧、奇数层跨层预测误差纳入优化，降低了直接利用代理误差产生虚假最优的风险。
+  \item 理想点距离提供了透明、可复现的综合选择准则；不同应用偏好的权重影响不在本问预设，而留至问题四分析。
+  \item 综合最优方案位于奇数排数层，仍需额外高保真验证；全部结果只适用于附件给定结构域。
+  \item $b=4.5$ 为设计域边界最优，不代表设计域外仍可持续改善。
+\end{enumerate}
+
+\section{本问结论}
+
+本文建立了含连续结构比例和整数针肋排数的风险修正三目标优化模型，通过整数分层搜索获得 $1103$ 个 Pareto 权衡候选，并以归一化理想点距离选择综合方案。问题三的综合最优设计为
+\[
+\boxed{a=0.2175,\qquad b=4.5,\qquad n=5,}
+\]
+对应预测性能为
+\[
+\boxed{R^*=0.736848,\qquad \Delta p^*=0.090311,\qquad U^*=0.779378.}
+\]
+该方案在网格加密和风险参数变化下均保持 $n=5$，但属于跨层预测奇数排数，需进一步验证。若要求优先采用附件直接观测的排数层，则可选 $(0.2150,4.5,4)$ 作为证据等级更高的工程备选。
+
+\end{document}

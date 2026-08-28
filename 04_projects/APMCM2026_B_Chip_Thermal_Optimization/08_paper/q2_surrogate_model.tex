@@ -1,0 +1,376 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{titleblue}{RGB}{31,78,121}
+\hypersetup{colorlinks=true,linkcolor=titleblue,urlcolor=titleblue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.22}
+\graphicspath{{../06_figures/}{04_projects/APMCM2026_B_Chip_Thermal_Optimization/06_figures/}}
+\newcommand{\NRMSE}{\mathrm{NRMSE}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+\newcommand{\MAE}{\mathrm{MAE}}
+
+\title{\textcolor{titleblue}{问题二：芯片热管理系统结构--性能代理模型}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section{问题分析与建模路线}
+
+问题二要求利用附件~2 的离散样本，建立三个结构参数到三项无量纲性能指标的定量映射。若在问题三的优化过程中仅调用附件原始数据，则只能评价已经给出的 $80$ 组有针肋结构，无法快速计算连续参数组合以及附件未直接提供的整数排数。若对每个候选结构重新进行高保真流固耦合仿真，又将产生较高计算代价。因此，本问需要将离散样本转化为可被后续优化反复调用的连续性能评价器。
+
+问题一已经从传热与流动机理出发构建结构参数--性能指标闭合物理模型，但其中部分阻力和换热关联式系数无法由题面直接确定。问题二不再重复物理机理推导，而是在附件数据支持域内建立计算代价较低、预测误差可检验的代理模型：
+\begin{equation}
+\boxed{
+\widehat{\bm y}(a,b,n)
+=
+\left(
+\widehat R^*(a,b,n),
+\widehat{\Delta p}^{\,*}(a,b,n),
+\widehat U^*(a,b,n)
+\right)^{\mathsf T}.}
+\label{eq:q2-target}
+\end{equation}
+
+该模型在全题中的职责是：输入候选结构 $(a,b,n)$，输出对应的热阻、压降和温度非均匀性预测值，再将三项预测结果传递给问题三的混合变量多目标优化。它是连接附件离散数据与后续连续搜索的计算模型，不替代问题一的物理解释，也不用于设计域外推。
+
+代理模型需要同时满足三项要求：能够表达非线性与交互作用，在已观测设计域内具有稳定预测能力，并对未参与训练的针肋排数层保持可接受的插值误差。因此，本文不预先指定算法，而是按图 \ref{fig:q2-route} 所示路线，先建立并分析结构--性能映射关系，再通过候选模型比较与分层验证评估其拟合和预测效果，最终将通过检验的评价器传递至问题三。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_modeling_route_cn.png}
+\caption{问题二建模与结果传递路线}
+\label{fig:q2-route}
+\end{figure}
+
+\section{数据处理与特征识别}
+
+\subsection{样本结构}
+
+附件~2 共包含 $84$ 组样本，其中 $4$ 组为无针肋结构，满足 $a=0,n=0$；其余 $80$ 组为有针肋结构，构成完整析因设计：
+\[
+a\in\{0.10,0.15,0.20,0.30\},\qquad
+b\in\{3.0,3.5,4.0,4.5\},
+\]
+\[
+n\in\{2,4,6,8,10\}.
+\]
+无针肋结构与有针肋结构之间存在几何拓扑突变。若将其直接并入同一个连续响应面，模型将被迫在 $n=0$ 与 $n=2$ 之间构造并无物理依据的光滑过渡。因此，本文使用 $80$ 组有针肋样本训练代理模型，将 $4$ 组无针肋样本仅作为外部基线，不参与连续代理拟合。
+
+\subsection{关键特征及其建模启示}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{q2_spearman_correlation_heatmap_cn.png}
+\caption{结构参数与性能指标的 Spearman 秩相关热力图}
+\label{fig:q2-correlation}
+\end{figure}
+
+为避免仅凭单一参数切片判断总体规律，首先对 $80$ 组有针肋样本计算 Spearman 秩相关系数。由于完整析因设计使三个结构参数彼此独立，图 \ref{fig:q2-correlation} 中输入参数之间的秩相关系数均为 $0$，说明后续观察到的参数--性能关联不是由输入共线性造成。热阻与压降呈较强负相关，说明降低热阻通常伴随压降升高，是三目标优化中的主要冲突；压降与温度非均匀性呈正相关，说明二者在样本总体上具有一定同向变化特征。需要强调的是，秩相关只用于预处理阶段识别总体单调关联，不能描述曲率、交互作用或因果关系。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_parameter_group_boxplots_cn.png}
+\caption{不同结构参数水平下三项性能指标的分布}
+\label{fig:q2-boxplots}
+\end{figure}
+
+图 \ref{fig:q2-boxplots} 从中位数、四分位距和总体离散程度三个角度比较各参数水平下的性能分布。针肋宽度比变化会同时改变热阻和压降分布，体现换热增强与流动阻塞之间的竞争；歧管深高比增大时压降分布整体下移，但热阻和温度非均匀性的箱体位置并非严格单调；针肋排数增加时热阻箱体总体下移而压降箱体上移，温度非均匀性则表现出明显的层间非单调变化。各参数水平下箱体仍具有一定宽度，说明固定任一结构参数后，其余两个参数仍会造成不可忽略的性能差异。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_data_main_effects_cn.png}
+\caption{针肋排数层上的三项性能均值及离散程度}
+\label{fig:q2-data-exploration}
+\end{figure}
+
+在相关结构与参数分组分布的基础上，图 \ref{fig:q2-data-exploration} 进一步突出离散排数层的均值及标准差：随着 $n$ 增大，热阻均值总体下降而压降持续上升，二者形成稳定的热--流冲突；温度非均匀性则在 $n=4$ 附近最低，随后明显回升。
+
+综合热力图、箱型图和排数层统计可知，单调关联只能解释部分总体趋势，参数分组内仍存在明显离散，且部分指标随参数变化呈非单调性。由此可知，代理模型不能仅描述排数主效应或线性相关，还必须保留曲率与参数交互。
+
+\subsection{输入标准化}
+
+为避免三个输入量纲和取值尺度差异影响岭回归与 RBF 距离计算，定义标准化变量
+\begin{equation}
+z_a=\frac{a-0.1875}{0.073951},\qquad
+z_b=\frac{b-3.75}{0.559017},\qquad
+z_n=\frac{n-6}{2.828427}.
+\label{eq:standardization}
+\end{equation}
+记标准化输入为 $\bm z=(z_a,z_b,z_n)^{\mathsf T}$。所有模型均仅在附件支持域
+\[
+0.10\le a\le0.30,\qquad
+3.0\le b\le4.5,\qquad
+2\le n\le10
+\]
+内使用。对于附件未直接提供的奇数排数，其预测属于整数层间插值，需在后续优化中携带额外验证风险。
+
+\section{结构参数--性能指标映射模型建立}
+
+本节首先建立结构参数 $(a,b,n)$ 与三项性能指标 $(R^*,\Delta p^*,U^*)$ 之间的映射关系。为避免预先指定某一种函数形式，分别构建二次响应面、三次岭响应面和 RBF 岭代理；按照后文统一检验准则比较后，选取三次岭响应面作为主映射模型。模型拟合与预测效果集中在第~5 节评估。
+
+\subsection{二次响应面}
+
+二次响应面作为低复杂度解释性基线。对任一性能指标 $y_k$，其形式为
+\begin{equation}
+\widehat y_k^{(2)}
+=\beta_{k,0}
++\sum_{j=1}^{3}\beta_{k,j}z_j
++\sum_{1\le i\le j\le3}\beta_{k,ij}z_iz_j .
+\label{eq:poly2}
+\end{equation}
+该模型能够表示主效应、二次曲率和两两交互，但无法表达更复杂的非对称变化。
+
+\subsection{三次岭响应面}
+
+为增强对局部曲率和三变量交互的描述，引入总次数不超过 $3$ 的多项式基：
+\begin{equation}
+\widehat y_k^{(3)}(\bm z)
+=\sum_{|\bm\alpha|\le3}
+\beta_{k,\bm\alpha}\bm z^{\bm\alpha},
+\qquad
+\bm z^{\bm\alpha}
+=z_a^{\alpha_1}z_b^{\alpha_2}z_n^{\alpha_3}.
+\label{eq:poly3}
+\end{equation}
+三变量三次响应面包含 $20$ 个基函数。为降低高阶项与交互项共线性造成的系数波动，采用岭回归估计参数：
+\begin{equation}
+\widehat{\bm\beta}_k
+=\arg\min_{\bm\beta}
+\left\|
+\bm y_k-\bm\Phi_3\bm\beta
+\right\|_2^2
++\lambda\left\|\bm\beta_{-0}\right\|_2^2,
+\qquad
+\lambda=10^{-4},
+\label{eq:ridge}
+\end{equation}
+其中常数项不参与惩罚。
+
+\subsection{RBF 岭代理}
+
+径向基函数模型作为局部非线性对照：
+\begin{equation}
+\widehat y_k^{\mathrm{RBF}}(\bm z)
+=\sum_{i=1}^{80}w_{k,i}
+\exp\!\left[-\gamma
+\left\|\bm z-\bm z_i\right\|_2^2\right].
+\label{eq:rbf}
+\end{equation}
+本文比较
+\[
+\gamma\in\{0.1,0.3,1.0\},\qquad
+\lambda_{\mathrm{RBF}}\in\{10^{-4},10^{-3},10^{-2}\}
+\]
+的组合，以避免只用单一 RBF 参数作不公平比较。
+
+\subsection{最终结构--性能映射关系}
+
+根据第~5 节的候选模型比较结果，三次岭响应面能够在保持显式表达形式的同时描述主效应、曲率和参数交互。因此，对三项性能指标分别拟合式 \eqref{eq:poly3}，得到统一映射
+\begin{equation}
+\boxed{
+\widehat{\bm y}(a,b,n)
+=
+\bm B^{\mathsf T}\bm\phi_3\!\left(
+\frac{a-\mu_a}{s_a},
+\frac{b-\mu_b}{s_b},
+\frac{n-\mu_n}{s_n}
+\right),
+}
+\label{eq:final-mapping}
+\end{equation}
+其中，$(\mu_a,\mu_b,\mu_n)$ 与 $(s_a,s_b,s_n)$ 分别为式 \eqref{eq:standardization} 对应的样本均值和标准差；$\bm\phi_3$ 为由 $1,z_a,z_b,z_n$ 及总次数不超过 $3$ 的高阶项组成的 $20$ 维基函数向量，$\bm B\in\mathbb R^{20\times3}$ 为三项性能指标的回归系数矩阵。给定任一设计域内结构 $(a,b,n)$，式 \eqref{eq:final-mapping} 可同时输出热阻、压降和温度非均匀性预测值。
+
+完整系数矩阵和输入标准化参数已保存为附录所列的可复现结果文件。下面利用该映射模型刻画结构参数对性能指标的联合影响；其拟合与预测可信度将在规律分析后单独检验。
+
+\section{结构参数响应与交互规律}
+
+\subsection{双参数交互强度}
+
+单参数切片只能表示其余参数固定时的局部响应，无法完整刻画结构参数之间的协同或制约关系。为度量双参数交互，固定第三个参数于参考结构值，在二维网格上计算预测响应 $f(x_i,x_j)$，并从响应面中剔除两个参数的加性主效应。定义归一化交互强度
+\begin{equation}
+H_{ij}
+=
+\frac{
+\sqrt{\operatorname{mean}\left\{
+\left[
+f(x_i,x_j)-\overline f_{i\cdot}-\overline f_{\cdot j}+\overline f
+\right]^2
+\right\}}
+}{
+y_{\max}-y_{\min}
+}.
+\label{eq:interaction-strength}
+\end{equation}
+$H_{ij}$ 越大，表示二维响应面偏离简单加性结构越明显。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_interaction_strength_cn.png}
+\caption{三项性能指标的双参数交互强度排序}
+\label{fig:q2-interaction}
+\end{figure}
+
+图 \ref{fig:q2-interaction} 显示，热阻和压降的最强交互均为 $a\times n$，对应 $H_{ij}$ 分别为 $0.0347$ 和 $0.0474$；温度非均匀性的最强交互则为 $a\times b$，其强度为 $0.0348$。特别是压降的 $a\times n$ 交互远高于另外两组参数对，说明宽针肋与多排针肋会共同放大流动阻塞，不能将二者影响简单相加。
+
+\subsection{关键交互响应面}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_key_interaction_surfaces_cn.png}
+\caption{三项性能指标最强双参数交互的响应面}
+\label{fig:q2-key-surfaces}
+\end{figure}
+
+图 \ref{fig:q2-key-surfaces} 给出最强交互对应的二维响应形态。对于热阻，排数增加会移动针肋宽度比对应的低热阻区域；对于压降，$a$ 与 $n$ 同时增大时等值线迅速变密，表明压降增幅具有明显协同效应；对于温度非均匀性，$a\times b$ 响应面存在内部低值区，说明歧管流量分配会改变宽度比的均温效果。由此，后续优化不能逐项拼接单参数最优值，必须调用包含交互项的完整代理模型进行联合搜索。
+
+\subsection{单参数权衡规律}
+
+为分析代理模型给出的定量规律，取参考结构
+\[
+(a,b,n)=(0.20,3.75,6),
+\]
+每次只改变一个参数，其他参数保持不变。为在同一坐标系比较三项性能，将指标变化量除以其在附件样本中的极差：
+\[
+\delta y_k(x)=\frac{\widehat y_k(x)-\widehat y_k(x_{\mathrm{ref}})}
+{y_{k,\max}-y_{k,\min}}.
+\]
+$\delta y_k<0$ 表示该指标相对参考结构下降。该分析仅描述参考切片，不代表全局主效应，也不替代模型中的交互项。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{q2_single_parameter_tradeoffs_cn.png}
+\caption{参考结构处单参数变化引起的三项性能权衡}
+\label{fig:q2-slices}
+\end{figure}
+
+图 \ref{fig:q2-slices}(a) 表明，增大针肋宽度比可先降低热阻和温度非均匀性，但压降持续上升；当 $a$ 超过约 $0.22$--$0.24$ 后，热性能改善开始反转，说明过宽针肋引起的阻塞损失已超过换热面积收益。图 \ref{fig:q2-slices}(b) 中，增大歧管深高比对降低压降最为有效，但热阻与温度非均匀性呈局部非单调变化，说明其主要通过调整流量分配间接影响换热，不能向设计域外推为“歧管越深越好”。
+
+图 \ref{fig:q2-slices}(c) 显示，针肋排数增加能够持续降低热阻，却同时提高压降；温度非均匀性在 $n=4$ 附近最低，随后迅速上升。因此，$n$ 是最清晰的热阻--压降--均温冲突变量。由于 $n$ 必须保持整数，问题三应按整数层搜索；对奇数排数的预测仍属于跨层插值，需结合严格留出误差进行风险标记。
+
+\section{模型拟合与预测效果评估}
+
+\subsection{重复交叉验证}
+
+采用固定随机种子 $20260613$ 的 $8$ 次重复五折交叉验证。该验证衡量模型在附件有针肋样本域内的总体预测稳定性。对指标 $y_k$，定义
+\begin{equation}
+\RMSE_k
+=\sqrt{\frac{1}{N}\sum_{i=1}^{N}
+\left(y_{k,i}-\widehat y_{k,i}\right)^2},
+\qquad
+\NRMSE_k
+=\frac{\RMSE_k}{y_{k,\max}-y_{k,\min}}.
+\label{eq:nrmse}
+\end{equation}
+同时报告
+\begin{equation}
+R_k^2
+=1-\frac{\sum_i(y_{k,i}-\widehat y_{k,i})^2}
+{\sum_i(y_{k,i}-\overline y_k)^2}.
+\label{eq:r2}
+\end{equation}
+
+\subsection{留整层验证}
+
+问题三需要搜索附件未直接支持的奇数排数，因此仅使用随机交叉验证并不充分。为检验模型跨针肋排数层的插值能力，依次完整隐藏 $n=4,6,8$ 层，用其余排数层训练模型，再预测被隐藏的整层样本。将三次验证预测合并后计算 $\NRMSE_{\mathrm{layer}}$。
+
+留整层验证模拟了“目标排数层没有训练样本”的情形，比随机划分更接近后续对未观测整数层的使用方式。但由于附件没有任何奇数层真实数据，该验证只能衡量跨偶数层插值能力，不能消除奇数排数预测风险。
+
+\subsection{综合选择准则}
+
+模型选择同时考虑样本域内预测和跨层插值：
+\begin{equation}
+\mathrm{Score}_{k,m}
+=\NRMSE_{k,m}^{\mathrm{CV}}
++1.5\,\NRMSE_{k,m}^{\mathrm{layer}}.
+\label{eq:selection-score}
+\end{equation}
+权重 $1.5$ 使跨层预测能力在模型选择中具有更高优先级。对每项性能指标，选择综合得分最低的模型。
+
+\subsection{候选模型比较}
+
+\begin{table}[H]
+\centering
+\caption{三类代表性代理模型的综合选择得分}
+\begin{tabular}{lccc}
+\toprule
+性能指标 & 二次响应面 & 三次岭响应面 & 最优 RBF 对照\\
+\midrule
+无量纲热阻 & $0.227542$ & $\bm{1.70\times10^{-5}}$ & $0.155115$\\
+无量纲压降 & $0.064711$ & $\bm{0.013403}$ & $0.022433$\\
+无量纲温度非均匀性 & $0.382283$ & $\bm{0.011535}$ & $0.129039$\\
+\bottomrule
+\end{tabular}
+\label{tab:model-comparison}
+\end{table}
+
+由表 \ref{tab:model-comparison} 可知，二次响应面无法充分描述热阻和温度非均匀性的高阶变化；RBF 能够改善拟合，但在当前“重复交叉验证与留排数层验证”准则下，综合得分仍高于三次岭响应面。因此，本文将三次岭响应面确定为统一主代理模型。该结论只针对当前验证准则成立，后文进一步使用完整结构参数层留出检验其对新参数层的预测风险。
+
+\subsection{拟合效果与分层预测检验}
+
+仅使用随机划分会使测试点被完整析因网格中的相邻训练点包围，容易高估代理模型对新结构参数层的预测能力。为此，本文按照检验难度逐级设置训练拟合、随机交叉验证、留排数层验证和完整内部参数层留出四个场景，其误差见表 \ref{tab:strict-layer-validation}。
+
+\begin{table}[H]
+\centering
+\caption{三次岭响应面的拟合效果与分层预测误差}
+\small
+\begin{tabular}{lcccc}
+\toprule
+性能指标 & 训练拟合 & 随机交叉验证 & 留排数层 & 完整参数层留出\\
+\midrule
+无量纲热阻 & $4.88\times10^{-6}$ & $6.77\times10^{-6}$ & $6.61\times10^{-6}$ & $0.0673$\\
+无量纲压降 & $0.003214$ & $0.004493$ & $0.005797$ & $0.0368$\\
+无量纲温度非均匀性 & $0.003203$ & $0.004098$ & $0.004844$ & $0.0695$\\
+\bottomrule
+\end{tabular}
+\label{tab:strict-layer-validation}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{q2_prediction_hierarchy_cn.png}
+\caption{代理模型在不同检验强度下的预测误差阶梯}
+\label{fig:q2-fit-prediction}
+\end{figure}
+
+表 \ref{tab:strict-layer-validation} 与图 \ref{fig:q2-fit-prediction} 共同表明，训练拟合、随机交叉验证和留排数层验证的误差均较低，说明模型能够稳定重构附件规则网格内的平滑响应；但当完整隐藏 $a$、$b$ 或 $n$ 的内部取值层后，误差上升至 $3.68\%$--$6.95\%$。这一区别说明，千分数级误差只能解释为规则网格内插值精度，而问题三调用代理模型评价新参数组合时，应按照百分数级严格留出误差理解其风险。
+
+严格检验还显示，热阻和压降对候选模型选择存在一定敏感性，其中低宽度 RBF 的严格留出 NRMSE 分别为 $0.0638$ 和 $0.0229$，略优于对应三次岭响应面。考虑到三次岭响应面具有显式形式、联合求解稳定且便于解释交互作用，本文仍将其作为统一主代理，并将 RBF 差异作为问题三中的模型不确定性来源。
+
+\section{模型评价与使用边界}
+
+\subsection{模型优点}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 通过候选模型比较后选择三次岭响应面，避免预先指定复杂模型。
+  \item 同时使用重复交叉验证和留整层验证，分别检验样本域内稳定性与跨排数层插值能力。
+  \item 三次多项式能够显式表示主效应、曲率和交互作用，便于后续优化和参数规律解释。
+  \item 岭惩罚降低了高阶多项式项之间的共线性风险，且计算代价远低于高保真流固耦合仿真。
+\end{enumerate}
+
+\subsection{局限性}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 模型只适用于附件给定的结构参数范围；设计域外预测不具备证据支持。
+  \item 无针肋结构因拓扑不同未并入连续代理，只能作为外部基线。
+  \item 附件仅包含偶数针肋排数，奇数层预测虽通过留整层验证间接检验，仍需额外仿真或实验确认。
+  \item 极低验证误差可能来自附件数据高度规则，并不意味着真实制造误差、网格误差和工况扰动已被模型覆盖。
+\end{enumerate}
+
+\section{本问结论}
+
+本文对二次响应面、三次岭响应面和多组 RBF 岭模型进行了统一比较，并采用重复五折交叉验证、留排数层验证和完整结构参数层压力检验评价预测性能。在原综合准则下，三次岭响应面在三项指标上均取得最低得分，适合作为显式统一主代理；但完整内部参数层留出显示，其更可信的新参数层预测 NRMSE 约为 $3.68\%$--$6.95\%$，且压降模型对候选模型选择较敏感。因此，该模型可为问题三提供附件支持域内的快速定量评价，但不能将随机交叉验证的极低误差解释为真实芯片实验精度；奇数排数、模型差异和设计域边界附近预测均需保留额外风险。
+
+\end{document}

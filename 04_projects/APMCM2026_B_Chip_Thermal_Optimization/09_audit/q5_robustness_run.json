@@ -1,0 +1,57 @@
+{
+  "seed": 20260613,
+  "runs_per_design_tolerance": 12000,
+  "tolerance_levels": [
+    0.01,
+    0.03,
+    0.05
+  ],
+  "main_design_medium_stability": [
+    {
+      "tolerance": 0.03,
+      "tolerance_pct": 3.0,
+      "design": "q3_balanced",
+      "design_label": "Q3综合最优",
+      "role": "main_design",
+      "max_tail_deterioration_95_pct": 3.1364241360778076,
+      "governing_tail_target": "pressure_drop",
+      "governing_tail_target_label": "压降 $\\Delta p^*$",
+      "max_conditional_cv_pct": 1.0024980973270772,
+      "governing_cv_target": "pressure_drop",
+      "domain_escape_pct": 50.083333333333336
+    },
+    {
+      "tolerance": 0.03,
+      "tolerance_pct": 3.0,
+      "design": "q3_observed_backup",
+      "design_label": "Q3已观测层备选",
+      "role": "main_design",
+      "max_tail_deterioration_95_pct": 2.9997770251026066,
+      "governing_tail_target": "pressure_drop",
+      "governing_tail_target_label": "压降 $\\Delta p^*$",
+      "max_conditional_cv_pct": 0.9232328624528598,
+      "governing_cv_target": "pressure_drop",
+      "domain_escape_pct": 49.6
+    },
+    {
+      "tolerance": 0.03,
+      "tolerance_pct": 3.0,
+      "design": "q4_preference_robust",
+      "design_label": "Q4偏好鲁棒",
+      "role": "main_design",
+      "max_tail_deterioration_95_pct": 3.2609400758778753,
+      "governing_tail_target": "pressure_drop",
+      "governing_tail_target_label": "压降 $\\Delta p^*$",
+      "max_conditional_cv_pct": 1.138789263320015,
+      "governing_cv_target": "pressure_drop",
+      "domain_escape_pct": 49.725
+    }
+  ],
+  "key_model_changes": [
+    "uniform bounded processing disturbances",
+    "no clipping of out-of-domain samples",
+    "integer pin-row scenarios separated",
+    "no weighted stability score",
+    "operating conditions kept conditional"
+  ]
+}

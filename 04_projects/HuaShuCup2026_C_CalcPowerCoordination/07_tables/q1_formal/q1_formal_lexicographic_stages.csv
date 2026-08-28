@@ -1,0 +1,6 @@
+﻿StageOrder,StageName,ObjectiveValue,Runtime_s,Status,Success,MIPGap,MIPNodeCount,Message
+1,F_H_network,40.0,1.5901559991762042,0,True,0.0,1,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+2,F_M_delay,11.5,3.776962699368596,0,True,0.0,1,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+3,F_L_delay,6.628521303258147,3.2911483999341726,0,True,0.0,1,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+4,M_migration_count,1.0,3.6385003002360463,0,True,0.0,1,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5,z_peak_gpu_utilization,0.983678398895792,9.983685699291527,0,True,0.0,0,Optimization terminated successfully. (HiGHS Status 7: Optimal)

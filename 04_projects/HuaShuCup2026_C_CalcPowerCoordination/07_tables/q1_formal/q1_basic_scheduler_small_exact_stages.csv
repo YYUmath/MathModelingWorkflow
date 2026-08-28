@@ -1,0 +1,6 @@
+﻿StageOrder,StageName,ObjectiveValue,PreservedUpperBound,Runtime_s,Status,Success,MIPGap,MIPNodeCount,ActiveCandidateCount,Message
+1,F_H_network,1.5,1.50000015,0.007624600002600346,0,True,0.0,0,298,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+2,F_M_waiting,0.0,1e-07,0.004861700002948055,0,True,0.0,0,288,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+3,rho_peak_resource,0.11758893280632411,0.11758903280632411,0.06940730000133044,0,True,0.0,1,180,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+4,F_L_waiting,0.2222222222222222,0.2222223222222222,0.01036499999827356,0,True,0.0,1,180,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+5,M_migration,6.0,6.0,0.007382700001471676,0,True,0.0,1,180,Optimization terminated successfully. (HiGHS Status 7: Optimal)

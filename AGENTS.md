@@ -182,6 +182,46 @@ Typical checkpoint decisions:
 3. Branch: keep multiple options for the next stage.
 4. Stop: wait for missing data, user choice, or external verification.
 
+### Route hypothesis and question-baseline rule
+
+The early full-problem route is a concise route hypothesis, not a premature
+commitment to the final model or algorithm. It should identify the modeling
+essence, the role of each question, plausible model families, expected
+question-to-question support, major risks, and the tests that will decide the
+details. Keep it short enough that it can be revised without protecting sunk
+work.
+
+Detailed model selection is performed question by question. For each question,
+use the following state progression:
+
+```text
+route hypothesis
+-> question candidates
+-> detailed model and algorithm design
+-> reproducible comparison and validity checks
+-> current-best question baseline
+-> paper, figure, table, code, and audit package
+-> human acceptance
+-> frozen baseline for the next question
+```
+
+Use these status labels when useful:
+
+```text
+draft -> candidate -> feasibility_passed -> current_best
+-> paper_ready -> human_accepted -> frozen_baseline -> superseded
+```
+
+`current_best` means the best supported option among the candidates actually
+tested under the available data, evidence, time, and computing constraints. It
+does not mean that global mathematical optimality or automatic best-route
+selection has been proved.
+
+Do not enter the next question until the current question has a human-accepted
+delivery package. If a later question exposes a real defect in an upstream
+baseline, reopen it explicitly, create a new version, record the downstream
+impact, and preserve the superseded version instead of silently overwriting it.
+
 ### Stage 1: Read and understand the problem
 
 Use `problem-understanding-researcher`.
@@ -203,7 +243,7 @@ Stage 1 checkpoint: the team should be satisfied that every question's target, d
 
 Use `task-graph-classifier`.
 
-Output:
+Output a concise idea comparison rather than a near-final model design:
 
 1. Subproblem task graph.
 2. Task tags for each subproblem.
@@ -245,15 +285,19 @@ Use `modeling-idea-analyzer`.
 Output:
 
 1. Modeling essence of the whole problem.
-2. Candidate modeling schemas for each subproblem or stage, using the professional-domain modeling baseline when available.
+2. Candidate modeling schemas or model families for each subproblem or stage, using the professional-domain modeling baseline when available.
 3. Conservative, moderate innovation, and high-risk high-reward idea routes.
 4. Data demand, assumptions, implementation difficulty, interpretability, paper presentation value, and risks for each route.
 5. Model choice rationale, horizontal comparison against plausible alternatives, question-chain fit, and innovation value for each route.
 6. Models or routes that should not be used.
-7. Minimum feasibility test for each candidate route.
-8. Recommended main route and backup route.
+7. Minimum feasibility test that will decide each unresolved tactical choice.
+8. Provisional main direction and backup direction, with decisions explicitly deferred to question-level testing.
 
 The conservative route is not the automatic winner. Use it as a baseline, then judge whether a moderate innovation or high-risk high-reward route improves problem fit, robustness, decision value, or paper presentation enough to justify the added risk.
+
+Do not derive every formula, lock every algorithm, choose solver parameters, or
+write final-model language at this stage. Include only the technical detail
+needed to distinguish routes and define the next verification gate.
 
 ### Stage 5: Design full-problem modeling routes
 
@@ -277,7 +321,10 @@ Each route must include:
 8. Paper presentation value.
 9. Main failure risks and backup route.
 
-At this stage, provide a technical route diagram or route table that shows each question, candidate model, core formula or algorithm, its function in the solution, and why the selected route is preferred.
+At this stage, provide a compact route-hypothesis diagram or table that shows
+each question, candidate model family or unresolved tactical choice, its role,
+expected input and output, downstream use, and the evidence that will determine
+the detailed model. Mark all untested choices as provisional.
 
 ### Stage 6: Design subproblem models
 
@@ -289,7 +336,7 @@ Examples:
 - Use `prediction-modeling-expert` for forecasting, regression, trend prediction, and risk prediction.
 - Use `optimization-modeling-expert` for resource allocation, routing, scheduling, location selection, and constrained optimization.
 
-For each subproblem model, specify:
+Work on one question at a time. For each candidate subproblem model, specify:
 
 1. Why this model is suitable.
 2. Inputs.
@@ -300,6 +347,14 @@ For each subproblem model, specify:
 7. Algorithm.
 8. Required data.
 9. Risks and limitations.
+10. Detailed derivation from the real object, mechanism, data structure, or decision rule to the mathematical formulation.
+11. Algorithm initialization, parameter roles, stopping rule, feasibility repair, numerical risks, and complexity when applicable.
+12. Baseline or plausible alternative used for comparison.
+13. Evidence that would promote, revise, branch, or reject the candidate.
+
+Do not treat this design as accepted merely because it is mathematically
+complete. It must still pass interface checks, reproducible tests, result
+sanity checks, paper-evidence planning, and human review.
 
 ### Stage 7: Check model interfaces
 
@@ -334,7 +389,13 @@ Check:
 
 If multiple models or algorithms are plausible, test or design tests for the baseline, moderate innovation, and high-risk options. Compare whether the added complexity improves task completion, realism, robustness, or paper value.
 
-### Stage 9: Choose the final route
+For the active question, compare all serious candidates on the same data split,
+constraints, metrics, and output definitions. Record failures as evidence. A
+candidate may be promoted to `current_best` only after the comparison shows why
+it is preferable for this question and after its outputs pass the required
+constraint, numerical, professional-range, and interpretability checks.
+
+### Stage 9: Promote the current-best question baseline and update the route
 
 Compare routes by:
 
@@ -348,15 +409,24 @@ Compare routes by:
 8. Paper-writing clarity.
 9. Time risk.
 
-Then choose:
+Then choose for the active question:
 
-1. Main route.
-2. Backup route.
-3. Abandoned routes and reasons.
+1. Current-best model and algorithm baseline.
+2. Backup candidate and explicit fallback trigger.
+3. Abandoned candidates and reasons.
+4. Versioned input-output contract for downstream questions.
+5. Changes required in the full-problem route hypothesis.
+
+Freeze the baseline only after its formal results and question-level delivery
+package have passed human review. The whole-problem route becomes final only
+after all questions and their cross-question handoffs have been accepted.
 
 ### Stage 10: Produce formal results
 
-Use `code-reproduction-orchestrator` as the code commander when turning the selected route into project code.
+Use `code-reproduction-orchestrator` as the code commander when turning the
+current-best question baseline into project code. It may begin question-level
+organization before the whole-problem route is final, but must label provisional
+and frozen artifacts clearly.
 
 It should output:
 
@@ -381,6 +451,10 @@ For the selected route:
 
 After generating formal results, compare outputs against the original task requirements, expected ranges, professional literature or real-world constraints when available, and the planned paper conclusions. If results do not complete the task or are unrealistic, return to feasibility testing, model tuning, alternative algorithms, or route selection.
 
+Formal results are not complete until the active question has a versioned
+artifact manifest that maps its model decision, core code, inputs, outputs,
+figures, tables, paper claims, audit evidence, and downstream contract.
+
 ### Stage 11: Design figures and tables
 
 Use `visualization-designer`.
@@ -395,6 +469,13 @@ For each figure or table, specify:
 4. Location in the paper.
 5. Output path.
 6. Reproducible code file.
+
+Each included figure has one final approved design. Export that same design in
+the file formats needed by Word, LaTeX, paper submission, and teammate transfer;
+do not create a separately simplified, rearranged, or restyled messaging
+version. If a final figure is unreadable when transferred or placed at paper
+width, redesign the final figure itself by splitting panels, enlarging labels,
+reducing nonessential detail, or moving secondary evidence to an appendix.
 
 ### Stage 11.5: Audit visualization and table evidence
 
@@ -412,6 +493,33 @@ Check:
 Use `chinese-paper-writer` when writing Chinese mathematical modeling papers.
 
 Before drafting any section, select the active contest profile and apply `03_templates/competition_paper/contest_template_prewrite_gate.md`. The first draft should be written inside the corresponding contest template or template logic, not retrofitted after completion. If the active-year official template status is unclear, stop drafting and complete the official source review first.
+
+Before drafting each question, create a problem-specific writing profile. Read
+the current problem statement, accepted model and result evidence, applicable
+official post-contest guidance or expert commentary, and relevant officially
+verified excellent-paper sections when available. Retrieve structure by the
+question's mathematical task, reader questions, evidence type, and role in the
+whole-problem chain, not merely by matching an algorithm name or copying a
+standard chapter order.
+
+The writing profile must record:
+
+1. active contest and official format constraints;
+2. question task combination, such as mechanism, prediction, optimization, evaluation, classification, simulation, decision, or validation;
+3. official guidance requirements, cautions, and common-error signals that actually apply;
+4. eligible excellent-paper structural strategies and rejected strategies;
+5. the reader questions and evidence sequence for every planned subsection;
+6. required derivations, algorithm explanations, figures, tables, comparisons, and validation evidence;
+7. the intended transition from the previous question and the output passed to the next question;
+8. unsupported structures or phrases that must not be imitated.
+
+There is no universal excellent-paper question structure. The standard paper
+headings are a compliance skeleton; the internal subsection order must be
+adapted to the active question. For example, mechanism, prediction,
+optimization, classification, simulation, and decision questions require
+different derivation and evidence sequences. When official commentary and an
+excellent paper disagree, preserve the conflict and prioritize the current
+problem requirements, validity, and official guidance over imitation.
 
 Draft the paper by question, with a human checkpoint before each question is inserted into the full paper template. For each question, first write and review:
 
@@ -433,6 +541,42 @@ Each question-level review packet must also use `chinese-paper-writer/templates/
 6. a claim-evidence map linking conclusions to formulas, analysis, figures, tables, code, and data.
 
 Do not accept a monotonous formula-only or prose-only question packet when the reasoning or result requires visual and tabular evidence. Figures and tables must be necessary, reproducible, clearly labeled, and logically consistent with the text; decorative visuals do not satisfy this requirement.
+
+The model and algorithm explanation must be detailed enough for another team
+member to reconstruct the reasoning and implementation. It should explain the
+real-object-to-variable mapping, derivation path, parameter meaning and source,
+complete formulation, algorithm choice, initialization, iteration or search
+logic, stopping rule, feasibility handling, complexity, numerical risks,
+baseline comparison, and result checks whenever those items apply. Do not
+replace this explanation with a model name, software name, or pseudocode alone.
+
+Markdown may be retained as a traceable intermediate source, but it is not the
+question-level final delivery. Before asking for human acceptance, produce and
+quality-check all of the following unless the active contest or user explicitly
+requires a different set:
+
+1. a formatted Word question section (`.docx`);
+2. an editable LaTeX source (`.tex`);
+3. a successfully compiled PDF (`.pdf`);
+4. the single set of final approved figures and tables used by both formats;
+5. core runnable code, key results, run instructions, and audit evidence;
+6. a semantic-parity check across Word, LaTeX, PDF, figures, tables, numerical claims, and references;
+7. a versioned final-delivery manifest and human-review record.
+
+If a necessary authoring, formula, rendering, OCR, compilation, or analysis
+dependency is missing, report the missing dependency, its quality or
+reproducibility impact, and the installation cost or risk to the user before
+installing anything or using a substitute. Do not choose a lower-quality
+fallback merely to keep the pipeline moving. An already available equivalent
+or higher-quality backend may be used only after its output has passed the same
+semantic and visual checks.
+
+Save the accepted snapshot by default under
+`04_projects/<project_name>/11_question_deliverables/Q<k>/v<n>/`. Before moving
+to the next question, list every final artifact for the human reviewer and wait
+for explicit acceptance. Do not label a question `frozen_baseline` while any
+required artifact is missing, contains placeholders, fails to render or
+compile, contradicts the results, or has not been accepted.
 
 The paper should include:
 
@@ -597,6 +741,7 @@ If the task belongs to a project under `04_projects/<project_name>/`, outputs sh
 - `04_projects/<project_name>/08_paper/`
 - `04_projects/<project_name>/09_audit/`
 - `04_projects/<project_name>/10_ai_usage/`
+- `04_projects/<project_name>/11_question_deliverables/`
 
 Use root-level `06_outputs/` only for global outputs, template tests, cross-project summaries, or non-project tasks.
 
@@ -637,17 +782,18 @@ For each new competition problem, the completed output should include:
 2. Subproblem task graph with reviewed task tags and dependencies.
 3. Domain analysis when needed.
 4. Professional-domain modeling baseline when domain facts materially affect model choice.
-5. Modeling-idea analysis, including question-level candidate models, core formulas or algorithms, modeling essence, rejected models, route comparison table, and verification gates.
-6. At least three candidate modeling routes: conservative, moderate innovation, and high-risk high-reward.
-7. Selected final technical route with question-level model, formula/algorithm, input, output, downstream use, figure/table plan, verification gate, and fallback.
+5. Concise modeling-idea analysis and route hypothesis, including model families, rejected directions, route comparison, unresolved tactical choices, and verification gates without premature final-model claims.
+6. At least three provisional route directions: conservative, moderate innovation, and high-risk high-reward.
+7. Versioned current-best baselines selected question by question, with detailed model and algorithm design, candidate comparison, input, output, downstream use, figure/table plan, verification evidence, fallback, and route-hypothesis update.
 8. Model interface or internal handoff audit.
 9. Feasibility comparison results for baseline, enhanced, or high-risk options when applicable.
 10. Code architecture, run commands, artifact manifest, and run result review from `code-reproduction-orchestrator`.
 11. Figure and table plan plus figure/table evidence audit.
-12. Contest-template prewrite note, accepted question-level writing packets, and paper first draft with model-result-conclusion evidence links when writing is requested.
+12. Contest-template prewrite note, problem-specific writing profile, accepted question-level writing packets, and paper first draft with model-result-conclusion evidence links when writing is requested.
 13. Final paper flowchart outline, editable draw.io source, and flowchart audit after the main paper is mostly complete.
 14. Official paper-format and submission-artifact compliance checklist when a paper package is prepared for submission.
-15. Final validity audit with task-completion, reasonableness, reproducibility, and rollback decision.
+15. For each accepted question, a versioned delivery package containing the formatted DOCX, editable TeX, compiled PDF, one canonical set of final figures and tables, core code, key results, audit evidence, semantic-parity record, artifact manifest, and human acceptance record.
+16. Final validity audit with task-completion, reasonableness, reproducibility, and rollback decision.
 16. AI usage record when required.
 
 For each reusable presentation or writing pattern, the completed output should include:

@@ -1,0 +1,4 @@
+disturbance,definition,local_model,thermal_resistance,pressure_drop,temperature_nonuniformity,evidence
+入口体积流量,Q_v'=Q_v0(1+xi_Q),dln(Delta p)/dln(Q_v)=r_p>0; dln(R_th)/dln(Q_v)=-m*phi,通常下降，幅度由对流热阻占比phi与换热指数m决定,上升，局部指数r_p通常显著为正,由流量分配失配M_q变化决定，方向需补充多工况数据确认,Q1闭合降阶物理模型，条件性关系
+入口温度,T_in'=T_in0+xi_T,dT_max/dT_in=1（物性不变近似）,若物性不变，定义型热阻近似不变；物性变化时方向不确定,仅通过物性变化间接影响,取决于U*定义与物性变化,Q1能量平衡，条件性关系
+芯片热源强度,P'=P0(1+xi_P),T_max-T_in=P*R_th,线性、物性不变时R_th近似不变，绝对温升同比例放大,物性不变时无直接影响,绝对温差通常放大；无量纲U*方向取决于定义,Q1热阻网络，条件性关系

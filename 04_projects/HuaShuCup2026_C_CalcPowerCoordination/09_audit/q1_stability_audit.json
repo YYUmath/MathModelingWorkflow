@@ -1,0 +1,18 @@
+{
+  "model": "XGBoost_depth4_lr003",
+  "three_layers": [
+    "region_tasktype_group_error",
+    "training_window",
+    "recursive_horizon"
+  ],
+  "max_group_wape": 2.702890491485596,
+  "training_window_wape_range": [
+    0.6426370698091628,
+    0.6611866181446998
+  ],
+  "horizon_wape_range": [
+    0.31804893254573324,
+    1.3306697114219879
+  ],
+  "boundary": "窗口检验仅改变训练样本有效窗口；递归预测仍严格只使用预测起点前可观测历史。"
+}

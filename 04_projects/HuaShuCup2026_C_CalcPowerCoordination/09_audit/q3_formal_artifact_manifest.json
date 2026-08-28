@@ -1,0 +1,44 @@
+{
+  "question": "Q3_storage_coordination",
+  "formal_policy": "balanced_payoff_normalized_weighted_sum",
+  "fixed_load": "(Baseline_AI_IT_Load_MW+NonAI_IT_Load_MW)*official PUE",
+  "decision_variables": [
+    "GridPurchase",
+    "UsedRenewable",
+    "RenewableCharge",
+    "GridCharge",
+    "Discharge",
+    "GridSell",
+    "Curtailment",
+    "SOC"
+  ],
+  "objectives": [
+    "Cost_CNY",
+    "Carbon_tCO2",
+    "SumRegionalPeak_MW",
+    "SumRegionalVariation_MWh"
+  ],
+  "payoff_anchors": [
+    "cost",
+    "carbon",
+    "peak",
+    "volatility"
+  ],
+  "anchor_tie_break_rule": "在主目标最优容差内，按 cost->carbon->peak->volatility 的固定词典序优化其余指标，最后最小化总充放电吞吐",
+  "balanced_tie_break_rule": "在归一化平衡目标最优容差内最小化总充放电吞吐",
+  "normalization_scale": {
+    "Cost_CNY": 36990034.29712218,
+    "Carbon_tCO2": 0.0,
+    "SumRegionalPeak_MW": 0.0,
+    "SumRegionalVariation_MWh": 822.8643172544968
+  },
+  "weights": {
+    "Cost_CNY": 2.7034308537470047e-08,
+    "Carbon_tCO2": 0.0,
+    "SumRegionalPeak_MW": 0.0,
+    "SumRegionalVariation_MWh": 0.0012152671820021557
+  },
+  "terminal_soc_all_pass": true,
+  "max_simultaneous_charge_discharge_MW": 0.0,
+  "official_baseline_terminal_soc_status": "comparison_only_infeasible_for_D_E_F"
+}

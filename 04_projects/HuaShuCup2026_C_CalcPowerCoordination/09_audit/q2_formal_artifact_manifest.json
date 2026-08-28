@@ -1,0 +1,27 @@
+{
+  "run_entry": "05_code/run_q2_output_report.py (依赖先运行 run_q2_full_carbon_heuristic.py)",
+  "input_files": [
+    "GPU_information.xlsx",
+    "workload_trace.xlsx",
+    "network_latency.xlsx",
+    "region_time_data.xlsx",
+    "power_mapping.xlsx"
+  ],
+  "formal_schedule": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\05_data_processed\\q2_full_heuristic\\q2_full_heuristic_schedule.csv",
+  "outputs": {
+    "region_hour_energy_ledger": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\05_data_processed\\q2_formal\\q2_region_hour_energy_ledger.csv",
+    "scheme_comparison": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_formal_scheme_comparison.csv",
+    "region_comparison": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_region_result_comparison.csv",
+    "task_type_schedule_summary": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_task_type_schedule_summary.csv",
+    "constraint_audit": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_formal_constraint_audit.csv",
+    "figures": [
+      "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q2\\q2_scheme_comparison.png",
+      "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q2\\q2_region_carbon_reduction.png"
+    ]
+  },
+  "epsilon_frontier": {
+    "table": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_epsilon_frontier.csv",
+    "figure": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q2\\q2_epsilon_frontier.png",
+    "boundary": "epsilon 前沿由同一有限候选全量启发式的重复求解获得，不构成全局 Pareto 最优证明。"
+  }
+}

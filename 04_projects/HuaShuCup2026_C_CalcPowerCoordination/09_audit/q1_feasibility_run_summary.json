@@ -1,0 +1,57 @@
+{
+  "input_audit": {
+    "task_rows": 50000,
+    "task_id_unique": true,
+    "critical_missing_values": 0,
+    "regions": [
+      "RegionA",
+      "RegionB",
+      "RegionC",
+      "RegionD",
+      "RegionE",
+      "RegionF"
+    ],
+    "arrival_min": 0,
+    "arrival_max": 2399,
+    "task_type_counts": {
+      "RealTimeInference": 16724,
+      "BatchInference": 16717,
+      "AITraining": 16559
+    },
+    "delay_sensitivity_counts": {
+      "High": 16724,
+      "Medium": 16717,
+      "Low": 16559
+    },
+    "task_type_delay_sensitivity_mapping": {
+      "RealTimeInference": "High",
+      "BatchInference": "Medium",
+      "AITraining": "Low"
+    },
+    "execution_mode": "NonPreemptive",
+    "region_time_rows": 14442
+  },
+  "scale_estimate": {
+    "full_task_count": 50000,
+    "estimated_binary_candidate_variables": 233375201,
+    "median_candidates_per_task": 3444.0,
+    "p95_candidates_per_task": 13146.0,
+    "max_candidates_per_task": 14436,
+    "zero_candidate_tasks": 0
+  },
+  "run_summary": {
+    "selected_runnable_forecast_model": "XGBoost_depth4_lr003",
+    "selected_alpha": null,
+    "forecast_training_rows": 39312,
+    "forecast_feature_count": 34,
+    "forecast_runtime_s": 25.22960200000307,
+    "small_instance_task_count": 6,
+    "exact_runtime_s": 0.05484009999781847,
+    "greedy_runtime_s": 0.007922400000097696,
+    "exact_search_nodes": 631,
+    "exact_feasible": true,
+    "greedy_feasible": true,
+    "total_runtime_s": 28.48375759999908,
+    "enhanced_hist_gradient_boosting_status": "tested"
+  }
+}

@@ -31,6 +31,9 @@
 - [ ] Empty praise and unsupported strong claims are removed.
 - [ ] Connectors expose real progression rather than decorate a method list.
 - [ ] Terminology is stable.
+- [ ] Whole-paper consistency sweep checks that variables, units, sample definitions, scenario labels, metrics, numerical precision, and comparative qualifiers do not drift across questions, figures, tables, Word, TeX, and PDF.
+- [ ] When the task is LaTeX layout rather than prose, the compiled pages are inspected before and after adjustment; source code alone is not accepted as layout evidence.
+- [ ] Main-text compression removes repetition only after verifying that the retained text still supplies the competition-required derivation, algorithm action, result evidence, and conclusion boundary.
 
 ## Reverse Outline And Comparative Review
 

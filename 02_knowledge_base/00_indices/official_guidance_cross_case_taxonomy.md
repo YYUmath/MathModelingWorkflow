@@ -1,7 +1,7 @@
 # Official Guidance Cross-Case Taxonomy
 
 - Created: 2026-05-26
-- Source set: official guidance notes and source packets for CUMCM 2022-2024 A/B/C.
+- Source set: official guidance notes and source packets for CUMCM 2022-2024 A/B/C, plus the 2025 C official lecture and C023/C132 case contrast.
 - Boundary: this taxonomy summarizes training evidence. It is not a Skill rule set.
 
 ## 1. Four-Way Separation Table
@@ -17,6 +17,8 @@
 | CUMCM 2024 A | A reused state generator should support feasibility gates and later searches. | A163 uses specific collision and path simplifications. | state-generator output must feed collision, path, and speed constraints. | exact S path, selected simplifications, OCR appendix code. |
 | CUMCM 2024 B | Sampled or estimated defect rates must carry uncertainty into decision models. | B159 uses a specific Bayesian route and decision implementation. | parameter status must be labeled as known, estimated, bounded, or distributional. | B159 prior, sample-size function, production-quality-control Skill creation. |
 | CUMCM 2024 C | Official templates and hard feasibility constraints are part of the answer. | C038 uses a specific optimization and risk-extension route. | workbook-to-optimization-to-template audit is reusable. | DEGA/GA as default, CVaR as mandatory, heatmaps without model integration. |
+| CUMCM 2025 C / C023 | Repeated effects, gestation/probability-aware ordered BMI grouping and a usable abnormality rule matter. | C023 uses logit-LMM, monotone/DP grouping and FDR/three-zone decisions. | define observation unit; construct probability/risk before grouping; write the action rule rather than only a classifier. | C023 thresholds, segment count, dynamic-programming loss, reported values and code. |
+| CUMCM 2025 C / C132 | The same official cautions apply; method sophistication does not replace fit and interpretability. | C132 uses GPR/GA, MLP-LSTM-DeepHit and LightGBM/Optuna stacking. | complex algorithms require subject-level common-contract validation and explicit downstream decision use. | deep/survival/stacking route, accuracy scenarios and reported 94.7%/97%/99.7% values. |
 
 ## 2. Cross-Case Error Categories
 
@@ -28,6 +30,9 @@
 | unreproduced numerical claims | most OCR excellent papers | runnable command or explicit confidence reduction |
 | output-template inconsistency | 2022 A, 2023 A, 2024 A, 2024 C | official template existence, generated file, body-result consistency audit |
 | unbounded abstract claims | 2024 A, WZU2026 | sentence-level claim-evidence map and limitation check |
+| row-wise leakage under repeated observations | 2025 C | group-count audit, subject-level split, repeated-measure model or justified alternative |
+| ordinary classification substituted for a decision rule | 2025 C | action regions/thresholds, error costs, calibration/retest handling and class-aware evidence |
+| routine preprocessing without problem effect | 2022 C, 2023 C, 2025 C | recording-mechanism explanation and downstream sensitivity comparison |
 
 ## 3. Skill Evolution Boundary
 

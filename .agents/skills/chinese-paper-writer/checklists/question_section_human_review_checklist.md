@@ -5,6 +5,8 @@ Use this checklist before inserting any single-question writing packet into the 
 ## Review Gate
 
 - [ ] The question's official requirement is restated accurately.
+- [ ] A problem-specific writing profile has been completed from the current task type, evidence, applicable official guidance, and eligible excellent-paper strategies.
+- [ ] The subsection order is justified for this question rather than copied from a universal template or same-algorithm paper.
 - [ ] Major sections have completed `section_writing_blueprint.md` before prose drafting.
 - [ ] Retrieved excellent-paper strategies match the current rhetorical job and evidence.
 - [ ] Strategies with matching unsuitable conditions have been rejected.
@@ -13,6 +15,10 @@ Use this checklist before inserting any single-question writing packet into the 
 - [ ] Assumptions are necessary, local to the question, and do not weaken the official requirement without explanation.
 - [ ] Symbols are consistent with previous questions and the planned full-paper symbol table.
 - [ ] The model establishment section defines variables, formulas, constraints, and algorithm steps clearly.
+- [ ] For a data question, the section defines the observation/grouping unit and the statistical or decision object before introducing an algorithm.
+- [ ] The formal body uses mathematical-modeling language; internal workflow terms such as `frozen baseline`, `delivery package`, `gate`, `backend`, `interface contract`, or their literal Chinese process equivalents have been removed or translated unless they are genuine domain terms.
+- [ ] The paper explains the real-object-to-variable mapping and derivation path instead of presenting only a final formula.
+- [ ] When applicable, the algorithm explanation includes initialization, parameter roles, iteration/search logic, stopping rule, feasibility handling, complexity, numerical risks, and validation.
 - [ ] For an optimization problem, the model section follows `decision variables -> constraints -> objective function -> consolidated optimization formulation -> model analysis -> solution method`.
 - [ ] For an optimization problem, one consolidated `max/min + s.t.` formulation contains the objective and all core constraints.
 - [ ] The model analysis explains model type, variable coupling, constraint roles, computational difficulty, solver choice, and required validation.
@@ -29,6 +35,8 @@ Use this checklist before inserting any single-question writing packet into the 
 - [ ] Excellent-paper comparison reviews structure and rhetorical moves without reusing exact wording.
 - [ ] The section-level structure and language review checklist has passed.
 - [ ] The reviewer has explicitly accepted the question packet before it is inserted into the full paper template.
+- [ ] DOCX, TeX, compiled PDF, canonical final figures/tables, core code/results, audit evidence, and semantic-parity record are present in the final delivery package.
+- [ ] The complete final artifact list has been shown to and explicitly accepted by the human reviewer before the next question begins.
 
 ## High-Priority Sections
 

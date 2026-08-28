@@ -1,0 +1,10 @@
+{
+  "scenarios": 4,
+  "all_guard_pass": true,
+  "observed_nondominated_count": 1,
+  "interpretation_boundary": "这是在同一全量有限候选启发式下对 epsilon_C 与 epsilon_eta 的实际重复求解；若不同 epsilon 给出相同结果，应如实说明候选集内主方案已同时满足更宽松守护条件，而非虚构权衡。",
+  "outputs": {
+    "table": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\07_tables\\q2_formal\\q2_epsilon_frontier.csv",
+    "figure": "D:\\MathModelingWorkflow\\04_projects\\HuaShuCup2026_C_CalcPowerCoordination\\06_figures\\q2\\q2_epsilon_frontier.png"
+  }
+}

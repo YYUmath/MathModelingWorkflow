@@ -1,0 +1,4 @@
+﻿Figure,File,Purpose,SupportedConclusion,PaperLocation,EvidenceRole,Risk
+图3-1,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q3_formal\q3_policy_tradeoff_heatmap.png,比较五类可行策略的目标权衡,平衡方案以极小净收益让渡换取显著降低的净购电波动,问题三结果分析,策略选择,原始基线终端SOC不可行，不能参与归一化
+图3-2,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q3_formal\q3_typical_storage_operation_window.png,展示D--F区典型窗口的储能运行机制,储能在绿电富余时充电，在可再生相对不足时放电，并受售电上限约束,问题三策略解释,机理,窗口按吞吐量最大原则选择，不能替代全周期指标
+图3-3,D:\MathModelingWorkflow\04_projects\HuaShuCup2026_C_CalcPowerCoordination\06_figures\q3_formal\q3_soc_full_horizon.png,展示全周期SOC及终端回补,六区SOC均满足上下界与终端回补约束，主要调节发生在D--F,问题三可行性验证,约束审计,SOC曲线需与约束审计表共同引用

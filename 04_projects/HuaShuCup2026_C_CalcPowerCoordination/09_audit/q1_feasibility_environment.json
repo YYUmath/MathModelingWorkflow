@@ -1,0 +1,12 @@
+{
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "random_seed": 20260807,
+  "scikit_learn_available": true,
+  "scikit_learn": "1.9.0",
+  "scipy_available": true,
+  "scipy": "1.18.0",
+  "environment_note": "临时目录和项目目录中的 SciPy DLL 被系统应用控制策略阻止；按团队要求将 scikit-learn 安装到捆绑 Python 标准 site-packages 后导入成功。"
+}

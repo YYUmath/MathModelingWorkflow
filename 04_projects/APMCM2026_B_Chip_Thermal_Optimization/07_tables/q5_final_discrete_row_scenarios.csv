@@ -1,0 +1,13 @@
+design,design_label,nominal_n,scenario_n,target,target_label,relative_change_pct
+q3_balanced,Q3 综合最优,5,4,thermal_resistance,热阻 $R^*$,0.5974789567657012
+q3_balanced,Q3 综合最优,5,4,pressure_drop,压降 $\Delta p^*$,-6.482646182840392
+q3_balanced,Q3 综合最优,5,4,temperature_nonuniformity,温度非均匀性 $U^*$,-0.9464857957067631
+q3_balanced,Q3 综合最优,5,6,thermal_resistance,热阻 $R^*$,-0.2755586431425371
+q3_balanced,Q3 综合最优,5,6,pressure_drop,压降 $\Delta p^*$,6.814354975387726
+q3_balanced,Q3 综合最优,5,6,temperature_nonuniformity,温度非均匀性 $U^*$,1.414534464934004
+q4_preference_robust,Q4 偏好鲁棒,6,5,thermal_resistance,热阻 $R^*$,0.29931036316716436
+q4_preference_robust,Q4 偏好鲁棒,6,5,pressure_drop,压降 $\Delta p^*$,-6.658540679134652
+q4_preference_robust,Q4 偏好鲁棒,6,5,temperature_nonuniformity,温度非均匀性 $U^*$,-1.3977455269430579
+q4_preference_robust,Q4 偏好鲁棒,6,7,thermal_resistance,热阻 $R^*$,-0.06351831295583331
+q4_preference_robust,Q4 偏好鲁棒,6,7,pressure_drop,压降 $\Delta p^*$,6.286803939825567
+q4_preference_robust,Q4 偏好鲁棒,6,7,temperature_nonuniformity,温度非均匀性 $U^*$,1.5167949708348074

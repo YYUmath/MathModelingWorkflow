@@ -1,0 +1,7 @@
+﻿Scenario,TaskType,RegionChangedTasks,StartChangedTasks,AnyChangedTasks,MeanWaitChange_min
+price_widened_tou,AITraining,20,1,20,0.003623407210580349
+price_widened_tou,BatchInference,0,0,0,0.0
+price_widened_tou,RealTimeInference,0,0,0,0.0
+renewable_high_variability,AITraining,17,13,20,0.13044265958089257
+renewable_high_variability,BatchInference,0,0,0,0.0
+renewable_high_variability,RealTimeInference,0,0,0,0.0

@@ -4,7 +4,7 @@ Use this reference when drafting or revising the abstract of a Chinese mathemati
 
 ## Core Principle
 
-The abstract is a whole-paper distillation written after the main body is complete. For CUMCM-style multi-question papers, use the fixed surface structure:
+The abstract is a whole-paper distillation written after the main body is complete. For CUMCM-style multi-question papers, use this default surface structure:
 
 ```text
 short overall opening
@@ -13,7 +13,7 @@ short overall opening
 -> keywords
 ```
 
-The paragraph count follows the number of top-level questions. Subquestions, parallel branches, shared models, and scenario variants do not change the paragraph count; express them inside the corresponding top-level question paragraph.
+The paragraph count normally follows the number of top-level questions. Subquestions, parallel branches, shared models, and scenario variants remain inside the corresponding top-level question paragraph. This is a competition-reading aid, not a demand for equal paragraph lengths or identical connector sequences.
 
 The abstract should compress:
 
@@ -37,7 +37,7 @@ Do not draft the abstract directly from paper headings, a model list, or an earl
 | Result interpretation | What the result means, what it changes, or under what condition it holds |
 | Downstream use | How the result supports a later question or the final recommendation, when applicable |
 
-The content packet is a compression gate. If one field is unavailable in the paper body, do not invent it in the abstract. If the question genuinely does not require an algorithm or downstream transfer, state the relevant analysis or decision process instead.
+The content packet is a compression gate. If one field is unavailable in the paper body, do not invent it in the abstract. If the question genuinely does not require an algorithm or downstream transfer, state the relevant analysis or decision process instead. For data-type questions, extend the packet with the material data condition, validation unit/split, primary metric or uncertainty evidence, and decision use described in `data_problem_abstract_scoring_alignment.md`.
 
 ## Recommended Logic
 
@@ -62,7 +62,7 @@ Avoid:
 
 ### Paragraphs 2-N: One Paragraph Per Question
 
-For each top-level question, use one independent paragraph beginning with a clear question-facing phrase such as `针对问题一` or an equivalent expression. Each paragraph should normally contain:
+For each top-level question, use one independent paragraph beginning with a clear question-facing phrase such as `针对问题一` or an equivalent expression. Each paragraph should normally cover the following roles, with space and order determined by the active question:
 
 1. What the question asks or what decision it must produce.
 2. What model, formula, indicator system, or algorithm is established.
@@ -79,6 +79,8 @@ Model specificity depends on the question type:
 - Classification or recognition: identify the feature basis, classifier or clustering logic, training/selection action, evaluation evidence, and category result.
 
 Do not force optimization vocabulary onto other question types. The common requirement is to expose the mathematical object and the action that produces the result.
+
+Do not treat `首先/其次/随后/最后` as a scoring checklist. Use only the transitions needed to make the evidence chain readable. A concise paragraph with a clear task, construction, validation, result, and boundary is stronger than a long paragraph padded with connectors.
 
 ```text
 针对/对于问题 i，[本问目标]。
@@ -166,6 +168,8 @@ Before human review, run:
 ```powershell
 python .agents/skills/chinese-paper-writer/scripts/audit_competition_abstract.py <abstract-file> --questions <top-level-question-count>
 ```
+
+For data-type papers, add `--profile data`.
 
 When the file contains several test abstracts or other sections, use `--start-heading` and `--end-heading` to select the intended section. The mechanical audit checks structure and writing signals only; traceability and correctness still require the claim-evidence gate and human review.
 

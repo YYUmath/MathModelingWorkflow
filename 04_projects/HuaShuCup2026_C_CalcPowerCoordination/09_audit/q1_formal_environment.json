@@ -1,0 +1,33 @@
+{
+  "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.3.5",
+  "pandas": "3.0.1",
+  "scipy": "1.18.0",
+  "matplotlib": "3.11.1",
+  "xgboost": "3.4.0",
+  "lightgbm": "4.7.0",
+  "random_seed": 20260807,
+  "formal_model": "XGBoost_depth4_lr003",
+  "formal_xgboost_config": {
+    "n_estimators": 400,
+    "learning_rate": 0.03,
+    "max_depth": 4,
+    "min_child_weight": 20.0,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "reg_alpha": 1.0,
+    "reg_lambda": 10.0,
+    "tree_method": "hist",
+    "n_jobs": -1,
+    "verbosity": 0
+  },
+  "forecast_selection_pipeline": [
+    "run_q1_forecast_eda.py",
+    "run_q1_periodicity_analysis.py",
+    "run_q1_prescreened_model_selection.py"
+  ],
+  "dispatch_model": "TwoPhaseDelaySensitiveListScheduling",
+  "dispatch_solver": "Historical chronological replay + final service-class list scheduling",
+  "milp_time_limit_per_stage_s": 180.0
+}

@@ -1,0 +1,109 @@
+{
+  "seed": 20260613,
+  "designs": [
+    {
+      "design": "q3_balanced",
+      "design_label": "Q3 综合最优",
+      "pin_width_ratio": 0.2174999999999999,
+      "manifold_depth_ratio": 4.5,
+      "pin_rows": 5.0,
+      "thermal_resistance": 0.7368481584311168,
+      "pressure_drop": 0.0903107135817403,
+      "temperature_nonuniformity": 0.7793776537132688
+    },
+    {
+      "design": "q4_preference_robust",
+      "design_label": "Q4 偏好鲁棒",
+      "pin_width_ratio": 0.2249999999999999,
+      "manifold_depth_ratio": 4.5,
+      "pin_rows": 6.0,
+      "thermal_resistance": 0.73432621138335,
+      "pressure_drop": 0.0980114714717175,
+      "temperature_nonuniformity": 0.7901907047680906
+    }
+  ],
+  "rho_3pct_worstcase": [
+    {
+      "design": "q3_balanced",
+      "design_label": "Q3 综合最优",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "thermal_resistance",
+      "target_label": "热阻 $R^*$",
+      "worst_deterioration_pct": 0.4293875797375557,
+      "best_improvement_pct": -0.03961129322972401,
+      "worst_a": 0.21097499999999988,
+      "worst_b": 4.365,
+      "pin_rows": 5
+    },
+    {
+      "design": "q3_balanced",
+      "design_label": "Q3 综合最优",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "pressure_drop",
+      "target_label": "压降 $\\Delta p^*$",
+      "worst_deterioration_pct": 3.9301248378374956,
+      "best_improvement_pct": -0.9923513397901518,
+      "worst_a": 0.2240249999999999,
+      "worst_b": 4.365,
+      "pin_rows": 5
+    },
+    {
+      "design": "q3_balanced",
+      "design_label": "Q3 综合最优",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "temperature_nonuniformity",
+      "target_label": "温度非均匀性 $U^*$",
+      "worst_deterioration_pct": 0.3982142546475012,
+      "best_improvement_pct": -0.029041408954664383,
+      "worst_a": 0.21097499999999988,
+      "worst_b": 4.365,
+      "pin_rows": 5
+    },
+    {
+      "design": "q4_preference_robust",
+      "design_label": "Q4 偏好鲁棒",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "thermal_resistance",
+      "target_label": "热阻 $R^*$",
+      "worst_deterioration_pct": 0.4201316762535511,
+      "best_improvement_pct": -0.03825989473286489,
+      "worst_a": 0.2182499999999999,
+      "worst_b": 4.365,
+      "pin_rows": 6
+    },
+    {
+      "design": "q4_preference_robust",
+      "design_label": "Q4 偏好鲁棒",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "pressure_drop",
+      "target_label": "压降 $\\Delta p^*$",
+      "worst_deterioration_pct": 4.1835323687687405,
+      "best_improvement_pct": -1.4282703484031611,
+      "worst_a": 0.2317499999999999,
+      "worst_b": 4.365,
+      "pin_rows": 6
+    },
+    {
+      "design": "q4_preference_robust",
+      "design_label": "Q4 偏好鲁棒",
+      "rho": 0.03,
+      "rho_pct": 3.0,
+      "target": "temperature_nonuniformity",
+      "target_label": "温度非均匀性 $U^*$",
+      "worst_deterioration_pct": 0.32621897032530806,
+      "best_improvement_pct": 0.0,
+      "worst_a": 0.2317499999999999,
+      "worst_b": 4.365,
+      "pin_rows": 6
+    }
+  ],
+  "figures": [
+    "q5_sensitivity_matrix_final_cn",
+    "q5_worstcase_stability_final_cn"
+  ]
+}
